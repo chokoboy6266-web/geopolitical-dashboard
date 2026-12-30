@@ -4,42 +4,10 @@ export interface SecondOrderImpact {
   strategic: string;
 }
 
-export interface IntelligenceLayer {
-  confidenceScore: number;
-  whatChanged: string;
-  secondOrderImpact: SecondOrderImpact;
-}
-
-export interface ContextLayer {
-  region: string;
-  involvedCountries: string[];
-  historicalContext: string;
-  existingTensions: string;
-  isoAlpha3: string[];
-  coordinates: { lat: number; lng: number };
-}
-
-export interface XContent {
-  shortPost: string;
-  thread: string[];
-}
-
 export interface AnalyticalLenses {
   strategic: string;
   economic: string;
   risk: string;
-}
-
-export interface ExternalCommentary {
-  author: string;
-  excerpt: string;
-  url: string;
-}
-
-export interface VoicesLayer {
-  perspectives: AnalyticalLenses;
-  keyTakeaway: string;
-  externalCommentary: ExternalCommentary[];
 }
 
 export type ThreatCategory = 'security' | 'energy' | 'technology' | 'diplomacy';
@@ -50,22 +18,26 @@ export interface ArcConnection {
   type: 'tension' | 'alliance' | 'trade' | 'tech';
 }
 
+export interface StoryAnalysis {
+  secondOrderImpact: SecondOrderImpact;
+  perspectives: AnalyticalLenses;
+  confidenceScore: number;
+  whatToWatch: string;
+  keyTakeaway: string;
+}
+
 export interface Signal {
   id: string;
   summary: string;
-  riskScore: number;
+  date: string;
   whyItMatters: string;
-  whatToWatch: string;
-  isNoise: boolean;
-  imageUrl?: string;
-  sourceUrl?: string;
-  source?: string;
-  context: ContextLayer;
-  xContent: XContent;
-  intelligence: IntelligenceLayer;
-  voices: VoicesLayer;
+  sourceUrl: string;
+  source: string;
+  region: string;
+  coordinates: { lat: number; lng: number };
   category: ThreatCategory;
   connections: ArcConnection[];
+  analysis?: StoryAnalysis; // Arrives after the story itself, and stays empty if the AI fails
 }
 
 const countryCoordinates: Record<string, { lat: number, lng: number }> = {
@@ -139,57 +111,20 @@ const getCategoryFromText = (title: string, summary: string): ThreatCategory => 
   return "security";
 };
 
-const getConnectionsFromText = (sourceCountry: string, title: string, summary: string, category: ThreatCategory): ArcConnection[] => {
-  const text = (title + " " + summary).toLowerCase();
-  const connections: ArcConnection[] = [];
-  
-  for (const [country, coords] of Object.entries(countryCoordinates)) {
-    if (country.toLowerCase() === sourceCountry.toLowerCase()) continue;
-    if (["Middle East", "Europe", "Asia", "Africa"].includes(country)) continue;
-    
-    if (text.includes(country.toLowerCase())) {
-      let type: 'tension' | 'alliance' | 'trade' | 'tech' = 'tension';
-      if (category === 'diplomacy') type = 'alliance';
-      else if (category === 'energy') type = 'trade';
-      else if (category === 'technology') type = 'tech';
-      
-      connections.push({
-        targetCountry: country,
-        targetCoords: coords,
-        type
-      });
-    }
-  }
-  
-  if (connections.length === 0) {
-    let defaultTarget = "USA";
-    if (sourceCountry === "USA") defaultTarget = "China";
-    else if (sourceCountry === "China") defaultTarget = "USA";
-    else if (sourceCountry === "India") defaultTarget = "USA";
-    else defaultTarget = "India";
-    
-    let type: 'tension' | 'alliance' | 'trade' | 'tech' = 'tension';
-    if (category === 'diplomacy') type = 'alliance';
-    else if (category === 'energy') type = 'trade';
-    else if (category === 'technology') type = 'tech';
-    
-    connections.push({
-      targetCountry: defaultTarget,
-      targetCoords: countryCoordinates[defaultTarget] || countryCoordinates["India"],
-      type
-    });
-  }
-  
-  return connections;
-};
+// Only draws a line to a country the headline itself names. The " - Source" suffix is dropped
+// first, otherwise "The Times of India" would link every one of its stories to India.
+const getConnectionsFromTitle = (sourceCountry: string, title: string, category: ThreatCategory): ArcConnection[] => {
+  const headline = title.replace(/ - [^-]+$/, '');
+  const type = ({ security: 'tension', diplomacy: 'alliance', energy: 'trade', technology: 'tech' } as const)[category];
 
-interface StoryAnalysis {
-  secondOrderImpact: SecondOrderImpact;
-  perspectives: AnalyticalLenses;
-  confidenceScore: number;
-  whatToWatch: string;
-  keyTakeaway: string;
-}
+  return Object.entries(countryCoordinates)
+    .filter(([country]) =>
+      country !== sourceCountry &&
+      !["Middle East", "Europe", "Asia", "Africa"].includes(country) &&
+      new RegExp(`\\b${country}\\b`, 'i').test(headline)
+    )
+    .map(([country, coords]) => ({ targetCountry: country, targetCoords: coords, type }));
+};
 
 const jitterSeed = (str: string): number => {
   let hash = 0;
@@ -197,9 +132,10 @@ const jitterSeed = (str: string): number => {
   return hash;
 };
 
-const mapStoryToSignal = (story: any, analysis?: StoryAnalysis): Signal => {
+const mapArticleToSignal = (article: Article): Signal => {
+  const story = { id: article.id, title: article.title, summary: article.telegramAnalysis };
   let coords = { lat: 0, lng: 0 };
-  let region = story.issue?.name || "Global";
+  let region = "Global";
 
   // Check the title first - the analyst commentary in `summary` always frames things through
   // an India lens, so matching against it here would resolve almost every story to India
@@ -240,68 +176,31 @@ const mapStoryToSignal = (story: any, analysis?: StoryAnalysis): Signal => {
   }
 
   const category = getCategoryFromText(story.title, story.summary);
-  const connections = getConnectionsFromText(region, story.title, story.summary, category);
 
   return {
     id: story.id,
     summary: story.title,
-    riskScore: story.relevance || 5,
-    sourceUrl: story.sourceUrl,
-    source: story.sourceTitle,
-    whyItMatters: story.relevanceSummary || story.summary.substring(0, 150) + "...",
-    whatToWatch: analysis?.whatToWatch || "Intelligence indicators suggest " + (story.relevanceReasons?.split('\n')[0]?.replace(/^- \*\*/, '').replace(/\*\*:.*$/, '') || "monitoring required."),
-    isNoise: false,
-    context: {
-      region: region,
-      involvedCountries: [region],
-      historicalContext: "Dynamic geopolitical event captured via real-time feed.",
-      existingTensions: story.issue?.name || "Global stability",
-      isoAlpha3: [],
-      coordinates: coords
-    },
-    intelligence: {
-      confidenceScore: analysis?.confidenceScore ?? (story.relevance || 7) + 1,
-      whatChanged: "Live Update: " + (story.titleLabel || "New Development"),
-      secondOrderImpact: analysis?.secondOrderImpact || {
-        economic: "Potential disruption to regional markets.",
-        political: "Increased diplomatic pressure on local actors.",
-        strategic: "Shift in regional power dynamics."
-      }
-    },
-    xContent: {
-      shortPost: `${story.title} #Geopolitics #Alert`,
-      thread: [story.summary]
-    },
-    voices: {
-      perspectives: analysis?.perspectives || {
-        strategic: "Long-term implications for regional security architecture.",
-        economic: "Supply chain vulnerabilities exposed by current events.",
-        risk: "Elevated risk of unintended escalation."
-      },
-      keyTakeaway: analysis?.keyTakeaway || story.relevanceSummary || "Continuous monitoring of this development is advised.",
-      externalCommentary: [
-        {
-          author: story.sourceTitle || "Intelligence Source",
-          excerpt: story.quote || "Critical development in progress.",
-          url: story.sourceUrl || "#"
-        }
-      ]
-    },
+    date: article.date,
+    whyItMatters: story.summary.substring(0, 150) + "...",
+    sourceUrl: article.sourceUrl,
+    source: article.source,
+    region,
+    coordinates: coords,
     category,
-    connections
+    connections: getConnectionsFromTitle(region, story.title, category)
   };
 };
 
 const ANALYSIS_CHUNK_SIZE = 5;
 const ANALYSIS_TIMEOUT_MS = 20000;
 
-const fetchAnalysisChunk = async (chunk: any[], analysisMap: Map<string, StoryAnalysis>) => {
+const fetchAnalysisChunk = async (chunk: Article[], analysisMap: Map<string, StoryAnalysis>) => {
   try {
     const response = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        stories: chunk.map(s => ({ id: s.id, title: s.title, summary: s.summary, source: s.sourceTitle || s.source || '' }))
+        stories: chunk.map(s => ({ id: s.id, title: s.title, summary: s.telegramAnalysis, source: s.source }))
       }),
       signal: AbortSignal.timeout(ANALYSIS_TIMEOUT_MS)
     });
@@ -311,41 +210,22 @@ const fetchAnalysisChunk = async (chunk: any[], analysisMap: Map<string, StoryAn
       if (result?.id) analysisMap.set(result.id, result);
     }
   } catch (error) {
-    console.error("Batch analysis chunk failed, using fallback text:", error);
+    console.error("Batch analysis chunk failed:", error);
   }
 };
 
-const fetchBatchAnalysis = async (stories: any[]): Promise<Map<string, StoryAnalysis>> => {
+// Slow (up to ANALYSIS_TIMEOUT_MS), so callers should show the signals first and add this afterwards.
+export const fetchBatchAnalysis = async (articles: Article[]): Promise<Map<string, StoryAnalysis>> => {
   const analysisMap = new Map<string, StoryAnalysis>();
-  const chunks: any[][] = [];
-  for (let i = 0; i < stories.length; i += ANALYSIS_CHUNK_SIZE) {
-    chunks.push(stories.slice(i, i + ANALYSIS_CHUNK_SIZE));
+  const chunks: Article[][] = [];
+  for (let i = 0; i < articles.length; i += ANALYSIS_CHUNK_SIZE) {
+    chunks.push(articles.slice(i, i + ANALYSIS_CHUNK_SIZE));
   }
   await Promise.all(chunks.map(chunk => fetchAnalysisChunk(chunk, analysisMap)));
   return analysisMap;
 };
 
-export const fetchProcessedSignals = async (): Promise<Signal[]> => {
-  try {
-    const articles = await fetchArticles();
-    if (articles.length === 0) return [];
-
-    const stories = articles.map(a => ({
-      id: a.id,
-      title: a.title,
-      summary: a.telegramAnalysis,
-      sourceUrl: a.sourceUrl,
-      sourceTitle: a.source,
-    }));
-
-    const analysisMap = await fetchBatchAnalysis(stories);
-
-    return stories.map(story => mapStoryToSignal(story, analysisMap.get(story.id)));
-  } catch (error) {
-    console.error("Live news fetch failed, falling back to cached data:", error);
-    return [];
-  }
-};
+export const toSignals = (articles: Article[]): Signal[] => articles.map(mapArticleToSignal);
 
 export interface Article {
   id: string;

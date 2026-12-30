@@ -3,11 +3,12 @@ import { fetchArticles } from '../services/aiService';
 import type { Article } from '../services/aiService';
 
 interface ArticlesViewProps {
+  isMobile: boolean;
   selectedArticleId: string | null;
   onSelectArticle: (id: string | null) => void;
 }
 
-const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelectArticle }) => {
+const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId, onSelectArticle }) => {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -28,6 +29,10 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
   );
 
   const currentArticle = articles.find(art => art.id === selectedArticleId) || articles[0];
+
+  // Phones have no room for both: show the list, then the chosen article full screen.
+  const showList = !isMobile || !selectedArticleId;
+  const showReader = !isMobile || Boolean(selectedArticleId);
 
   // Custom renderer for structured realist article sections
   const renderArticleContent = (content: string) => {
@@ -111,9 +116,9 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
       
       {/* Sidebar List */}
       <div style={{ 
-        width: '320px', 
+        width: isMobile ? '100%' : '320px', 
         borderRight: '1px solid rgba(255,255,255,0.05)', 
-        display: 'flex', 
+        display: showList ? 'flex' : 'none', 
         flexDirection: 'column', 
         height: '100%',
         backgroundColor: '#0a0a0a',
@@ -138,7 +143,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
           />
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
+        <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '1rem 1rem 6rem' : '1rem' }}>
           {loading ? (
             <div style={{ textAlign: 'center', color: '#666', marginTop: '2rem' }}>Loading articles...</div>
           ) : filteredArticles.length === 0 ? (
@@ -181,7 +186,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
       </div>
 
       {/* Reader Panel */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto', backgroundColor: '#050505' }}>
+      <div style={{ flex: 1, display: showReader ? 'flex' : 'none', flexDirection: 'column', height: '100%', overflowY: 'auto', backgroundColor: '#050505' }}>
         {loading ? (
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
             Retrieving Strategic Intelligence...
@@ -191,7 +196,15 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
             Select an article from the library to begin reading.
           </div>
         ) : (
-          <div style={{ padding: '2.5rem max(2rem, 8%)', maxWidth: '850px', margin: '0 auto', width: '100%' }}>
+          <div style={{ padding: isMobile ? '1.25rem 1.25rem 6rem' : '2.5rem max(2rem, 8%)', maxWidth: '850px', margin: '0 auto', width: '100%' }}>
+            {isMobile && (
+              <button
+                onClick={() => onSelectArticle(null)}
+                style={{ background: 'transparent', border: 'none', color: '#4dabf7', fontSize: '0.9rem', padding: '0.5rem 0', marginBottom: '0.5rem', cursor: 'pointer' }}
+              >
+                ← All articles
+              </button>
+            )}
 
             {/* Creator masthead */}
             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
@@ -221,7 +234,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
 
             {/* Title */}
             <h1 style={{ 
-              fontSize: '2.25rem', 
+              fontSize: isMobile ? '1.5rem' : '2.25rem', 
               fontWeight: '850', 
               color: '#fff', 
               lineHeight: '1.25',
@@ -236,6 +249,8 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
               display: 'flex', 
               justifyContent: 'space-between', 
               alignItems: 'center', 
+              flexWrap: 'wrap',
+              gap: '1rem',
               paddingBottom: '1.5rem', 
               borderBottom: '1px solid rgba(255,255,255,0.05)',
               marginBottom: '2rem'
@@ -259,7 +274,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ selectedArticleId, onSelect
               </div>
 
               {/* Share links */}
-              <div style={{ display: 'flex', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <a
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`🚨 Shivam Punjabi Intel Digest: ${currentArticle.title}\n\nRead the full report here: `)}${encodeURIComponent(window.location.href)}`}
                   target="_blank"

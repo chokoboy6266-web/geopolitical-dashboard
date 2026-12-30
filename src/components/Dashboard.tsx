@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { fetchProcessedSignals } from '../services/aiService';
+import { fetchArticles, fetchBatchAnalysis, toSignals } from '../services/aiService';
 import type { Signal } from '../services/aiService';
 import SidePanel from './SidePanel';
 import Globe from 'react-globe.gl';
@@ -16,7 +16,7 @@ const Dashboard: React.FC = () => {
   const [signals, setSignals] = useState<Signal[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedSignalId, setSelectedSignalId] = useState<string | null>(null);
-  const [voicesEnabled, setVoicesEnabled] = useState<boolean>(true);
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const globeRef = useRef<any>(null);
 
@@ -40,28 +40,28 @@ const Dashboard: React.FC = () => {
   }, [activeTab]);
 
   useEffect(() => {
-    // Read query parameters on load
-    const params = new URLSearchParams(window.location.search);
-    const articleParam = params.get('article');
-    const tabParam = params.get('tab');
-
-    if (articleParam) {
+    // Follow the URL on load and when the visitor uses the browser's back/forward buttons
+    const readUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const articleParam = params.get('article');
       setSelectedArticleId(articleParam);
-      setActiveTab('articles');
-    } else if (tabParam === 'articles') {
-      setActiveTab('articles');
-    }
+      setActiveTab(articleParam || params.get('tab') === 'articles' ? 'articles' : 'globe');
+    };
+    readUrl();
+    window.addEventListener('popstate', readUrl);
+    return () => window.removeEventListener('popstate', readUrl);
   }, []);
 
   const loadData = async () => {
     setLoading(true);
-    try {
-      const data = await fetchProcessedSignals();
-      setSignals(data);
-    } catch (error) {
-      console.error("Failed to fetch signals:", error);
-    } finally {
-      setLoading(false);
+    const articles = await fetchArticles();
+    setSignals(toSignals(articles));
+    setLoading(false);
+
+    // The AI analysis can take 20 seconds, so stories are shown first and it is filled in when ready.
+    const analysisMap = await fetchBatchAnalysis(articles);
+    if (analysisMap.size > 0) {
+      setSignals(current => current.map(s => ({ ...s, analysis: analysisMap.get(s.id) })));
     }
   };
 
@@ -73,8 +73,8 @@ const Dashboard: React.FC = () => {
     // Center the globe on the news itself once it loads, instead of the default Atlantic-facing view.
     if (!loading && signals.length > 0 && globeRef.current) {
       globeRef.current.pointOfView({
-        lat: signals[0].context.coordinates.lat,
-        lng: signals[0].context.coordinates.lng,
+        lat: signals[0].coordinates.lat,
+        lng: signals[0].coordinates.lng,
         altitude: 1.8
       }, 1000);
     }
@@ -98,18 +98,19 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  // Filter signals based on selected threat category
-  const filteredSignals = signals.filter(s => {
-    if (selectedCategory === 'all') return true;
-    return s.category === selectedCategory;
-  });
+  // Filter signals based on selected threat category and search text
+  const query = searchTerm.trim().toLowerCase();
+  const filteredSignals = signals.filter(s =>
+    (selectedCategory === 'all' || s.category === selectedCategory) &&
+    `${s.summary} ${s.region} ${s.source}`.toLowerCase().includes(query)
+  );
 
   // Dynamic Marker Data for the Globe
   const pointsData = filteredSignals.map(s => {
     const isSelected = s.id === selectedSignalId;
     return {
-      lat: s.context.coordinates.lat,
-      lng: s.context.coordinates.lng,
+      lat: s.coordinates.lat,
+      lng: s.coordinates.lng,
       isSelected,
       color: CATEGORY_COLORS[s.category] || '#f03e3e',
       id: s.id,
@@ -125,8 +126,8 @@ const Dashboard: React.FC = () => {
         ? [CATEGORY_COLORS[s.category], '#ffffff']
         : [`${CATEGORY_COLORS[s.category]}40`, `${CATEGORY_COLORS[s.category]}10`];
       return {
-        startLat: s.context.coordinates.lat,
-        startLng: s.context.coordinates.lng,
+        startLat: s.coordinates.lat,
+        startLng: s.coordinates.lng,
         endLat: conn.targetCoords.lat,
         endLng: conn.targetCoords.lng,
         color: color,
@@ -139,18 +140,28 @@ const Dashboard: React.FC = () => {
     });
   });
 
-  const handlePointClick = (point: any) => {
-    setSelectedSignalId(point.id);
-    if (isMobile) setActiveTab('news'); // Auto-switch to news on mobile when point is clicked
+  const focusSignal = (signal: Signal) => {
+    setSelectedSignalId(signal.id);
 
     // Deep Zoom to the region
     if (globeRef.current) {
-      globeRef.current.pointOfView({
-        lat: point.lat,
-        lng: point.lng,
-        altitude: 0.6
-      }, 1500);
+      globeRef.current.pointOfView({ ...signal.coordinates, altitude: 0.6 }, 1500);
     }
+  };
+
+  const handlePointClick = (signal: Signal) => {
+    focusSignal(signal);
+    if (isMobile) setActiveTab('news'); // Auto-switch to news on mobile when point is clicked
+  };
+
+  const handleShowOnGlobe = (signal: Signal) => {
+    focusSignal(signal);
+    if (isMobile) setActiveTab('globe');
+  };
+
+  const handleReadAnalysis = (id: string) => {
+    setActiveTab('articles');
+    handleSelectArticle(id);
   };
 
   // Builds a badge span for the tooltip using textContent (never innerHTML) since titles/sources
@@ -182,7 +193,6 @@ const Dashboard: React.FC = () => {
     meta.className = 'tooltip-meta';
     const categoryColor = CATEGORY_COLORS[signal.category] || '#4dabf7';
     meta.appendChild(buildTooltipBadge(signal.category.toUpperCase(), categoryColor, `${categoryColor}18`));
-    meta.appendChild(buildTooltipBadge(`RISK ${signal.riskScore}`, '#ff4545', 'rgba(255, 69, 69, 0.12)'));
     if (signal.source) {
       meta.appendChild(buildTooltipBadge(signal.source, '#aaa', 'rgba(255,255,255,0.06)'));
     }
@@ -215,7 +225,7 @@ const Dashboard: React.FC = () => {
 
     el.addEventListener('click', (e) => {
       e.stopPropagation();
-      handlePointClick(d);
+      handlePointClick(d.signalRef);
     });
     el.addEventListener('mouseenter', () => showTooltip(d.signalRef, el.getBoundingClientRect()));
     el.addEventListener('mouseleave', hideTooltip);
@@ -312,7 +322,7 @@ const Dashboard: React.FC = () => {
         overflow: 'hidden' 
       }}>
         {activeTab === 'articles' ? (
-          <ArticlesView selectedArticleId={selectedArticleId} onSelectArticle={handleSelectArticle} />
+          <ArticlesView isMobile={isMobile} selectedArticleId={selectedArticleId} onSelectArticle={handleSelectArticle} />
         ) : (
           <>
             {/* Globe Container */}
@@ -368,8 +378,8 @@ const Dashboard: React.FC = () => {
 
                   atmosphereColor="#8ec6ff"
                   atmosphereAltitude={0.15}
-                  width={isMobile ? window.innerWidth : undefined}
-                  height={isMobile ? window.innerHeight : undefined}
+                  width={isMobile ? window.innerWidth : window.innerWidth - 400} // 400 = side panel
+                  height={window.innerHeight - 60} // 60 = header
                 />
               )}
 
@@ -387,9 +397,11 @@ const Dashboard: React.FC = () => {
               <SidePanel
                 signals={filteredSignals}
                 loading={loading}
-                selectedIsoCode={selectedSignalId}
-                voicesEnabled={voicesEnabled}
-                onToggleVoices={() => setVoicesEnabled(!voicesEnabled)}
+                selectedSignalId={selectedSignalId}
+                searchTerm={searchTerm}
+                onSearch={setSearchTerm}
+                onShowOnGlobe={handleShowOnGlobe}
+                onReadAnalysis={handleReadAnalysis}
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}
                 onClearSelection={() => {
@@ -473,35 +485,6 @@ const Dashboard: React.FC = () => {
             📚 Library
           </button>
         </div>
-      )}
-
-      {/* Floating Telegram Growth Button */}
-      {!isMobile && activeTab !== 'articles' && (
-        <a 
-          href="https://t.me/IndiaWorldIntel" 
-          target="_blank"
-          rel="noreferrer"
-          className="pulse-button"
-          style={{ 
-            position: 'fixed',
-            bottom: '2rem',
-            right: '27rem', // Placed just before the sidepanel
-            zIndex: 1000,
-            background: '#0088cc',
-            color: 'white',
-            padding: '0.8rem 1.5rem',
-            borderRadius: '50px',
-            textDecoration: 'none',
-            fontWeight: 'bold',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
-            fontSize: '0.9rem'
-          }}
-        >
-          <span>📢</span> Join Official Intel Feed
-        </a>
       )}
     </div>
   );
