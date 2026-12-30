@@ -30,15 +30,15 @@ const SidePanel: React.FC<SidePanelProps> = ({
   onSelectCategory
 }) => {
   const categoriesList = [
-    { id: 'all', label: 'All', color: '#4dabf7' },
-    { id: 'security', label: 'Security', color: '#f03e3e' },
-    { id: 'energy', label: 'Energy', color: '#fab005' },
-    { id: 'technology', label: 'Tech', color: '#15aabf' },
-    { id: 'diplomacy', label: 'Diplomacy', color: '#40c057' }
+    { id: 'all', label: 'All', color: '#FF8A3D' },
+    { id: 'security', label: 'Security', color: '#FF6B7A' },
+    { id: 'energy', label: 'Energy', color: '#F2C94C' },
+    { id: 'technology', label: 'Tech', color: '#4CC3FF' },
+    { id: 'diplomacy', label: 'Diplomacy', color: '#5FD9A5' }
   ];
 
   return (
-    <div className="side-panel" style={{ width: '100%', maxWidth: isMobile ? 'none' : '400px', display: 'flex', flexDirection: 'column', background: 'rgba(255, 255, 255, 0.01)', height: '100%', borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
+    <div className="side-panel" style={{ width: '100%', maxWidth: isMobile ? 'none' : '400px', display: 'flex', flexDirection: 'column', background: 'var(--surface)', height: '100%', borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
       <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
         <input
           type="search"
@@ -50,9 +50,9 @@ const SidePanel: React.FC<SidePanelProps> = ({
             width: '100%',
             padding: '0.6rem 1rem',
             borderRadius: '8px',
-            border: '1px solid rgba(255,255,255,0.1)',
-            backgroundColor: '#151515',
-            color: '#fff',
+            border: '1px solid var(--line)',
+            backgroundColor: 'var(--field)',
+            color: 'var(--text)',
             fontSize: '16px', // Smaller text makes iPhones zoom in when the box is tapped
             marginBottom: '0.75rem'
           }}
@@ -83,9 +83,9 @@ const SidePanel: React.FC<SidePanelProps> = ({
                   borderRadius: '20px',
                   border: isSelected ? `1px solid ${cat.color}` : '1px solid rgba(255,255,255,0.06)',
                   background: isSelected ? `${cat.color}15` : 'rgba(255,255,255,0.02)',
-                  color: isSelected ? cat.color : '#888',
+                  color: isSelected ? cat.color : 'var(--text-soft)',
                   fontSize: '0.75rem',
-                  fontWeight: '700',
+                  fontWeight: '600',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                   transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
@@ -100,9 +100,9 @@ const SidePanel: React.FC<SidePanelProps> = ({
 
       <div style={{ flex: 1, overflowY: 'auto', paddingBottom: isMobile ? '6rem' : 0 }}>
         {loading ? (
-          <div style={{ textAlign: 'center', color: '#666', marginTop: '2rem' }}>Loading stories...</div>
+          <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>Loading stories...</div>
         ) : signals.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#666', marginTop: '2rem' }}>No stories match your search or filter.</div>
+          <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>No stories match your search or filter.</div>
         ) : (
           signals.map(signal => (
             <SignalCard

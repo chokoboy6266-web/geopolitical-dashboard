@@ -6,10 +6,10 @@ import Globe from 'react-globe.gl';
 import ArticlesView from './ArticlesView';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  security: '#f03e3e',
-  energy: '#fab005',
-  technology: '#15aabf',
-  diplomacy: '#40c057'
+  security: '#FF6B7A',
+  energy: '#F2C94C',
+  technology: '#4CC3FF',
+  diplomacy: '#5FD9A5'
 };
 
 const Dashboard: React.FC = () => {
@@ -112,7 +112,7 @@ const Dashboard: React.FC = () => {
       lat: s.coordinates.lat,
       lng: s.coordinates.lng,
       isSelected,
-      color: CATEGORY_COLORS[s.category] || '#f03e3e',
+      color: CATEGORY_COLORS[s.category] || '#FF6B7A',
       id: s.id,
       signalRef: s
     };
@@ -126,7 +126,7 @@ const Dashboard: React.FC = () => {
         startLng: s.coordinates.lng,
         endLat: conn.targetCoords.lat,
         endLng: conn.targetCoords.lng,
-        color: [CATEGORY_COLORS[s.category], '#ffffff'],
+        color: [CATEGORY_COLORS[s.category], '#F3EEFF'],
         altitude: 0.35,
         stroke: 1.0,
         dashLength: 0.6,
@@ -182,7 +182,7 @@ const Dashboard: React.FC = () => {
     const tooltip = tooltipRef.current;
     if (!tooltip) return;
     tooltip.innerHTML = '';
-    tooltip.style.setProperty('--tooltip-color', CATEGORY_COLORS[signal.category] || '#4dabf7');
+    tooltip.style.setProperty('--tooltip-color', CATEGORY_COLORS[signal.category]);
     tooltip.style.left = `${anchorRect.left + anchorRect.width / 2}px`;
     tooltip.style.top = `${anchorRect.top}px`;
     tooltip.style.display = 'block';
@@ -194,10 +194,10 @@ const Dashboard: React.FC = () => {
 
     const meta = document.createElement('div');
     meta.className = 'tooltip-meta';
-    const categoryColor = CATEGORY_COLORS[signal.category] || '#4dabf7';
+    const categoryColor = CATEGORY_COLORS[signal.category];
     meta.appendChild(buildTooltipBadge(signal.category.toUpperCase(), categoryColor, `${categoryColor}18`));
     if (signal.source) {
-      meta.appendChild(buildTooltipBadge(signal.source, '#aaa', 'rgba(255,255,255,0.06)'));
+      meta.appendChild(buildTooltipBadge(signal.source, 'var(--text-soft)', 'rgba(255,255,255,0.06)'));
     }
     tooltip.appendChild(meta);
   };
@@ -237,12 +237,12 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: '#000' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: 'var(--ground)' }}>
       
       {/* Top Global Navigation Bar */}
       <header style={{
         height: '60px',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--surface)',
         borderBottom: '1px solid rgba(255,255,255,0.05)',
         display: 'flex',
         alignItems: 'center',
@@ -253,44 +253,15 @@ const Dashboard: React.FC = () => {
         flexShrink: 0
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '0.8rem' : '1.5rem' }}>
-          <h1 style={{ fontSize: isMobile ? '1.05rem' : '1.25rem', fontWeight: '900', letterSpacing: '-0.02em', margin: 0, color: '#fff' }}>
-            GEOPOLITICAL DASHBOARD
+          <h1 className="wordmark">
+            <img src="/brand/logo-mark.svg" alt="" width={34} height={34} />
+            Geopolitical Dashboard
           </h1>
           
           {/* Navigation Tabs - phones use the bottom bar instead */}
-          {!isMobile && <nav style={{ display: 'flex', gap: '0.3rem' }}>
-            <button 
-              onClick={() => handleTabChange('globe')}
-              style={{
-                background: activeTab !== 'articles' ? 'rgba(77, 171, 247, 0.1)' : 'transparent',
-                border: activeTab !== 'articles' ? '1px solid rgba(77, 171, 247, 0.3)' : '1px solid transparent',
-                color: activeTab !== 'articles' ? '#4dabf7' : '#aaa',
-                padding: '0.35rem 0.8rem',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '0.75rem',
-                fontWeight: 'bold',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              🌐 Globe
-            </button>
-            <button 
-              onClick={() => handleTabChange('articles')}
-              style={{
-                background: activeTab === 'articles' ? 'rgba(77, 171, 247, 0.1)' : 'transparent',
-                border: activeTab === 'articles' ? '1px solid rgba(77, 171, 247, 0.3)' : '1px solid transparent',
-                color: activeTab === 'articles' ? '#4dabf7' : '#aaa',
-                padding: '0.35rem 0.8rem',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '0.75rem',
-                fontWeight: 'bold',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              📚 Library
-            </button>
+          {!isMobile && <nav style={{ display: 'flex', gap: '1.5rem' }}>
+            <button className={`nav-tab${activeTab !== 'articles' ? ' active' : ''}`} onClick={() => handleTabChange('globe')}>Globe</button>
+            <button className={`nav-tab${activeTab === 'articles' ? ' active' : ''}`} onClick={() => handleTabChange('articles')}>Library</button>
           </nav>}
         </div>
 
@@ -300,18 +271,9 @@ const Dashboard: React.FC = () => {
             href="https://t.me/IndiaWorldIntel" 
             target="_blank"
             rel="noreferrer"
-            style={{ 
-              background: '#0088cc', 
-              color: 'white', 
-              fontSize: '0.7rem', 
-              padding: '0.35rem 0.7rem', 
-              borderRadius: '6px', 
-              textDecoration: 'none',
-              fontWeight: 'bold',
-              boxShadow: '0 0 10px rgba(0, 136, 204, 0.3)'
-            }}
+            className="join-link"
           >
-            🚀 Join Feed
+            Join on Telegram
           </a>
         </div>
       </header>
@@ -337,14 +299,18 @@ const Dashboard: React.FC = () => {
             }}>
               {loading ? (
                 <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <div className="loading-spinner">Initializing Globe...</div>
+                  <div className="loading-spinner">Loading the globe...</div>
                 </div>
               ) : (
                 <Globe
                   ref={globeRef}
-                  globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+                  onGlobeReady={() => {
+                    // The night map is too dark to recognise countries under the default lights
+                    globeRef.current.lights().forEach((light: { intensity: number }) => { light.intensity *= 3; });
+                  }}
+                  globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
                   bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-                  backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+                  backgroundColor="#0b0716"
                   
                   htmlElementsData={pointsData}
                   htmlLat="lat"
@@ -364,8 +330,8 @@ const Dashboard: React.FC = () => {
                   arcDashGap="dashGap"
                   arcDashAnimateTime="dashAnimateTime"
 
-                  atmosphereColor="#8ec6ff"
-                  atmosphereAltitude={0.15}
+                  atmosphereColor="#9b7ff0"
+                  atmosphereAltitude={0.2}
                   width={isMobile ? window.innerWidth : window.innerWidth - 400} // 400 = side panel
                   height={window.innerHeight - 60} // 60 = header
                 />
@@ -410,7 +376,7 @@ const Dashboard: React.FC = () => {
           zIndex: 1000,
           display: 'flex',
           gap: '0.5rem',
-          background: 'rgba(0,0,0,0.85)',
+          background: 'rgba(24, 17, 43, 0.92)',
           padding: '0.4rem 0.6rem',
           borderRadius: '40px',
           border: '1px solid rgba(255,255,255,0.15)',
@@ -426,14 +392,14 @@ const Dashboard: React.FC = () => {
               padding: '0.4rem 0.9rem', 
               borderRadius: '20px', 
               border: 'none', 
-              background: activeTab === 'globe' ? '#4dabf7' : 'transparent',
-              color: activeTab === 'globe' ? '#000' : '#fff',
+              background: activeTab === 'globe' ? 'var(--accent)' : 'transparent',
+              color: activeTab === 'globe' ? 'var(--ground)' : 'var(--text)',
               fontSize: '0.75rem',
               fontWeight: 'bold',
               cursor: 'pointer'
             }}
           >
-            🌐 Map
+            Map
           </button>
           <button 
             onClick={() => {
@@ -444,14 +410,14 @@ const Dashboard: React.FC = () => {
               padding: '0.4rem 0.9rem', 
               borderRadius: '20px', 
               border: 'none', 
-              background: activeTab === 'news' ? '#4dabf7' : 'transparent',
-              color: activeTab === 'news' ? '#000' : '#fff',
+              background: activeTab === 'news' ? 'var(--accent)' : 'transparent',
+              color: activeTab === 'news' ? 'var(--ground)' : 'var(--text)',
               fontSize: '0.75rem',
               fontWeight: 'bold',
               cursor: 'pointer'
             }}
           >
-            🗞️ News
+            News
           </button>
           <button 
             onClick={() => handleTabChange('articles')}
@@ -459,14 +425,14 @@ const Dashboard: React.FC = () => {
               padding: '0.4rem 0.9rem', 
               borderRadius: '20px', 
               border: 'none', 
-              background: activeTab === 'articles' ? '#4dabf7' : 'transparent',
-              color: activeTab === 'articles' ? '#000' : '#fff',
+              background: activeTab === 'articles' ? 'var(--accent)' : 'transparent',
+              color: activeTab === 'articles' ? 'var(--ground)' : 'var(--text)',
               fontSize: '0.75rem',
               fontWeight: 'bold',
               cursor: 'pointer'
             }}
           >
-            📚 Library
+            Library
           </button>
         </div>
       )}

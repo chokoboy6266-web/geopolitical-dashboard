@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchArticles } from '../services/aiService';
+import { fetchArticles, withoutSource } from '../services/aiService';
 import type { Article } from '../services/aiService';
 
 interface ArticlesViewProps {
@@ -48,71 +48,17 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
       
       if (!title) return null;
 
-      // Icon and color coding by section type
-      let icon = '📋';
-      let accentColor = '#4dabf7';
-      let bgGrad = 'rgba(77, 171, 247, 0.03)';
-      let borderCol = 'rgba(77, 171, 247, 0.15)';
-
-      if (title.toLowerCase().includes('strategic')) {
-        icon = '🧠';
-        accentColor = '#f03e3e'; // Red for risk/strategy
-        bgGrad = 'rgba(240, 62, 62, 0.03)';
-        borderCol = 'rgba(240, 62, 62, 0.15)';
-      } else if (title.toLowerCase().includes('economic') || title.toLowerCase().includes('resource')) {
-        icon = '⚡';
-        accentColor = '#fab005'; // Yellow/Gold for economics/energy
-        bgGrad = 'rgba(250, 176, 5, 0.03)';
-        borderCol = 'rgba(250, 176, 5, 0.15)';
-      } else if (title.toLowerCase().includes('path') || title.toLowerCase().includes('watch')) {
-        icon = '👁️';
-        accentColor = '#12b886'; // Teal for future watch
-        bgGrad = 'rgba(18, 184, 134, 0.03)';
-        borderCol = 'rgba(18, 184, 134, 0.15)';
-      }
-
       return (
-        <div 
-          key={idx} 
-          style={{ 
-            background: bgGrad,
-            border: `1px solid ${borderCol}`,
-            borderRadius: '12px',
-            padding: '1.5rem',
-            marginBottom: '1.25rem',
-            boxShadow: `0 4px 20px rgba(0,0,0,0.15)`,
-            transition: 'transform 0.2s ease'
-          }}
-        >
-          <h3 style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '0.6rem', 
-            color: accentColor, 
-            fontSize: '1.1rem', 
-            fontWeight: '800', 
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            margin: '0 0 0.8rem 0'
-          }}>
-            <span>{icon}</span> {title}
-          </h3>
-          <p style={{ 
-            color: '#ddd', 
-            lineHeight: '1.6', 
-            fontSize: '0.95rem', 
-            margin: 0,
-            whiteSpace: 'pre-line' 
-          }}>
-            {body}
-          </p>
-        </div>
+        <section key={idx}>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </section>
       );
     });
   };
 
   return (
-    <div style={{ display: 'flex', width: '100%', height: '100%', backgroundColor: '#050505', color: '#fff' }}>
+    <div style={{ display: 'flex', width: '100%', height: '100%', backgroundColor: 'var(--ground)', color: 'var(--text)' }}>
       
       {/* Sidebar List */}
       <div style={{ 
@@ -121,7 +67,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
         display: showList ? 'flex' : 'none', 
         flexDirection: 'column', 
         height: '100%',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--surface)',
         flexShrink: 0
       }}>
         <div style={{ padding: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
@@ -136,8 +82,8 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               padding: '0.6rem 1rem', 
               borderRadius: '8px', 
               border: '1px solid rgba(255,255,255,0.1)', 
-              backgroundColor: '#151515', 
-              color: '#fff',
+              backgroundColor: 'var(--field)', 
+              color: 'var(--text)',
               fontSize: '0.85rem' 
             }}
           />
@@ -145,9 +91,9 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
 
         <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '1rem 1rem 6rem' : '1rem' }}>
           {loading ? (
-            <div style={{ textAlign: 'center', color: '#666', marginTop: '2rem' }}>Loading articles...</div>
+            <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>Loading articles...</div>
           ) : filteredArticles.length === 0 ? (
-            <div style={{ textAlign: 'center', color: '#666', marginTop: '2rem' }}>No articles found.</div>
+            <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>No articles found.</div>
           ) : (
             filteredArticles.map(art => {
               const isActive = currentArticle && art.id === currentArticle.id;
@@ -159,8 +105,8 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                     padding: '1rem', 
                     borderRadius: '8px', 
                     cursor: 'pointer', 
-                    backgroundColor: isActive ? 'rgba(77, 171, 247, 0.1)' : 'transparent',
-                    border: isActive ? '1px solid rgba(77, 171, 247, 0.3)' : '1px solid transparent',
+                    backgroundColor: isActive ? 'rgba(255, 138, 61, 0.1)' : 'transparent',
+                    border: isActive ? '1px solid rgba(255, 138, 61, 0.3)' : '1px solid transparent',
                     marginBottom: '0.5rem',
                     transition: 'all 0.2s ease'
                   }}
@@ -169,12 +115,12 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                     margin: '0 0 0.5rem 0', 
                     fontSize: '0.9rem', 
                     fontWeight: '700', 
-                    color: isActive ? '#4dabf7' : '#fff',
+                    color: isActive ? 'var(--accent)' : 'var(--text)',
                     lineHeight: '1.4'
                   }}>
-                    {art.title}
+                    {withoutSource(art.title)}
                   </h4>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#666' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-quiet)' }}>
                     <span>{art.source}</span>
                     <span>{new Date(art.date).toLocaleDateString()}</span>
                   </div>
@@ -186,21 +132,21 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
       </div>
 
       {/* Reader Panel */}
-      <div style={{ flex: 1, display: showReader ? 'flex' : 'none', flexDirection: 'column', height: '100%', overflowY: 'auto', backgroundColor: '#050505' }}>
+      <div style={{ flex: 1, display: showReader ? 'flex' : 'none', flexDirection: 'column', height: '100%', overflowY: 'auto', backgroundColor: 'var(--ground)' }}>
         {loading ? (
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
-            Retrieving Strategic Intelligence...
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-quiet)' }}>
+            Loading article...
           </div>
         ) : !currentArticle ? (
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-quiet)' }}>
             Select an article from the library to begin reading.
           </div>
         ) : (
-          <div style={{ padding: isMobile ? '1.25rem 1.25rem 6rem' : '2.5rem max(2rem, 8%)', maxWidth: '850px', margin: '0 auto', width: '100%' }}>
+          <div style={{ padding: isMobile ? '1.25rem 1.25rem 6rem' : '2.5rem max(2rem, 8%)', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
             {isMobile && (
               <button
                 onClick={() => onSelectArticle(null)}
-                style={{ background: 'transparent', border: 'none', color: '#4dabf7', fontSize: '0.9rem', padding: '0.5rem 0', marginBottom: '0.5rem', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: 'var(--accent)', fontSize: '0.9rem', padding: '0.5rem 0', marginBottom: '0.5rem', cursor: 'pointer' }}
               >
                 ← All articles
               </button>
@@ -208,7 +154,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
 
             {/* Creator masthead */}
             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 'bold', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#4dabf7' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 'bold', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)' }}>
                 Shivam Punjabi
               </span>
             </div>
@@ -216,8 +162,8 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
             {/* Header metadata */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1rem' }}>
               <span style={{ 
-                background: 'rgba(77, 171, 247, 0.15)', 
-                color: '#4dabf7', 
+                background: 'rgba(255, 138, 61, 0.15)', 
+                color: 'var(--accent)', 
                 fontSize: '0.7rem', 
                 padding: '0.2rem 0.6rem', 
                 borderRadius: '4px', 
@@ -227,21 +173,19 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               }}>
                 Strategic Analysis
               </span>
-              <span style={{ fontSize: '0.8rem', color: '#666' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-quiet)' }}>
                 {new Date(currentArticle.date).toLocaleDateString(undefined, { dateStyle: 'long' })}
               </span>
             </div>
 
             {/* Title */}
-            <h1 style={{ 
-              fontSize: isMobile ? '1.5rem' : '2.25rem', 
-              fontWeight: '850', 
-              color: '#fff', 
-              lineHeight: '1.25',
-              letterSpacing: '-0.02em',
+            <h1 className="article-title" style={{ 
+              fontSize: isMobile ? '2rem' : '3rem', 
+              color: 'var(--text)', 
+              lineHeight: '1.08',
               margin: '0 0 1.5rem 0'
             }}>
-              {currentArticle.title}
+              {withoutSource(currentArticle.title)}
             </h1>
 
             {/* Author/Source Badge & Share buttons */}
@@ -260,17 +204,17 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                   width: '32px', 
                   height: '32px', 
                   borderRadius: '50%', 
-                  background: 'linear-gradient(135deg, #4dabf7, #228be6)',
+                  background: 'var(--accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '0.8rem',
                   fontWeight: 'bold',
-                  color: '#000'
+                  color: 'var(--ground)'
                 }}>
                   SP
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#666' }}>Creator</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-quiet)' }}>Creator</div>
               </div>
 
               {/* Share links */}
@@ -282,7 +226,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                   style={{ 
                     background: 'rgba(255,255,255,0.05)', 
                     border: '1px solid rgba(255,255,255,0.1)', 
-                    color: '#fff', 
+                    color: 'var(--text)', 
                     padding: '0.4rem 0.8rem', 
                     borderRadius: '6px', 
                     fontSize: '0.75rem', 
@@ -293,7 +237,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                     gap: '0.4rem'
                   }}
                 >
-                  🚀 Share on X
+                  Share on X
                 </a>
                 <a 
                   href={`https://wa.me/?text=${encodeURIComponent(`🚨 Shivam Punjabi Intel Digest: ${currentArticle.title}\n\nRead the full report here: `)}${encodeURIComponent(window.location.href)}`}
@@ -313,7 +257,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                     gap: '0.4rem'
                   }}
                 >
-                  📱 WhatsApp
+                  WhatsApp
                 </a>
                 <a 
                   href={currentArticle.sourceUrl}
@@ -322,7 +266,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                   style={{ 
                     background: 'rgba(255, 255, 255, 0.02)', 
                     border: '1px solid rgba(255,255,255,0.05)', 
-                    color: '#aaa', 
+                    color: 'var(--text-soft)', 
                     padding: '0.4rem 0.8rem', 
                     borderRadius: '6px', 
                     fontSize: '0.75rem', 
@@ -332,26 +276,13 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                     gap: '0.4rem'
                   }}
                 >
-                  🌐 Original Source
+                  Original Source
                 </a>
               </div>
             </div>
 
             {/* Quick Summary Block */}
-            <div style={{ 
-              background: 'rgba(77, 171, 247, 0.05)', 
-              borderLeft: '4px solid #4dabf7', 
-              padding: '1.25rem', 
-              borderRadius: '0 8px 8px 0', 
-              marginBottom: '2rem' 
-            }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#4dabf7', textTransform: 'uppercase', display: 'block', marginBottom: '0.4rem' }}>
-                Bullet Summary (Telegram Feed)
-              </span>
-              <p style={{ margin: 0, color: '#eee', fontStyle: 'italic', fontSize: '0.95rem', lineHeight: '1.5' }}>
-                "{currentArticle.telegramAnalysis}"
-              </p>
-            </div>
+            <p className="article-brief">{currentArticle.telegramAnalysis}</p>
 
             {/* Markdown rendered sections */}
             <div className="article-body">

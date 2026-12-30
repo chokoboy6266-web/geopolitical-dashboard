@@ -111,10 +111,13 @@ const getCategoryFromText = (title: string, summary: string): ThreatCategory => 
   return "security";
 };
 
+// Google News titles end in " - Source", which is shown separately
+export const withoutSource = (title: string): string => title.replace(/ - [^-]+$/, '');
+
 // Only draws a line to a country the headline itself names. The " - Source" suffix is dropped
 // first, otherwise "The Times of India" would link every one of its stories to India.
 const getConnectionsFromTitle = (sourceCountry: string, title: string, category: ThreatCategory): ArcConnection[] => {
-  const headline = title.replace(/ - [^-]+$/, '');
+  const headline = withoutSource(title);
   const type = ({ security: 'tension', diplomacy: 'alliance', energy: 'trade', technology: 'tech' } as const)[category];
 
   return Object.entries(countryCoordinates)

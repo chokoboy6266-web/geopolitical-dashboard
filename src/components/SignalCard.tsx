@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
+import { withoutSource } from "../services/aiService";
 import type { Signal } from "../services/aiService";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  security: '#f03e3e',
-  energy: '#fab005',
-  technology: '#15aabf',
-  diplomacy: '#40c057'
+  security: '#FF6B7A',
+  energy: '#F2C94C',
+  technology: '#4CC3FF',
+  diplomacy: '#5FD9A5'
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -37,7 +38,7 @@ const linkStyle: React.CSSProperties = {
   background: 'none',
   border: 'none',
   padding: '0.4rem 0',
-  color: '#aaa',
+  color: 'var(--text-soft)',
   fontSize: '0.8rem',
   fontFamily: 'inherit',
   textDecoration: 'none',
@@ -51,7 +52,7 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
 
   const analysis = signal.analysis;
   const categoryColor = CATEGORY_COLORS[signal.category];
-  const headline = signal.summary.replace(/ - [^-]+$/, ''); // The source is already shown above it
+  const headline = withoutSource(signal.summary);
 
   useEffect(() => {
     if (isSelected) cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -78,13 +79,13 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
 
       {isSelected && (
         <div style={{ padding: '0 1.25rem 1.25rem', animation: 'slideDown 0.25s ease' }}>
-          <p style={{ color: '#bbb', fontSize: '0.9rem', lineHeight: '1.55', marginBottom: '1rem' }}>
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', lineHeight: '1.55', marginBottom: '1rem' }}>
             {analysis?.keyTakeaway || signal.whyItMatters}
           </p>
 
           <button
             onClick={onReadAnalysis}
-            style={{ width: '100%', background: '#4dabf7', color: '#000', border: 'none', padding: '0.7rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer', marginBottom: '0.5rem' }}
+            style={{ width: '100%', background: 'var(--accent)', color: 'var(--ground)', border: 'none', padding: '0.7rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer', marginBottom: '0.5rem' }}
           >
             Read full analysis
           </button>
@@ -104,8 +105,8 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
             <dl style={{ marginTop: '0.75rem', fontSize: '0.85rem', lineHeight: '1.5' }}>
               {angles.map(([label, text]) => (
                 <div key={label} style={{ marginBottom: '0.75rem' }}>
-                  <dt style={{ color: '#4dabf7', fontWeight: '600' }}>{label}</dt>
-                  <dd style={{ color: '#bbb' }}>{text}</dd>
+                  <dt style={{ color: 'var(--accent)', fontWeight: '600' }}>{label}</dt>
+                  <dd style={{ color: 'var(--text-soft)' }}>{text}</dd>
                 </div>
               ))}
             </dl>
