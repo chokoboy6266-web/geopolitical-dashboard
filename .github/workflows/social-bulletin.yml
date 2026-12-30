@@ -10,4 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger bulletin endpoint
-        run: curl -sf https://geopolitical-dashboard-steel.vercel.app/api/bulletin
+        run: |
+          curl -sS --fail-with-body -H "Authorization: Bearer $CRON_SECRET" https://geopolitical-dashboard-steel.vercel.app/api/bulletin
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}

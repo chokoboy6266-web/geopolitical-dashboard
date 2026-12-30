@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isAuthorized } from './_lib/auth.js';
 import { postToBluesky, postToThreads } from './_lib/social.js';
 import { fetchNewsItems } from './_lib/news.js';
 import { getHashtags } from './_lib/hashtags.js';
@@ -70,6 +71,8 @@ ${newsItems.slice(0, 10).map((item, index) => `${index + 1}. <b>${escapeHTML(ite
 }
 
 export default async function handler(req: any, res: any) {
+  if (!isAuthorized(req)) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     // Determine morning or night
     const currentHour = new Date().getUTCHours();

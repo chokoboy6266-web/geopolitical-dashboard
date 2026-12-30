@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isAuthorized } from './_lib/auth.js';
 import { postToBluesky, postToThreads } from './_lib/social.js';
 import { fetchNewsItems, selectDiverseNews } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
@@ -44,6 +45,8 @@ async function getSocialHook(title: string, source: string): Promise<string> {
 }
 
 export default async function handler(req: any, res: any) {
+  if (!isAuthorized(req)) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     const newsItems = await fetchNewsItems();
     if (newsItems.length === 0) return res.status(200).json({ status: 'no valid news' });
@@ -66,7 +69,14 @@ export default async function handler(req: any, res: any) {
       return res.status(200).json({ status: 'skipped', reason: 'No fresh headlines' });
     }
 
-    const results = await Promise.allSettled(selected.map(async item => {
+    // Saved before posting, so a failed save can never lead to the same story being posted again.
+    const updatedHistory = [
+      ...selected.map(item => ({ title: item.title, source: item.source, date: new Date().toISOString() })),
+      ...headlineHistory
+    ].slice(0, MAX_HISTORY);
+    await updateJsonFile(HEADLINES_FILE, updatedHistory, 'Update posted headlines log [skip ci]');
+
+    await Promise.allSettled(selected.map(async item => {
       const hook = await getSocialHook(item.title, item.source);
       const hashtags = getHashtags(item.title);
       const imageUrl = getRepresentationalImage(item.title);
@@ -85,14 +95,7 @@ export default async function handler(req: any, res: any) {
       ]);
     }));
 
-    const posted = selected.filter((_, i) => results[i].status === 'fulfilled');
-    const updatedHistory = [
-      ...posted.map(item => ({ title: item.title, source: item.source, date: new Date().toISOString() })),
-      ...headlineHistory
-    ].slice(0, MAX_HISTORY);
-    await updateJsonFile(HEADLINES_FILE, updatedHistory, 'Update posted headlines log [skip ci]');
-
-    return res.status(200).json({ status: 'success', posted: posted.map(item => item.title) });
+    return res.status(200).json({ status: 'success', posted: selected.map(item => item.title) });
 
   } catch (error: any) {
     console.error('BULLETIN ERROR:', error);

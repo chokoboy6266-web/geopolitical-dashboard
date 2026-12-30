@@ -92,6 +92,7 @@ BLUESKY_HANDLE=your_bluesky_handle.bsky.social
 BLUESKY_APP_PASSWORD=your_bluesky_app_password
 THREADS_ACCESS_TOKEN=your_threads_long_lived_token
 THREADS_USER_ID=your_threads_numeric_user_id
+CRON_SECRET=long_random_string_also_saved_as_a_github_actions_secret
 ```
 
 ### Local Dev Verification

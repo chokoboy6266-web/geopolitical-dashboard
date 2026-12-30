@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isAuthorized } from './_lib/auth.js';
 import { fetchNewsItems, selectDiverseNews } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
 
@@ -78,6 +79,8 @@ function escapeHTML(str: string) {
 }
 
 export default async function handler(req: any, res: any) {
+  if (!isAuthorized(req)) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     const newsItems = await fetchNewsItems();
     if (newsItems.length === 0) return res.status(200).json({ status: 'no valid news' });

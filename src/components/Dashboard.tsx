@@ -283,43 +283,6 @@ const Dashboard: React.FC = () => {
 
         {/* Global Action Header Items */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          {!isMobile && (
-            <button 
-              onClick={async (e) => {
-                const btn = e.currentTarget;
-                const originalText = btn.innerText;
-                btn.innerText = '📡 Sweeping...';
-                btn.disabled = true;
-                try {
-                  await fetch('/api/poll');
-                  btn.innerText = '✅ Alert Sent';
-                  setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
-                  }, 3000);
-                } catch (err) {
-                  btn.innerText = '❌ Failed';
-                  setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
-                  }, 3000);
-                }
-              }}
-              style={{ 
-                background: 'rgba(77, 171, 247, 0.1)', 
-                border: '1px solid rgba(77, 171, 247, 0.2)', 
-                color: '#4dabf7', 
-                fontSize: '0.7rem', 
-                padding: '0.35rem 0.7rem', 
-                borderRadius: '6px', 
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              📡 Manual Intel Sweep
-            </button>
-          )}
           <a 
             href="https://t.me/IndiaWorldIntel" 
             target="_blank"
