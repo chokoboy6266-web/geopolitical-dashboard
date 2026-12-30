@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import CountryViews from './CountryViews';
 import { fetchArticles, withoutSource } from '../services/aiService';
 import type { Article } from '../services/aiService';
 
@@ -220,6 +221,13 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                 </a>
               </div>
             </div>
+
+            {currentArticle.coverage && (
+              <>
+                <h2 className="views-heading">How {currentArticle.coverage.length} countries report it</h2>
+                <CountryViews coverage={currentArticle.coverage} agree={currentArticle.agree} differ={currentArticle.differ} />
+              </>
+            )}
 
             {/* Quick Summary Block */}
             <p className="article-brief">{currentArticle.telegramAnalysis}</p>

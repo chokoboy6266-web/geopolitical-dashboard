@@ -1,20 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
+import { CATEGORIES } from "../categories";
+import CountryViews from "./CountryViews";
 import { withoutSource } from "../services/aiService";
 import type { Signal } from "../services/aiService";
-
-const CATEGORY_COLORS: Record<string, string> = {
-  security: '#FF6B7A',
-  energy: '#F2C94C',
-  technology: '#4CC3FF',
-  diplomacy: '#5FD9A5'
-};
-
-const CATEGORY_LABELS: Record<string, string> = {
-  security: 'Security',
-  energy: 'Energy',
-  technology: 'Tech',
-  diplomacy: 'Diplomacy'
-};
 
 interface SignalCardProps {
   signal: Signal;
@@ -23,6 +11,7 @@ interface SignalCardProps {
   onSelect: () => void;
   onShowOnGlobe: () => void;
   onReadAnalysis: () => void;
+  onResearch: (topic: string) => void;
 }
 
 const timeAgo = (date: string): string => {
@@ -46,33 +35,25 @@ const linkStyle: React.CSSProperties = {
 };
 
 // A closed card is just the headline. Opening it (by click, or from its dot on the globe) shows the rest.
-const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, onSelect, onShowOnGlobe, onReadAnalysis }) => {
+const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, onSelect, onShowOnGlobe, onReadAnalysis, onResearch }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [showAngles, setShowAngles] = useState(false);
+  const [showViews, setShowViews] = useState(false);
 
-  const analysis = signal.analysis;
-  const categoryColor = CATEGORY_COLORS[signal.category];
+  const { coverage, agree, differ, risk, riskReason, topic } = signal.article;
+  const { color: categoryColor, label } = CATEGORIES[signal.category];
   const headline = withoutSource(signal.summary);
 
   useEffect(() => {
     if (isSelected) cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [isSelected]);
 
-  const insight = analysis ? `\n\n💡 ${analysis.keyTakeaway.split('.')[0]}.` : '';
-  const shareText = `${headline}${insight}\n\n${signal.sourceUrl}\n\n#Geopolitics`;
-
-  const angles = analysis && [
-    ['Strategic', analysis.perspectives.strategic],
-    ['Economic', analysis.perspectives.economic],
-    ['Risk', analysis.perspectives.risk],
-    ['Impact', analysis.secondOrderImpact.strategic]
-  ];
+  const shareText = `${headline}\n\n${signal.sourceUrl}\n\n#Geopolitics`;
 
   return (
     <div ref={cardRef} className={`story${isSelected ? ' open' : ''}`} style={{ borderLeftColor: isSelected ? categoryColor : 'transparent' }}>
       <button className="story-head" onClick={onSelect} aria-expanded={isSelected}>
         <span className="story-meta">
-          <span style={{ color: categoryColor }}>● {CATEGORY_LABELS[signal.category]}</span> · {signal.source} · {timeAgo(signal.date)}
+          <span style={{ color: categoryColor }}>● {label}</span> · {signal.source} · {timeAgo(signal.date)}{coverage && ` · ${coverage.length} countries`}
         </span>
         <span className="story-title">{headline}</span>
       </button>
@@ -80,8 +61,23 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
       {isSelected && (
         <div style={{ padding: '0 1.25rem 1.25rem', animation: 'slideDown 0.25s ease' }}>
           <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', lineHeight: '1.55', marginBottom: '1rem' }}>
-            {analysis?.keyTakeaway || signal.whyItMatters}
+            {signal.takeaway}
           </p>
+
+          {risk && (
+            <div className="risk">
+              <div className="risk-label"><strong>Risk {risk}/10</strong> AI estimate</div>
+              <div className="risk-bar"><div style={{ width: `${risk * 10}%` }} /></div>
+              {riskReason && <p>{riskReason}</p>}
+            </div>
+          )}
+
+          {coverage && (
+            <button className="compare-button" onClick={() => setShowViews(!showViews)} aria-expanded={showViews}>
+              {showViews ? 'Hide country views' : `See how ${coverage.length} countries report it`}
+            </button>
+          )}
+          {showViews && coverage && <CountryViews coverage={coverage} agree={agree} differ={differ} />}
 
           <button
             onClick={onReadAnalysis}
@@ -91,26 +87,12 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
           </button>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 1.1rem' }}>
-            {isMobile && <button onClick={onShowOnGlobe} style={linkStyle}>Show on map</button>}
-            {analysis && (
-              <button onClick={() => setShowAngles(!showAngles)} aria-expanded={showAngles} style={linkStyle}>
-                {showAngles ? 'Fewer angles' : 'More angles'}
-              </button>
-            )}
+            {isMobile && signal.coordinates && <button onClick={onShowOnGlobe} style={linkStyle}>Show on map</button>}
+            {topic && <button onClick={() => onResearch(topic)} style={linkStyle}>Research this</button>}
             <a href={signal.sourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>Source ↗</a>
             <a href={`https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" style={linkStyle}>Share on X ↗</a>
           </div>
 
-          {showAngles && angles && (
-            <dl style={{ marginTop: '0.75rem', fontSize: '0.85rem', lineHeight: '1.5' }}>
-              {angles.map(([label, text]) => (
-                <div key={label} style={{ marginBottom: '0.75rem' }}>
-                  <dt style={{ color: 'var(--accent)', fontWeight: '600' }}>{label}</dt>
-                  <dd style={{ color: 'var(--text-soft)' }}>{text}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
       )}
     </div>

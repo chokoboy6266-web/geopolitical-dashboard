@@ -587,47 +587,77 @@ input:focus-visible {
 /* Globe Signal Markers */
 .globe-marker {
   position: relative;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
   pointer-events: auto;
 }
 
-.globe-marker .marker-dot {
+.globe-marker > * {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--marker-color, #ff8a3d);
-  box-shadow: 0 0 10px 1px var(--marker-color, #ff8a3d);
+}
+
+.marker-icon {
+  display: grid;
+  place-items: center;
+  background: var(--marker-color);
+  border: 2px solid var(--ground);
+  box-shadow: 0 0 12px var(--marker-color);
   transition: transform 0.2s ease;
 }
 
-.globe-marker .marker-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--marker-color, #ff8a3d);
-  opacity: 0.55;
-  animation: marker-pulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.marker-icon svg {
+  width: 62%;
+  fill: var(--ground);
 }
 
-.globe-marker.selected .marker-ring {
-  animation-duration: 1.4s;
+.globe-marker:hover .marker-icon {
+  transform: scale(1.25);
+}
+
+.marker-ring {
+  border: 1.5px solid var(--marker-color);
+  animation: marker-ring var(--ring-time) ease-out infinite;
+}
+
+.marker-ring.late {
+  animation-delay: calc(var(--ring-time) / 2);
+  opacity: 0;
+}
+
+.marker-sweep {
+  display: none;
 }
 
 .globe-marker.selected {
   z-index: 1;
+  width: 34px;
+  height: 34px;
 }
 
-.globe-marker.selected .marker-dot {
-  border: 3px solid var(--text);
+.globe-marker.selected .marker-icon {
+  border-color: var(--text);
 }
 
-.globe-marker:hover .marker-dot {
-  transform: scale(1.25);
+/* A radar beam circles the open story */
+.globe-marker.selected .marker-sweep {
+  display: block;
+  inset: -26px;
+  border: 1px solid var(--marker-color);
+  background: conic-gradient(transparent 60%, var(--marker-color));
+  opacity: 0.55;
+  animation: marker-sweep 2.4s linear infinite;
 }
 
-@keyframes marker-pulse {
-  0% { transform: scale(1); opacity: 0.55; }
-  75%, 100% { transform: scale(2.8); opacity: 0; }
+@keyframes marker-ring {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes marker-sweep {
+  to { transform: rotate(360deg); }
 }
 
 /* Globe Marker Tooltip */
@@ -668,4 +698,246 @@ input:focus-visible {
   letter-spacing: 0.04em;
   padding: 0.15rem 0.5rem;
   border-radius: 20px;
+}
+
+/* Risk score */
+.risk {
+  margin-bottom: 1rem;
+  color: var(--text-quiet);
+  font-size: 0.8rem;
+}
+
+.risk-label strong {
+  margin-right: 0.35rem;
+  color: var(--text);
+}
+
+.risk-bar {
+  height: 4px;
+  margin: 0.4rem 0;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.risk-bar div {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Country views */
+.compare-button {
+  width: 100%;
+  margin-bottom: 0.6rem;
+  padding: 0.65rem;
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.views {
+  margin: 0.6rem 0 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.views-heading {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.views-point {
+  margin-bottom: 0.8rem;
+  color: var(--text-soft);
+}
+
+.views-point strong {
+  display: block;
+  color: var(--text);
+}
+
+.views ul {
+  padding: 0;
+  list-style: none;
+}
+
+.views li {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+}
+
+.views-country {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.views-country span {
+  margin-left: 0.5rem;
+  color: var(--text-quiet);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.views a {
+  color: var(--text-quiet);
+  font-size: 0.82rem;
+}
+
+.views-note {
+  color: var(--text-quiet);
+  font-size: 0.78rem;
+}
+
+/* Research */
+.research {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.research-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.research .article-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.08;
+}
+
+.research-intro,
+.research-status {
+  margin: 0.6rem 0 1.4rem;
+  color: var(--text-soft);
+}
+
+.research form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.research input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.research form button {
+  padding: 0 1.4rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--ground);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.chips button {
+  padding: 0.4rem 0.75rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chips button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tools {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+  font-size: 0.88rem;
+}
+
+.tools dt {
+  color: var(--text-quiet);
+}
+
+.tools dd {
+  display: inline-block;
+  margin: 0.25rem 1.1rem 0 0;
+}
+
+.tools a {
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  .tools { grid-template-columns: repeat(3, 1fr); }
+  .tools dd { display: block; }
+}
+
+.research-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  color: var(--text-quiet);
+  font-size: 0.85rem;
+}
+
+.research-actions button,
+.show-more {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.timeline {
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline .timeline-month {
+  padding-top: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.timeline a {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.timeline a:hover {
+  text-decoration: underline;
+}
+
+.show-more {
+  padding: 1rem 0;
 }

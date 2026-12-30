@@ -1,71 +1,17 @@
 // @ts-nocheck
-const ALLOWED_SOURCE_SITES = [
-  'reuters.com',
-  'firstpost.com',
-  'indiatoday.in',
-  'theguardian.com',
-  'bbc.com',
-  'bbc.co.uk',
-  'israelhayom.co.il',
-  'israelhayom.com',
-  'timesofindia.indiatimes.com',
-  'bloomberg.com',
-  'nytimes.com',
-  'washingtonpost.com',
-  'news18.com',
-  'wionews.com',
-  'tass.com',
-  'globaltimes.cn',
-  'dailymail.co.uk',
-  'theglobeandmail.com'
-];
+const GOOGLE_NEWS = 'https://news.google.com/rss';
+const EDITION = 'hl=en-US&gl=US&ceid=US:en';
 
+// Google's World page also carries small local sites, so only well-known newsrooms are used from it
 const ALLOWED_SOURCE_NAMES = [
-  'reuters',
-  'firstpost',
-  'india today',
-  'guardian',
-  'bbc',
-  'israel hayom',
-  'israelhayom',
-  'times of india',
-  'bloomberg',
-  'new york times',
-  'washington post',
-  'news18',
-  'wion',
-  'tass',
-  'global times',
-  'daily mail',
-  'dailymail',
-  'globe and mail'
-];
-
-// Google News' site:a OR site:b OR ... ranking silently crowds out low-volume domains once
-// a query combines too many of them - high-volume sites (Reuters/Firstpost/etc.) win every
-// slot and the rest never appear, even though they'd show up fine in a query of their own.
-// Sites confirmed to coexist fine in one combined query stay grouped; everything else gets
-// its own dedicated query so it isn't starved out.
-const CORE_SOURCE_SITES = ['reuters.com', 'firstpost.com', 'indiatoday.in', 'theguardian.com', 'bbc.com', 'bbc.co.uk'];
-const DEDICATED_SOURCE_SITES = ALLOWED_SOURCE_SITES.filter(site => !CORE_SOURCE_SITES.includes(site));
-
-const CORE_SITE_FILTER = CORE_SOURCE_SITES.map(site => `site:${site}`).join(' OR ');
-
-const TOPIC_KEYWORDS = [
-  'global military conflict security',
-  'global energy oil gas security',
-  'technology semiconductor cyber security AI',
-  'diplomacy geopolitics international relations summit'
-];
-
-export const RSS_TOPICS = [
-  ...TOPIC_KEYWORDS.map(topic => `${topic} (${CORE_SITE_FILTER})`),
-  ...DEDICATED_SOURCE_SITES.map(site => `geopolitics conflict security energy technology diplomacy site:${site}`)
+  'reuters', 'ap news', 'bbc', 'guardian', 'al jazeera', 'new york times', 'washington post',
+  'wall street journal', 'bloomberg', 'financial times', 'cnn', 'npr', 'pbs', 'nbc news', 'cbs news',
+  'abc news', 'politico', 'axios', 'the economist', 'france 24', 'dw', 'euronews', 'the hindu',
+  'times of israel', 'south china morning post', 'japan times', 'kyiv independent', 'globe and mail'
 ];
 
 function isAllowedSource(sourceName: string): boolean {
-  const lower = sourceName.toLowerCase();
-  return ALLOWED_SOURCE_NAMES.some(name => lower.includes(name));
+  return ALLOWED_SOURCE_NAMES.some(name => new RegExp(`\\b${name}\\b`, 'i').test(sourceName));
 }
 
 const HUB_PAGE_PATTERNS = [
@@ -82,48 +28,40 @@ function isRealArticle(title: string): boolean {
   return !HUB_PAGE_PATTERNS.some(pattern => pattern.test(title));
 }
 
-function parseRssItems(xml: string, limit: number) {
-  const items = xml.split('<item>');
-  if (items.length < 2) return [];
-  return items.slice(1, limit + 1).map(item => {
+const decode = (text: string) =>
+  text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+
+function parseRssItems(xml: string) {
+  return xml.split('<item>').slice(1).map(item => {
     const titleMatch = item.match(/<title[^>]*>(.*?)<\/title>/i);
     const linkMatch = item.match(/<link[^>]*>(.*?)<\/link>/i);
     const sourceMatch = item.match(/<source[^>]*url=["'](.*?)["'][^>]*>(.*?)<\/source>/i);
     const pubDateMatch = item.match(/<pubDate[^>]*>(.*?)<\/pubDate>/i);
 
-    const title = (titleMatch ? titleMatch[1] : '').replace(/&amp;/g, '&').trim();
+    const title = decode(titleMatch ? titleMatch[1] : '').trim();
     const linkMatchUrl = (linkMatch ? linkMatch[1] : '').trim();
-    const sourceName = (sourceMatch ? sourceMatch[2] : (item.match(/<source[^>]*>(.*?)<\/source>/i)?.[1] || 'Global Source')).split('<')[0].trim();
+    const sourceName = decode(sourceMatch ? sourceMatch[2] : 'Global Source').trim();
     const pubDate = pubDateMatch ? Date.parse(pubDateMatch[1]) : NaN;
 
     // Note: <source url="..."> is the publisher's homepage, not the article - always use <link> for the actual story.
-    return { title, link: linkMatchUrl, source: sourceName, pubDate: isNaN(pubDate) ? 0 : pubDate };
-  }).filter(item => item.title && item.link && isAllowedSource(item.source) && isRealArticle(item.title));
+    return { title, link: linkMatchUrl, source: sourceName, site: sourceMatch ? sourceMatch[1] : '', pubDate: isNaN(pubDate) ? 0 : pubDate };
+  }).filter(item => item.title && item.link && isRealArticle(item.title));
 }
 
-export async function fetchNewsItems(limitPerTopic = 10): Promise<{ title: string; link: string; source: string; pubDate: number }[]> {
-  const results = await Promise.allSettled(
-    RSS_TOPICS.map(topic =>
-      fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(topic)}&hl=en-IN&gl=IN&ceid=IN:en`)
-        .then(res => res.text())
-        .then(xml => parseRssItems(xml, limitPerTopic))
-    )
-  );
+// Throws when Google refuses (it answers 429 to too many requests), so a blocked feed isn't mistaken
+// for a day without news.
+async function fetchRss(path: string) {
+  const res = await fetch(`${GOOGLE_NEWS}/${path}${path.includes('?') ? '&' : '?'}${EDITION}`, { signal: AbortSignal.timeout(12000) });
+  if (!res.ok) throw new Error(`Google News answered ${res.status}`);
+  return parseRssItems(await res.text());
+}
 
-  const merged: { title: string; link: string; source: string; pubDate: number }[] = [];
-  const seenTitles = new Set<string>();
-  for (const result of results) {
-    if (result.status !== 'fulfilled') continue;
-    for (const item of result.value) {
-      const key = item.title.toLowerCase().trim();
-      if (seenTitles.has(key)) continue;
-      seenTitles.add(key);
-      merged.push(item);
-    }
-  }
-  // Freshest news first, regardless of which topic query or source surfaced it.
-  merged.sort((a, b) => b.pubDate - a.pubDate);
-  return merged;
+export const searchNews = (query: string) => fetchRss(`search?q=${encodeURIComponent(query)}`);
+
+// Google News' World page, freshest first
+export async function fetchNewsItems() {
+  const items = await fetchRss('headlines/section/topic/WORLD');
+  return items.filter(item => isAllowedSource(item.source)).sort((a, b) => b.pubDate - a.pubDate);
 }
 
 // Picks up to `count` unposted items, favoring sources that haven't dominated recent posts

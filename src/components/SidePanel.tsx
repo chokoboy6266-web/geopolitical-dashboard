@@ -12,6 +12,7 @@ interface SidePanelProps {
   onSelect: (signal: Signal) => void;
   onShowOnGlobe: (signal: Signal) => void;
   onReadAnalysis: (id: string) => void;
+  onResearch: (topic: string) => void;
   selectedCategory: string;
   onSelectCategory: (category: string) => void;
 }
@@ -26,6 +27,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
   onSelect,
   onShowOnGlobe,
   onReadAnalysis,
+  onResearch,
   selectedCategory,
   onSelectCategory
 }) => {
@@ -113,6 +115,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
               onSelect={() => onSelect(signal)}
               onShowOnGlobe={() => onShowOnGlobe(signal)}
               onReadAnalysis={() => onReadAnalysis(signal.id)}
+              onResearch={onResearch}
             />
           ))
         )}

@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { isAuthorized } from './_lib/auth.js';
-import { fetchNewsItems, selectDiverseNews } from './_lib/news.js';
+import { compareCoverage, isRepeat } from './_lib/coverage.js';
+import { fetchNewsItems } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
 
 const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
@@ -8,25 +9,11 @@ const GROQ_API_KEY = process.env.GROK_API_KEY; // Groq (fast inference), not xAI
 const CHANNEL_ID = '@IndiaWorldIntel';
 const ARTICLES_FILE = 'api/articles.json';
 
-async function getAnalysis(title: string, source: string): Promise<{ telegramAnalysis: string; fullArticle: string }> {
-  const fallbackTelegram = `Analysis: This development in ${source} regarding "${title}" signals a significant shift in regional dynamics. From a realist perspective, India must maintain strategic autonomy while navigating this competition for influence. Economic realism suggests we monitor energy and trade implications closely.`;
-  const fallbackArticle = `
-# Executive Summary
-The recent development regarding "${title}" at ${source} represents a key geopolitical signal.
+const CATEGORIES = ['security', 'energy', 'technology', 'diplomacy'];
 
-# Strategic Implications
-India's strategic autonomy remains the cornerstone of its foreign policy. This event requires careful calibration of relations with key global partners.
-
-# Economic & Resource Reality
-Trade route stability and energy security must be prioritized.
-
-# The Path Ahead
-Continuous monitoring is necessary.
-  `.trim();
-
-  if (!GROQ_API_KEY) {
-    return { telegramAnalysis: fallbackTelegram, fullArticle: fallbackArticle };
-  }
+// Throws if the AI fails: the next run tries again, which beats publishing filler text
+async function getAnalysis(title: string, matches: any[]) {
+  if (!GROQ_API_KEY) throw new Error('Groq key is not set');
 
   const prompt = `
     You are Shivam Punjabi, a realist geopolitical analyst.
@@ -34,42 +21,68 @@ Continuous monitoring is necessary.
     Focus on: Strategic Autonomy, Economic Realism (Energy/Trade), and Hidden Power Dynamics.
     Style: Deep, insightful, narrative-driven, yet accessible. Avoid mainstream rhetoric.
     News Title: ${title}
-    Source: ${source}
-    
-    Respond ONLY with a JSON object containing two fields:
+
+    Then compare how other countries' media reported the same incident, using ONLY these headlines:
+${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.title}`).join('\n')}
+
+    Rules for the comparison:
+    - Many headlines are about something else. Ignore those. Use at most one per country, the closest one.
+    - You have only seen headlines, not articles. Describe wording and emphasis, never motives or facts the headlines do not show.
+
+    Respond ONLY with a JSON object:
     {
       "telegramAnalysis": "A concise, hard-hitting analysis (max 120 words) suitable for a Telegram post.",
-      "fullArticle": "A detailed, long-form analytical article (300-450 words) with markdown titles: # Executive Summary, # Strategic Implications, # Economic & Resource Reality, # The Path Ahead."
+      "fullArticle": "A detailed, long-form analytical article (300-450 words) with markdown titles: # Executive Summary, # Strategic Implications, # Economic & Resource Reality, # The Path Ahead.",
+      "keyTakeaway": "One sentence: the most important implication for India.",
+      "country": "The country where the incident is happening, by its common English name, e.g. United States, Ukraine. Empty if there is no single place.",
+      "connections": ["Up to 4 other countries directly involved, by common English name"],
+      "category": "One of: ${CATEGORIES.join(', ')}",
+      "risk": "Whole number 1-10 for how likely this is to lead to armed conflict or serious disruption. 1 = routine, 5 = tense, 10 = major war under way.",
+      "riskReason": "One short sentence explaining the number.",
+      "topic": "2 to 4 plain words to search for this incident",
+      "coverage": [{ "headline": 0, "framing": "Max 15 words on how this headline presents the incident" }],
+      "agree": "One sentence: what the chosen headlines agree on.",
+      "differ": "One or two sentences: the clearest difference in how they frame it, naming countries."
     }
   `.trim();
 
-  try {
-    const url = 'https://api.groq.com/openai/v1/chat/completions';
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
-      body: JSON.stringify({
-        model: 'openai/gpt-oss-120b',
-        messages: [{ role: 'user', content: prompt }],
-        response_format: { type: 'json_object' }
-      })
-    });
-    const data = await res.json();
-    const text = data.choices?.[0]?.message?.content;
-    if (text) {
-      const parsed = JSON.parse(text);
-      if (parsed.telegramAnalysis && parsed.fullArticle) {
-        return {
-          telegramAnalysis: parsed.telegramAnalysis.trim(),
-          fullArticle: parsed.fullArticle.trim()
-        };
-      }
-    }
-    return { telegramAnalysis: fallbackTelegram, fullArticle: fallbackArticle };
-  } catch (e) {
-    console.error("Groq Error:", e);
-    return { telegramAnalysis: fallbackTelegram, fullArticle: fallbackArticle };
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
+    body: JSON.stringify({
+      model: 'openai/gpt-oss-120b',
+      messages: [{ role: 'user', content: prompt }],
+      response_format: { type: 'json_object' }
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Groq answered ${res.status}: ${data.error?.message}`);
+  const ai = JSON.parse(data.choices[0].message.content);
+  if (!ai.telegramAnalysis || !ai.fullArticle) throw new Error('Groq left out the analysis');
+
+  // The links come from our own list, so the AI can't make up a source
+  const coverage = [];
+  for (const { headline, framing } of ai.coverage || []) {
+    const match = matches[headline];
+    if (!match || !framing || coverage.some(c => c.country === match.outlet.country)) continue;
+    const { country, name, ownership } = match.outlet;
+    coverage.push({ country, outlet: name, ownership, title: match.title, link: match.link, framing });
   }
+  const risk = Math.round(Number(ai.risk));
+
+  return {
+    telegramAnalysis: ai.telegramAnalysis.trim(),
+    fullArticle: ai.fullArticle.trim(),
+    keyTakeaway: ai.keyTakeaway,
+    country: ai.country,
+    connections: (ai.connections || []).slice(0, 4),
+    category: CATEGORIES.includes(ai.category) ? ai.category : 'security',
+    risk: risk >= 1 && risk <= 10 ? risk : undefined,
+    riskReason: ai.riskReason,
+    topic: ai.topic,
+    // One country on its own is not a comparison
+    ...(coverage.length > 1 && { coverage, agree: ai.agree, differ: ai.differ })
+  };
 }
 
 function escapeHTML(str: string) {
@@ -88,15 +101,19 @@ export default async function handler(req: any, res: any) {
     // Persistent Deduplication - skip anything already posted in recent history, not just the last one
     const currentArticles = await getJsonFile(ARTICLES_FILE);
     const postedTitles = new Set(currentArticles.map((a: any) => a.title));
-    const recentSources = currentArticles.slice(0, 12).map((a: any) => a.source).filter(Boolean);
-    const selectedNews = selectDiverseNews(newsItems, postedTitles, recentSources, 1)[0] || (req.query.force ? newsItems[0] : null);
+    const recentTitles = currentArticles.slice(0, 12).map((a: any) => a.title);
+    const unposted = newsItems.filter(item => !postedTitles.has(item.title) && !isRepeat(item.title, recentTitles));
 
-    if (!selectedNews) {
+    // The story reported in the most countries is both the biggest and the best one to compare
+    const ranked = (await compareCoverage(unposted)).sort((a, b) => b.countries - a.countries);
+    const selected = ranked[0];
+
+    if (!selected) {
       return res.status(200).json({ status: 'skipped', reason: 'Already posted latest news' });
     }
 
-    // Dynamic Analysis (Concise & Full Article)
-    const { telegramAnalysis, fullArticle } = await getAnalysis(selectedNews.title, selectedNews.source);
+    const selectedNews = selected.story;
+    const analysis = await getAnalysis(selectedNews.title, selected.matches);
 
     // Unique ID for the article
     const articleId = 'art_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
@@ -108,8 +125,7 @@ export default async function handler(req: any, res: any) {
       date: new Date().toISOString(),
       source: selectedNews.source,
       sourceUrl: selectedNews.link,
-      telegramAnalysis: telegramAnalysis,
-      fullArticle: fullArticle
+      ...analysis
     };
     currentArticles.unshift(newArticle);
     if (currentArticles.length > 50) {
@@ -119,7 +135,7 @@ export default async function handler(req: any, res: any) {
     
     // Safely format for HTML mode
     const title = escapeHTML(selectedNews.title);
-    const analysis = escapeHTML(telegramAnalysis);
+    const situation = escapeHTML(analysis.telegramAnalysis);
     const source = escapeHTML(selectedNews.source);
     const link = selectedNews.link;
     const webArticleLink = `https://geopolitical-dashboard-steel.vercel.app/?article=${articleId}`;
@@ -134,7 +150,7 @@ ${title.toUpperCase()}
 High-signal development detected. Strategic assessment follows.
 
 <b>🧠 EXPERT ANALYSIS (Shivam Punjabi Style):</b>
-${analysis}
+${situation}
 
 <b>🔗 Source:</b> ${source}
 <b>🌐 Web Dashboard:</b> <a href="${webArticleLink}">Read Full Deep-Dive Analysis</a>

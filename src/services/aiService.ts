@@ -1,69 +1,38 @@
-export interface SecondOrderImpact {
-  economic: string;
-  political: string;
-  strategic: string;
-}
-
-export interface AnalyticalLenses {
-  strategic: string;
-  economic: string;
-  risk: string;
-}
+import { COUNTRIES, countriesIn } from '../countries';
 
 export type ThreatCategory = 'security' | 'energy' | 'technology' | 'diplomacy';
 
-export interface ArcConnection {
-  targetCountry: string;
-  targetCoords: { lat: number; lng: number };
-  type: 'tension' | 'alliance' | 'trade' | 'tech';
+export interface Coordinates {
+  lat: number;
+  lng: number;
 }
 
-export interface StoryAnalysis {
-  secondOrderImpact: SecondOrderImpact;
-  perspectives: AnalyticalLenses;
-  confidenceScore: number;
-  whatToWatch: string;
-  keyTakeaway: string;
+export interface CountryView {
+  country: string;
+  outlet: string;
+  ownership?: string; // Set when a government runs or funds the outlet
+  title: string;
+  link: string;
+  framing: string;
 }
 
 export interface Signal {
+  article: Article;
   id: string;
   summary: string;
   date: string;
-  whyItMatters: string;
+  takeaway: string;
   sourceUrl: string;
   source: string;
   region: string;
-  coordinates: { lat: number; lng: number };
+  coordinates?: Coordinates; // Missing when no country is known, so the story stays off the map
   category: ThreatCategory;
-  connections: ArcConnection[];
-  analysis?: StoryAnalysis; // Arrives after the story itself, and stays empty if the AI fails
+  connections: Coordinates[];
 }
 
-const countryCoordinates: Record<string, { lat: number, lng: number }> = {
-  "USA": { lat: 37.0902, lng: -95.7129 },
-  "China": { lat: 35.8617, lng: 104.1954 },
-  "India": { lat: 20.5937, lng: 78.9629 },
-  "Pakistan": { lat: 30.3753, lng: 69.3451 },
-  "Russia": { lat: 61.5240, lng: 105.3188 },
-  "Germany": { lat: 51.1657, lng: 10.4515 },
-  "Iran": { lat: 32.4279, lng: 53.6880 },
-  "Israel": { lat: 31.0461, lng: 34.8516 },
-  "Sudan": { lat: 12.8628, lng: 30.2176 },
-  "Mali": { lat: 17.5707, lng: -3.9962 },
-  "UAE": { lat: 23.4241, lng: 53.8478 },
-  "Singapore": { lat: 1.3521, lng: 103.8198 },
-  "Brazil": { lat: -14.2350, lng: -51.9253 },
-  "Congo": { lat: -0.2280, lng: 15.8277 },
-  "Gaza": { lat: 31.3547, lng: 34.3088 },
-  "Middle East": { lat: 29.2985, lng: 42.5510 },
-  "Europe": { lat: 54.5260, lng: 15.2551 },
-  "Asia": { lat: 34.0479, lng: 100.6197 },
-  "Africa": { lat: 8.7832, lng: 34.5085 }
-};
-
-const getCategoryFromText = (title: string, summary: string): ThreatCategory => {
-  const text = (title + " " + summary).toLowerCase();
+// Only for stories saved before the AI chose the category
+const getCategoryFromText = (title: string): ThreatCategory => {
+  const text = title.toLowerCase();
   if (
     text.includes("cyber") ||
     text.includes("semiconductor") ||
@@ -114,105 +83,31 @@ const getCategoryFromText = (title: string, summary: string): ThreatCategory => 
 // Google News titles end in " - Source", which is shown separately
 export const withoutSource = (title: string): string => title.replace(/ - [^-]+$/, '');
 
-// Only draws a line to a country the headline itself names. The " - Source" suffix is dropped
-// first, otherwise "The Times of India" would link every one of its stories to India.
-const getConnectionsFromTitle = (sourceCountry: string, title: string, category: ThreatCategory): ArcConnection[] => {
-  const headline = withoutSource(title);
-  const type = ({ security: 'tension', diplomacy: 'alliance', energy: 'trade', technology: 'tech' } as const)[category];
-
-  return Object.entries(countryCoordinates)
-    .filter(([country]) =>
-      country !== sourceCountry &&
-      !["Middle East", "Europe", "Asia", "Africa"].includes(country) &&
-      new RegExp(`\\b${country}\\b`, 'i').test(headline)
-    )
-    .map(([country, coords]) => ({ targetCountry: country, targetCoords: coords, type }));
+const coordinatesOf = (country: string): Coordinates => {
+  const [lat, lng] = COUNTRIES[country];
+  return { lat, lng };
 };
 
 const mapArticleToSignal = (article: Article): Signal => {
-  const story = { id: article.id, title: article.title, summary: article.telegramAnalysis };
-  let coords = { lat: 0, lng: 0 };
-  let region = "Global";
-
-  // Check the title first - the analyst commentary in `summary` always frames things through
-  // an India lens, so matching against it here would resolve almost every story to India
-  // regardless of what the story is actually about.
-  for (const [country, pos] of Object.entries(countryCoordinates)) {
-    if (story.title.includes(country)) {
-      coords = pos;
-      region = country;
-      break;
-    }
-  }
-
-  if (coords.lat === 0) {
-    for (const [country, pos] of Object.entries(countryCoordinates)) {
-      if (story.summary.includes(country)) {
-        coords = pos;
-        region = country;
-        break;
-      }
-    }
-  }
-
-  if (coords.lat === 0) {
-    if (story.summary.includes("Europe")) coords = countryCoordinates["Europe"];
-    else if (story.summary.includes("Asia")) coords = countryCoordinates["Asia"];
-    else if (story.summary.includes("Middle East")) coords = countryCoordinates["Middle East"];
-    else if (story.summary.includes("Africa")) coords = countryCoordinates["Africa"];
-    else {
-      coords = { lat: (Math.random() - 0.5) * 40, lng: (Math.random() - 0.5) * 100 };
-    }
-  }
-
-  const category = getCategoryFromText(story.title, story.summary);
+  // Older stories have no country saved, so it is read from the headline. The " - Source" suffix is
+  // dropped first, otherwise "The Times of India" would put every one of its stories in India.
+  const [place, ...others] = article.country !== undefined
+    ? [countriesIn(article.country)[0], ...(article.connections || []).flatMap(countriesIn)]
+    : countriesIn(withoutSource(article.title));
 
   return {
-    id: story.id,
-    summary: story.title,
+    article,
+    id: article.id,
+    summary: article.title,
     date: article.date,
-    whyItMatters: story.summary.substring(0, 150) + "...",
+    takeaway: article.keyTakeaway || article.telegramAnalysis.substring(0, 150) + "...",
     sourceUrl: article.sourceUrl,
     source: article.source,
-    region,
-    coordinates: coords,
-    category,
-    connections: getConnectionsFromTitle(region, story.title, category)
+    region: place || 'Global',
+    coordinates: place ? coordinatesOf(place) : undefined,
+    category: article.category || getCategoryFromText(article.title),
+    connections: place ? others.filter(country => country !== place).map(coordinatesOf) : []
   };
-};
-
-const ANALYSIS_CHUNK_SIZE = 5;
-const ANALYSIS_TIMEOUT_MS = 20000;
-
-const fetchAnalysisChunk = async (chunk: Article[], analysisMap: Map<string, StoryAnalysis>) => {
-  try {
-    const response = await fetch('/api/analyze', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        stories: chunk.map(s => ({ id: s.id, title: s.title, summary: s.telegramAnalysis, source: s.source }))
-      }),
-      signal: AbortSignal.timeout(ANALYSIS_TIMEOUT_MS)
-    });
-    if (!response.ok) return;
-    const { results } = await response.json();
-    for (const result of results || []) {
-      if (result?.id) analysisMap.set(result.id, result);
-    }
-  } catch (error) {
-    console.error("Batch analysis chunk failed:", error);
-  }
-};
-
-// Slow (up to ANALYSIS_TIMEOUT_MS), so callers should show the signals first and add this afterwards.
-export const fetchBatchAnalysis = async (articles: Article[]): Promise<Map<string, StoryAnalysis>> => {
-  const analysisMap = new Map<string, StoryAnalysis>();
-  const chunks: Article[][] = [];
-  for (let i = 0; i < articles.length; i += ANALYSIS_CHUNK_SIZE) {
-    chunks.push(articles.slice(i, i + ANALYSIS_CHUNK_SIZE));
-  }
-  await Promise.all(chunks.map(chunk => fetchAnalysisChunk(chunk, analysisMap)));
-  return analysisMap;
 };
 
 // Stories in the same country are arranged in a tight spiral around it, so they don't stack into
@@ -221,8 +116,9 @@ export const toSignals = (articles: Article[]): Signal[] => {
   const countByRegion: Record<string, number> = {};
   return articles.map(article => {
     const signal = mapArticleToSignal(article);
+    if (!signal.coordinates) return signal;
     const n = countByRegion[signal.region] = (countByRegion[signal.region] ?? -1) + 1;
-    const distance = 1.1 * Math.sqrt(n);
+    const distance = 1.8 * Math.sqrt(n);
     const angle = n * 2.4; // Golden angle in radians, which spaces the dots evenly
     return {
       ...signal,
@@ -242,6 +138,17 @@ export interface Article {
   sourceUrl: string;
   telegramAnalysis: string;
   fullArticle: string;
+  // Chosen by the AI when the story is saved. Stories from before 2027 don't have these.
+  keyTakeaway?: string;
+  country?: string;
+  connections?: string[];
+  category?: ThreatCategory;
+  risk?: number;
+  riskReason?: string;
+  topic?: string;
+  coverage?: CountryView[];
+  agree?: string;
+  differ?: string;
 }
 
 const mockArticles: Article[] = [

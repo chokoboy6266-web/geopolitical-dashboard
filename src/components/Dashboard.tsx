@@ -1,16 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { fetchArticles, fetchBatchAnalysis, toSignals } from '../services/aiService';
+import { fetchArticles, toSignals } from '../services/aiService';
 import type { Signal } from '../services/aiService';
 import SidePanel from './SidePanel';
 import Globe from 'react-globe.gl';
 import ArticlesView from './ArticlesView';
-
-const CATEGORY_COLORS: Record<string, string> = {
-  security: '#FF6B7A',
-  energy: '#F2C94C',
-  technology: '#4CC3FF',
-  diplomacy: '#5FD9A5'
-};
+import ResearchView from './ResearchView';
+import { CATEGORIES } from '../categories';
 
 const Dashboard: React.FC = () => {
   const [signals, setSignals] = useState<Signal[]>([]);
@@ -23,7 +18,8 @@ const Dashboard: React.FC = () => {
   const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
   const isMobile = viewport.width < 768;
   const panelWidth = viewport.width < 1024 ? 360 : 400;
-  const [activeTab, setActiveTab] = useState<'globe' | 'news' | 'articles'>('globe');
+  const [activeTab, setActiveTab] = useState<'globe' | 'news' | 'articles' | 'research'>('globe');
+  const [researchTopic, setResearchTopic] = useState<string>('');
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
   // Imperative (non-React-state) tooltip: hover must never trigger a Dashboard re-render, because
   // that would rebuild every marker DOM node (react-globe.gl treats a new pointsData/htmlElement
@@ -46,6 +42,8 @@ const Dashboard: React.FC = () => {
       const params = new URLSearchParams(window.location.search);
       const articleParam = params.get('article');
       setSelectedArticleId(articleParam);
+      setResearchTopic(params.get('q') || '');
+      if (params.get('tab') === 'research') return setActiveTab('research');
       setActiveTab(articleParam || params.get('tab') === 'articles' ? 'articles' : 'globe');
     };
     readUrl();
@@ -58,12 +56,6 @@ const Dashboard: React.FC = () => {
     const articles = await fetchArticles();
     setSignals(toSignals(articles));
     setLoading(false);
-
-    // The AI analysis can take 20 seconds, so stories are shown first and it is filled in when ready.
-    const analysisMap = await fetchBatchAnalysis(articles);
-    if (analysisMap.size > 0) {
-      setSignals(current => current.map(s => ({ ...s, analysis: analysisMap.get(s.id) })));
-    }
   };
 
   useEffect(() => {
@@ -72,10 +64,10 @@ const Dashboard: React.FC = () => {
 
   useEffect(() => {
     // Center the globe on the news itself once it loads, instead of the default Atlantic-facing view.
-    if (!loading && signals.length > 0 && globeRef.current) {
+    const newest = signals.find(s => s.coordinates);
+    if (!loading && newest && globeRef.current) {
       globeRef.current.pointOfView({
-        lat: signals[0].coordinates.lat,
-        lng: signals[0].coordinates.lng,
+        ...newest.coordinates,
         altitude: 1.8
       }, 1000);
     }
@@ -99,6 +91,12 @@ const Dashboard: React.FC = () => {
     }
   };
 
+  const openResearch = (topic: string) => {
+    setActiveTab('research');
+    setResearchTopic(topic);
+    window.history.pushState({}, '', `?tab=research${topic && `&q=${encodeURIComponent(topic)}`}`);
+  };
+
   // Filter signals based on selected threat category and search text
   const query = searchTerm.trim().toLowerCase();
   const filteredSignals = signals.filter(s =>
@@ -107,13 +105,11 @@ const Dashboard: React.FC = () => {
   );
 
   // Dynamic Marker Data for the Globe
-  const pointsData = filteredSignals.map(s => {
+  const pointsData = filteredSignals.filter(s => s.coordinates).map(s => {
     const isSelected = s.id === selectedSignalId;
     return {
-      lat: s.coordinates.lat,
-      lng: s.coordinates.lng,
+      ...s.coordinates,
       isSelected,
-      color: CATEGORY_COLORS[s.category] || '#FF6B7A',
       id: s.id,
       signalRef: s
     };
@@ -121,15 +117,15 @@ const Dashboard: React.FC = () => {
 
   // Connection lines for the open story only - drawing every story's lines at once hides the map
   const arcsData = filteredSignals.filter(s => s.id === selectedSignalId).flatMap(s => {
-    return (s.connections || []).map(conn => {
+    return s.connections.map(conn => {
       return {
-        startLat: s.coordinates.lat,
-        startLng: s.coordinates.lng,
-        endLat: conn.targetCoords.lat,
-        endLng: conn.targetCoords.lng,
-        color: [CATEGORY_COLORS[s.category], '#F3EEFF'],
+        startLat: s.coordinates!.lat,
+        startLng: s.coordinates!.lng,
+        endLat: conn.lat,
+        endLng: conn.lng,
+        color: [CATEGORIES[s.category].color, '#F3EEFF'],
         altitude: 0.35,
-        stroke: 1.0,
+        stroke: 0.4,
         dashLength: 0.6,
         dashGap: 0.15,
         dashAnimateTime: 1500
@@ -141,8 +137,8 @@ const Dashboard: React.FC = () => {
     setSelectedSignalId(signal.id);
 
     // Deep Zoom to the region
-    if (globeRef.current) {
-      globeRef.current.pointOfView({ ...signal.coordinates, altitude: 1.1 }, 1500);
+    if (signal.coordinates) {
+      globeRef.current?.pointOfView({ ...signal.coordinates, altitude: 1.1 }, 1500);
     }
   };
 
@@ -183,7 +179,7 @@ const Dashboard: React.FC = () => {
     const tooltip = tooltipRef.current;
     if (!tooltip) return;
     tooltip.innerHTML = '';
-    tooltip.style.setProperty('--tooltip-color', CATEGORY_COLORS[signal.category]);
+    tooltip.style.setProperty('--tooltip-color', CATEGORIES[signal.category].color);
     tooltip.style.left = `${anchorRect.left + anchorRect.width / 2}px`;
     tooltip.style.top = `${anchorRect.top}px`;
     tooltip.style.display = 'block';
@@ -195,7 +191,7 @@ const Dashboard: React.FC = () => {
 
     const meta = document.createElement('div');
     meta.className = 'tooltip-meta';
-    const categoryColor = CATEGORY_COLORS[signal.category];
+    const categoryColor = CATEGORIES[signal.category].color;
     meta.appendChild(buildTooltipBadge(signal.category.toUpperCase(), categoryColor, `${categoryColor}18`));
     if (signal.source) {
       meta.appendChild(buildTooltipBadge(signal.source, 'var(--text-soft)', 'rgba(255,255,255,0.06)'));
@@ -215,17 +211,13 @@ const Dashboard: React.FC = () => {
   const buildMarkerElement = (d: any) => {
     const el = document.createElement('div');
     el.className = 'globe-marker' + (d.isSelected ? ' selected' : '');
-    const size = d.isSelected ? 18 : 12;
-    el.style.width = `${size}px`;
-    el.style.height = `${size}px`;
-    el.style.setProperty('--marker-color', d.color);
-
-    const ring = document.createElement('div');
-    ring.className = 'marker-ring';
-    const dot = document.createElement('div');
-    dot.className = 'marker-dot';
-    el.appendChild(ring);
-    el.appendChild(dot);
+    const { color, icon } = CATEGORIES[(d.signalRef as Signal).category];
+    el.style.setProperty('--marker-color', color);
+    // Riskier stories send out faster rings
+    el.style.setProperty('--ring-time', `${4 - (d.signalRef.article.risk || 4) * 0.25}s`);
+    // Safe to use innerHTML: only our own icons go in, never news text
+    el.innerHTML = `<div class="marker-ring"></div><div class="marker-ring late"></div><div class="marker-sweep"></div>
+      <div class="marker-icon"><svg viewBox="0 0 24 24"><path d="${icon}"/></svg></div>`;
 
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -261,7 +253,8 @@ const Dashboard: React.FC = () => {
           
           {/* Navigation Tabs - phones use the bottom bar instead */}
           {!isMobile && <nav style={{ display: 'flex', gap: '1.5rem' }}>
-            <button className={`nav-tab${activeTab !== 'articles' ? ' active' : ''}`} onClick={() => handleTabChange('globe')}>Globe</button>
+            <button className={`nav-tab${activeTab === 'globe' ? ' active' : ''}`} onClick={() => handleTabChange('globe')}>Globe</button>
+            <button className={`nav-tab${activeTab === 'research' ? ' active' : ''}`} onClick={() => openResearch(researchTopic)}>Research</button>
             <button className={`nav-tab${activeTab === 'articles' ? ' active' : ''}`} onClick={() => handleTabChange('articles')}>Library</button>
           </nav>}
         </div>
@@ -288,7 +281,9 @@ const Dashboard: React.FC = () => {
         width: '100%', 
         overflow: 'hidden' 
       }}>
-        {activeTab === 'articles' ? (
+        {activeTab === 'research' ? (
+          <ResearchView topic={researchTopic} onSearch={openResearch} />
+        ) : activeTab === 'articles' ? (
           <ArticlesView isMobile={isMobile} selectedArticleId={selectedArticleId} onSelectArticle={handleSelectArticle} />
         ) : (
           <>
@@ -360,6 +355,7 @@ const Dashboard: React.FC = () => {
                 onSelect={handleSelect}
                 onShowOnGlobe={handleShowOnGlobe}
                 onReadAnalysis={handleReadAnalysis}
+                onResearch={openResearch}
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}
               />
@@ -373,6 +369,7 @@ const Dashboard: React.FC = () => {
         <nav className="tab-bar">
           <button className={activeTab === 'globe' ? 'active' : ''} onClick={() => { setActiveTab('globe'); window.history.pushState({}, '', '/'); }}>Map</button>
           <button className={activeTab === 'news' ? 'active' : ''} onClick={() => { setActiveTab('news'); window.history.pushState({}, '', '/'); }}>News</button>
+          <button className={activeTab === 'research' ? 'active' : ''} onClick={() => openResearch(researchTopic)}>Research</button>
           <button className={activeTab === 'articles' ? 'active' : ''} onClick={() => handleTabChange('articles')}>Library</button>
         </nav>
       )}
