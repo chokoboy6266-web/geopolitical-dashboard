@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- logo-mark.svg on a plum tile, for browser tabs and profile pictures -->
+  <rect width="240" height="240" rx="52" fill="#1b1332"/>
+  <g transform="translate(37 39) scale(.7)">
+    <g fill="none">
+      <path d="M108 42C52 88 52 172 108 218" stroke="#9b7ff0" stroke-width="16"/>
+      <path d="M147 49A90 90 0 1 0 198 130H112" stroke="#f3eeff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="198" cy="50" r="31" fill="#ff8a3d"/>
+  </g>
+</svg>

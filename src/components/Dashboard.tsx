@@ -141,7 +141,7 @@ const Dashboard: React.FC = () => {
 
     // Deep Zoom to the region
     if (globeRef.current) {
-      globeRef.current.pointOfView({ ...signal.coordinates, altitude: 0.6 }, 1500);
+      globeRef.current.pointOfView({ ...signal.coordinates, altitude: 1.1 }, 1500);
     }
   };
 
@@ -237,7 +237,7 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: 'var(--ground)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', width: '100vw', height: '100dvh', overflow: 'hidden', backgroundColor: 'var(--ground)' }}>
       
       {/* Top Global Navigation Bar */}
       <header style={{
@@ -281,6 +281,7 @@ const Dashboard: React.FC = () => {
       {/* Main Content Area */}
       <div style={{ 
         flex: 1,
+        minHeight: 0,
         display: 'flex', 
         flexDirection: isMobile ? 'column' : 'row',
         width: '100%', 
@@ -333,7 +334,7 @@ const Dashboard: React.FC = () => {
                   atmosphereColor="#9b7ff0"
                   atmosphereAltitude={0.2}
                   width={isMobile ? window.innerWidth : window.innerWidth - 400} // 400 = side panel
-                  height={window.innerHeight - 60} // 60 = header
+                  height={window.innerHeight - (isMobile ? 120 : 60)} // 60 = header, and another 60 for the phone tab bar
                 />
               )}
 
@@ -368,73 +369,11 @@ const Dashboard: React.FC = () => {
 
       {/* Mobile Tab Switcher */}
       {isMobile && (
-        <div style={{ 
-          position: 'fixed', 
-          bottom: '1.5rem', 
-          left: '50%', 
-          transform: 'translateX(-50%)', 
-          zIndex: 1000,
-          display: 'flex',
-          gap: '0.5rem',
-          background: 'rgba(24, 17, 43, 0.92)',
-          padding: '0.4rem 0.6rem',
-          borderRadius: '40px',
-          border: '1px solid rgba(255,255,255,0.15)',
-          backdropFilter: 'blur(15px)',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
-        }}>
-          <button 
-            onClick={() => {
-              setActiveTab('globe');
-              window.history.pushState({}, '', '/');
-            }}
-            style={{ 
-              padding: '0.4rem 0.9rem', 
-              borderRadius: '20px', 
-              border: 'none', 
-              background: activeTab === 'globe' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'globe' ? 'var(--ground)' : 'var(--text)',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            Map
-          </button>
-          <button 
-            onClick={() => {
-              setActiveTab('news');
-              window.history.pushState({}, '', '/');
-            }}
-            style={{ 
-              padding: '0.4rem 0.9rem', 
-              borderRadius: '20px', 
-              border: 'none', 
-              background: activeTab === 'news' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'news' ? 'var(--ground)' : 'var(--text)',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            News
-          </button>
-          <button 
-            onClick={() => handleTabChange('articles')}
-            style={{ 
-              padding: '0.4rem 0.9rem', 
-              borderRadius: '20px', 
-              border: 'none', 
-              background: activeTab === 'articles' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'articles' ? 'var(--ground)' : 'var(--text)',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
-          >
-            Library
-          </button>
-        </div>
+        <nav className="tab-bar">
+          <button className={activeTab === 'globe' ? 'active' : ''} onClick={() => { setActiveTab('globe'); window.history.pushState({}, '', '/'); }}>Map</button>
+          <button className={activeTab === 'news' ? 'active' : ''} onClick={() => { setActiveTab('news'); window.history.pushState({}, '', '/'); }}>News</button>
+          <button className={activeTab === 'articles' ? 'active' : ''} onClick={() => handleTabChange('articles')}>Library</button>
+        </nav>
       )}
     </div>
   );

@@ -1,25 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-  <defs>
-    <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8f6bff"/>
-      <stop offset="1" stop-color="#3b2490"/>
-    </linearGradient>
-    <!-- Cuts a clean gap in the globe around the signal -->
-    <mask id="gap">
-      <rect width="240" height="240" fill="#fff"/>
-      <circle cx="152" cy="88" r="38" fill="#000"/>
-    </mask>
-  </defs>
-  <g mask="url(#gap)">
-    <circle cx="106" cy="134" r="94" fill="url(#sphere)"/>
-    <g fill="none" stroke="#f3eeff" stroke-width="9">
-      <ellipse cx="106" cy="134" rx="42" ry="94"/>
-      <path d="M12 134H200"/>
-    </g>
+  <!-- A globe that is also a G, with a saffron signal in its opening -->
+  <g fill="none">
+    <path d="M108 42C52 88 52 172 108 218" stroke="#9b7ff0" stroke-width="16"/>
+    <path d="M147 49A90 90 0 1 0 198 130H112" stroke="#f3eeff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <circle cx="152" cy="88" r="20" fill="#ff8a3d"/>
-  <g fill="none" stroke-linecap="round" stroke-width="13">
-    <path d="M158 36A52 52 0 0 1 204 82" stroke="#ff8a3d"/>
-    <path d="M162 9A80 80 0 0 1 231 78" stroke="#f2c94c"/>
-  </g>
+  <circle cx="198" cy="50" r="31" fill="#ff8a3d"/>
 </svg>

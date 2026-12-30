@@ -63,15 +63,15 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
       {/* Sidebar List */}
       <div style={{ 
         width: isMobile ? '100%' : '320px', 
-        borderRight: '1px solid rgba(255,255,255,0.05)', 
+        borderRight: '1px solid var(--line)', 
         display: showList ? 'flex' : 'none', 
         flexDirection: 'column', 
         height: '100%',
         backgroundColor: 'var(--surface)',
         flexShrink: 0
       }}>
-        <div style={{ padding: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', margin: '0 0 1rem 0' }}>Strategic Library</h2>
+        <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--line)' }}>
+          <h2 className="library-heading">Strategic Library</h2>
           <input 
             type="text" 
             placeholder="Search articles..." 
@@ -84,12 +84,12 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               border: '1px solid rgba(255,255,255,0.1)', 
               backgroundColor: 'var(--field)', 
               color: 'var(--text)',
-              fontSize: '0.85rem' 
+              fontSize: '16px' // Smaller text makes iPhones zoom in when the box is tapped
             }}
           />
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '1rem 1rem 6rem' : '1rem' }}>
+        <div style={{ flex: 1, overflowY: 'auto' }}>
           {loading ? (
             <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>Loading articles...</div>
           ) : filteredArticles.length === 0 ? (
@@ -98,33 +98,10 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
             filteredArticles.map(art => {
               const isActive = currentArticle && art.id === currentArticle.id;
               return (
-                <div 
-                  key={art.id}
-                  onClick={() => onSelectArticle(art.id)}
-                  style={{ 
-                    padding: '1rem', 
-                    borderRadius: '8px', 
-                    cursor: 'pointer', 
-                    backgroundColor: isActive ? 'rgba(255, 138, 61, 0.1)' : 'transparent',
-                    border: isActive ? '1px solid rgba(255, 138, 61, 0.3)' : '1px solid transparent',
-                    marginBottom: '0.5rem',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  <h4 style={{ 
-                    margin: '0 0 0.5rem 0', 
-                    fontSize: '0.9rem', 
-                    fontWeight: '700', 
-                    color: isActive ? 'var(--accent)' : 'var(--text)',
-                    lineHeight: '1.4'
-                  }}>
-                    {withoutSource(art.title)}
-                  </h4>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-quiet)' }}>
-                    <span>{art.source}</span>
-                    <span>{new Date(art.date).toLocaleDateString()}</span>
-                  </div>
-                </div>
+                <button key={art.id} className={`library-item${isActive ? ' active' : ''}`} onClick={() => onSelectArticle(art.id)}>
+                  <span className="story-meta">{art.source} · {new Date(art.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>
+                  <span className="story-title">{withoutSource(art.title)}</span>
+                </button>
               );
             })
           )}
@@ -142,7 +119,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
             Select an article from the library to begin reading.
           </div>
         ) : (
-          <div style={{ padding: isMobile ? '1.25rem 1.25rem 6rem' : '2.5rem max(2rem, 8%)', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
+          <div style={{ padding: isMobile ? '1.25rem 1.25rem 3rem' : '3rem max(2rem, 8%)', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
             {isMobile && (
               <button
                 onClick={() => onSelectArticle(null)}
@@ -153,30 +130,11 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
             )}
 
             {/* Creator masthead */}
-            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 'bold', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent)' }}>
-                Shivam Punjabi
-              </span>
-            </div>
-
-            {/* Header metadata */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1rem' }}>
-              <span style={{ 
-                background: 'rgba(255, 138, 61, 0.15)', 
-                color: 'var(--accent)', 
-                fontSize: '0.7rem', 
-                padding: '0.2rem 0.6rem', 
-                borderRadius: '4px', 
-                fontWeight: 'bold',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em'
-              }}>
-                Strategic Analysis
-              </span>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-quiet)' }}>
-                {new Date(currentArticle.date).toLocaleDateString(undefined, { dateStyle: 'long' })}
-              </span>
-            </div>
+            <p className="article-byline">
+              <strong>Shivam Punjabi</strong>
+              {' · '}{new Date(currentArticle.date).toLocaleDateString(undefined, { dateStyle: 'long' })}
+              {' · '}Based on a report by {currentArticle.source}
+            </p>
 
             {/* Title */}
             <h1 className="article-title" style={{ 
@@ -188,7 +146,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               {withoutSource(currentArticle.title)}
             </h1>
 
-            {/* Author/Source Badge & Share buttons */}
+            {/* Share buttons */}
             <div style={{ 
               display: 'flex', 
               justifyContent: 'space-between', 
@@ -196,27 +154,9 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               flexWrap: 'wrap',
               gap: '1rem',
               paddingBottom: '1.5rem', 
-              borderBottom: '1px solid rgba(255,255,255,0.05)',
+              borderBottom: '1px solid var(--line)',
               marginBottom: '2rem'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <div style={{ 
-                  width: '32px', 
-                  height: '32px', 
-                  borderRadius: '50%', 
-                  background: 'var(--accent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '0.8rem',
-                  fontWeight: 'bold',
-                  color: 'var(--ground)'
-                }}>
-                  SP
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-quiet)' }}>Creator</div>
-              </div>
-
               {/* Share links */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <a
@@ -265,7 +205,7 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
                   rel="noreferrer"
                   style={{ 
                     background: 'rgba(255, 255, 255, 0.02)', 
-                    border: '1px solid rgba(255,255,255,0.05)', 
+                    border: '1px solid var(--line)', 
                     color: 'var(--text-soft)', 
                     padding: '0.4rem 0.8rem', 
                     borderRadius: '6px', 

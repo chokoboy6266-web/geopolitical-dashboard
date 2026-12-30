@@ -359,6 +359,16 @@ body {
 }
 
 /* Brand */
+button,
+input {
+  font-family: inherit;
+}
+
+::placeholder {
+  color: var(--text-quiet);
+  opacity: 1;
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
@@ -418,7 +428,74 @@ input:focus-visible {
   .join-link { padding: 0.4rem 0.6rem; font-size: 0.72rem; }
 }
 
+.tab-bar {
+  display: flex;
+  flex-shrink: 0;
+  height: 60px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.tab-bar button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-top: 2px solid transparent;
+  color: var(--text-quiet);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-bar button.active {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Library list */
+.library-heading {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.library-item {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.library-item.active {
+  background: var(--field);
+  border-left-color: var(--accent);
+}
+
 /* Article reader */
+.article-byline {
+  margin-bottom: 1rem;
+  color: var(--text-quiet);
+  font-size: 0.85rem;
+}
+
+.article-byline strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
 .article-title {
   font-family: var(--font-display);
   font-weight: 800;
@@ -497,6 +574,10 @@ input:focus-visible {
   line-height: 1.4;
 }
 
+.story.open .story-head:hover {
+  background: none;
+}
+
 /* Globe Signal Markers */
 .globe-marker {
   position: relative;
@@ -524,6 +605,14 @@ input:focus-visible {
 
 .globe-marker.selected .marker-ring {
   animation-duration: 1.4s;
+}
+
+.globe-marker.selected {
+  z-index: 1;
+}
+
+.globe-marker.selected .marker-dot {
+  border: 3px solid var(--text);
 }
 
 .globe-marker:hover .marker-dot {

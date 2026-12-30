@@ -98,7 +98,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
         </div>
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', paddingBottom: isMobile ? '6rem' : 0 }}>
+      <div style={{ flex: 1, overflowY: 'auto' }}>
         {loading ? (
           <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>Loading stories...</div>
         ) : signals.length === 0 ? (
