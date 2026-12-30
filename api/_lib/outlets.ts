@@ -8,7 +8,7 @@ export interface Outlet {
 }
 
 export const OUTLETS: Outlet[] = [
-  { country: 'India', name: 'The Hindu', site: 'thehindu.com' },
+  { country: 'India', name: 'Press Trust of India', site: 'ptinews.com' },
   { country: 'Pakistan', name: 'Dawn', site: 'dawn.com' },
   { country: 'China', name: 'Global Times', site: 'globaltimes.cn', ownership: 'State-run' },
   { country: 'Iran', name: 'Tehran Times', site: 'tehrantimes.com', ownership: 'State-linked' },

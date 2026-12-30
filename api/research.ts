@@ -2,8 +2,9 @@
 import { OUTLETS } from './_lib/outlets.js';
 import { searchNews } from './_lib/news.js';
 
-// Five sites per search: with more, Google lets the biggest ones crowd out the rest
-const GROUPS = [0, 5, 10].map(start => OUTLETS.slice(start, start + 5));
+// A few sites per search: with more, Google lets the biggest ones crowd out the rest. India comes
+// first in the list and gets a search of its own, because this site is about India.
+const GROUPS = [OUTLETS.slice(0, 1), OUTLETS.slice(1, 6), OUTLETS.slice(6, 11), OUTLETS.slice(11)];
 
 // Google also returns pages that only mention the topic somewhere in the text or in a sidebar, so a
 // headline must contain at least half of the topic's words itself. "strikes" also finds "strike".

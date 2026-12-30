@@ -40,10 +40,29 @@ export async function compareCoverage(stories: { title: string }[]) {
       .sort((a, b) => b.score - a.score);
     return {
       story,
+      // The two names other headlines use most are what the story is about, e.g. "Trump Cuba"
+      mainWords: withoutSource(story.title).split(/[^\p{L}]+/u).filter(text => /^\p{Lu}/u.test(text))
+        .map(text => ({ text, used: timesUsed.get([...wordsOf(text)][0]) || 0 }))
+        .sort((a, b) => b.used - a.used).slice(0, 2).map(word => word.text),
       countries: new Set(matches.filter(m => m.score >= STRONG_SCORE).map(m => m.outlet.country)).size,
       matches: OUTLETS.flatMap(outlet => matches.filter(m => m.outlet === outlet).slice(0, HEADLINES_PER_OUTLET))
     };
   });
+}
+
+// An outlet with a lot of local news can push the story out of its latest headlines, so outlets
+// without a match get a search of their own for it.
+export async function addMissingOutlets({ mainWords, matches }: any) {
+  const missing = OUTLETS.filter(outlet => !matches.some(match => match.outlet === outlet));
+  const searches = await Promise.allSettled(missing.map(outlet => searchNews(`${mainWords.join(' ')} site:${outlet.site} when:3d`)));
+  const wanted = [...wordsOf(mainWords.join(' '))];
+  const found = searches.flatMap((search, i) => search.status !== 'fulfilled' ? [] :
+    search.value
+      .filter(item => wanted.every(word => wordsOf(item.title).has(word)))
+      .slice(0, HEADLINES_PER_OUTLET)
+      .map(({ title, link }) => ({ title: withoutSource(title), link, outlet: missing[i] }))
+  );
+  return [...found, ...matches];
 }
 
 // True when most of a headline's words were already in a recent one, i.e. the same incident again

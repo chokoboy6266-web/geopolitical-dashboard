@@ -6,7 +6,7 @@ const EDITION = 'hl=en-US&gl=US&ceid=US:en';
 const ALLOWED_SOURCE_NAMES = [
   'reuters', 'ap news', 'bbc', 'guardian', 'al jazeera', 'new york times', 'washington post',
   'wall street journal', 'bloomberg', 'financial times', 'cnn', 'npr', 'pbs', 'nbc news', 'cbs news',
-  'abc news', 'politico', 'axios', 'the economist', 'france 24', 'dw', 'euronews', 'the hindu',
+  'abc news', 'politico', 'axios', 'the economist', 'france 24', 'dw', 'euronews', 'press trust of india',
   'times of israel', 'south china morning post', 'japan times', 'kyiv independent', 'globe and mail'
 ];
 

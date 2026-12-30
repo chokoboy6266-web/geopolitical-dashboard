@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { isAuthorized } from './_lib/auth.js';
-import { compareCoverage, isRepeat } from './_lib/coverage.js';
+import { addMissingOutlets, compareCoverage, isRepeat } from './_lib/coverage.js';
 import { fetchNewsItems } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
 
@@ -113,7 +113,7 @@ export default async function handler(req: any, res: any) {
     }
 
     const selectedNews = selected.story;
-    const analysis = await getAnalysis(selectedNews.title, selected.matches);
+    const analysis = await getAnalysis(selectedNews.title, await addMissingOutlets(selected));
 
     // Unique ID for the article
     const articleId = 'art_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
