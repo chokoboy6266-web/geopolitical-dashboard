@@ -342,6 +342,46 @@ body {
   display: none;
 }
 
+/* Story list */
+.story {
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.story.open {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.story-head {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-head:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.story-meta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.story-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 /* Globe Signal Markers */
 .globe-marker {
   position: relative;

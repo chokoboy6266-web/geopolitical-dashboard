@@ -118,24 +118,20 @@ const Dashboard: React.FC = () => {
     };
   });
 
-  // Dynamic animated strategic arcs connecting countries
-  const arcsData = filteredSignals.flatMap(s => {
-    const isSelected = s.id === selectedSignalId;
+  // Connection lines for the open story only - drawing every story's lines at once hides the map
+  const arcsData = filteredSignals.filter(s => s.id === selectedSignalId).flatMap(s => {
     return (s.connections || []).map(conn => {
-      const color = isSelected
-        ? [CATEGORY_COLORS[s.category], '#ffffff']
-        : [`${CATEGORY_COLORS[s.category]}40`, `${CATEGORY_COLORS[s.category]}10`];
       return {
         startLat: s.coordinates.lat,
         startLng: s.coordinates.lng,
         endLat: conn.targetCoords.lat,
         endLng: conn.targetCoords.lng,
-        color: color,
-        altitude: isSelected ? 0.35 : 0.22,
-        stroke: isSelected ? 1.0 : 0.35,
-        dashLength: isSelected ? 0.6 : 0.3,
-        dashGap: isSelected ? 0.15 : 0.4,
-        dashAnimateTime: isSelected ? 1500 : 4000
+        color: [CATEGORY_COLORS[s.category], '#ffffff'],
+        altitude: 0.35,
+        stroke: 1.0,
+        dashLength: 0.6,
+        dashGap: 0.15,
+        dashAnimateTime: 1500
       };
     });
   });
@@ -152,6 +148,13 @@ const Dashboard: React.FC = () => {
   const handlePointClick = (signal: Signal) => {
     focusSignal(signal);
     if (isMobile) setActiveTab('news'); // Auto-switch to news on mobile when point is clicked
+  };
+
+  // Choosing the open story again closes it and zooms back out
+  const handleSelect = (signal: Signal) => {
+    if (signal.id !== selectedSignalId) return focusSignal(signal);
+    setSelectedSignalId(null);
+    globeRef.current?.pointOfView({ altitude: 2.5 }, 1000);
   };
 
   const handleShowOnGlobe = (signal: Signal) => {
@@ -254,8 +257,8 @@ const Dashboard: React.FC = () => {
             GEOPOLITICAL DASHBOARD
           </h1>
           
-          {/* Navigation Tabs */}
-          <nav style={{ display: 'flex', gap: '0.3rem' }}>
+          {/* Navigation Tabs - phones use the bottom bar instead */}
+          {!isMobile && <nav style={{ display: 'flex', gap: '0.3rem' }}>
             <button 
               onClick={() => handleTabChange('globe')}
               style={{
@@ -288,7 +291,7 @@ const Dashboard: React.FC = () => {
             >
               📚 Library
             </button>
-          </nav>
+          </nav>}
         </div>
 
         {/* Global Action Header Items */}
@@ -332,21 +335,6 @@ const Dashboard: React.FC = () => {
               overflow: 'hidden', 
               display: isMobile && activeTab !== 'globe' ? 'none' : 'block' 
             }}>
-              <div style={{ 
-                position: 'absolute', 
-                top: '1rem', 
-                left: '1rem', 
-                zIndex: 10, 
-                pointerEvents: 'none',
-                background: 'rgba(0, 0, 0, 0.6)',
-                border: '1px solid rgba(255,255,255,0.05)',
-                padding: '0.4rem 0.8rem',
-                borderRadius: '4px',
-                backdropFilter: 'blur(5px)'
-              }}>
-                <span style={{ color: '#4dabf7', fontSize: '0.65rem', fontWeight: 'bold', letterSpacing: '0.05em' }}>📡 GLOBE FEED ACTIVE</span>
-              </div>
-
               {loading ? (
                 <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <div className="loading-spinner">Initializing Globe...</div>
@@ -395,21 +383,17 @@ const Dashboard: React.FC = () => {
               flexShrink: 0
             }}>
               <SidePanel
+                isMobile={isMobile}
                 signals={filteredSignals}
                 loading={loading}
                 selectedSignalId={selectedSignalId}
                 searchTerm={searchTerm}
                 onSearch={setSearchTerm}
+                onSelect={handleSelect}
                 onShowOnGlobe={handleShowOnGlobe}
                 onReadAnalysis={handleReadAnalysis}
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}
-                onClearSelection={() => {
-                  setSelectedSignalId(null);
-                  if (globeRef.current) {
-                    globeRef.current.pointOfView({ altitude: 2.5 }, 1000);
-                  }
-                }}
               />
             </div>
           </>
