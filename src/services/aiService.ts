@@ -129,12 +129,6 @@ const getConnectionsFromTitle = (sourceCountry: string, title: string, category:
     .map(([country, coords]) => ({ targetCountry: country, targetCoords: coords, type }));
 };
 
-const jitterSeed = (str: string): number => {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) | 0;
-  return hash;
-};
-
 const mapArticleToSignal = (article: Article): Signal => {
   const story = { id: article.id, title: article.title, summary: article.telegramAnalysis };
   let coords = { lat: 0, lng: 0 };
@@ -169,13 +163,6 @@ const mapArticleToSignal = (article: Article): Signal => {
     else {
       coords = { lat: (Math.random() - 0.5) * 40, lng: (Math.random() - 0.5) * 100 };
     }
-  } else {
-    // Spread out signals that resolve to the same country so they don't stack into one invisible point on the globe.
-    const seed = jitterSeed(story.id || story.title);
-    coords = {
-      lat: coords.lat + (((seed % 200) / 100) - 1) * 3,
-      lng: coords.lng + ((((seed >> 8) % 200) / 100) - 1) * 3
-    };
   }
 
   const category = getCategoryFromText(story.title, story.summary);
@@ -228,7 +215,24 @@ export const fetchBatchAnalysis = async (articles: Article[]): Promise<Map<strin
   return analysisMap;
 };
 
-export const toSignals = (articles: Article[]): Signal[] => articles.map(mapArticleToSignal);
+// Stories in the same country are arranged in a tight spiral around it, so they don't stack into
+// one dot and don't drift into the sea.
+export const toSignals = (articles: Article[]): Signal[] => {
+  const countByRegion: Record<string, number> = {};
+  return articles.map(article => {
+    const signal = mapArticleToSignal(article);
+    const n = countByRegion[signal.region] = (countByRegion[signal.region] ?? -1) + 1;
+    const distance = 1.1 * Math.sqrt(n);
+    const angle = n * 2.4; // Golden angle in radians, which spaces the dots evenly
+    return {
+      ...signal,
+      coordinates: {
+        lat: signal.coordinates.lat + distance * Math.sin(angle),
+        lng: signal.coordinates.lng + distance * Math.cos(angle)
+      }
+    };
+  });
+};
 
 export interface Article {
   id: string;

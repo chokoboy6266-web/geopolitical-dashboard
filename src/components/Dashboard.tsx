@@ -20,7 +20,9 @@ const Dashboard: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const globeRef = useRef<any>(null);
 
-  const [isMobile, setIsMobile] = useState<boolean>(window.innerWidth < 768);
+  const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
+  const isMobile = viewport.width < 768;
+  const panelWidth = viewport.width < 1024 ? 360 : 400;
   const [activeTab, setActiveTab] = useState<'globe' | 'news' | 'articles'>('globe');
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
   // Imperative (non-React-state) tooltip: hover must never trigger a Dashboard re-render, because
@@ -31,9 +33,8 @@ const Dashboard: React.FC = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
-      if (!mobile && activeTab === 'news') setActiveTab('globe'); // Reset tab on desktop
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+      if (window.innerWidth >= 768 && activeTab === 'news') setActiveTab('globe'); // Reset tab on desktop
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -333,8 +334,8 @@ const Dashboard: React.FC = () => {
 
                   atmosphereColor="#9b7ff0"
                   atmosphereAltitude={0.2}
-                  width={isMobile ? window.innerWidth : window.innerWidth - 400} // 400 = side panel
-                  height={window.innerHeight - (isMobile ? 120 : 60)} // 60 = header, and another 60 for the phone tab bar
+                  width={isMobile ? viewport.width : viewport.width - panelWidth}
+                  height={viewport.height - (isMobile ? 120 : 60)} // 60 = header, and another 60 for the phone tab bar
                 />
               )}
 
@@ -345,7 +346,7 @@ const Dashboard: React.FC = () => {
             {/* Side Panel */}
             <div style={{ 
               display: !isMobile || activeTab === 'news' ? 'flex' : 'none',
-              width: isMobile ? '100%' : 'auto',
+              width: isMobile ? '100%' : panelWidth,
               height: isMobile ? '100%' : '100%',
               flexShrink: 0
             }}>

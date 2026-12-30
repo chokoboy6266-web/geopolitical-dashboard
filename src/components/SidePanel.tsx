@@ -38,7 +38,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
   ];
 
   return (
-    <div className="side-panel" style={{ width: '100%', maxWidth: isMobile ? 'none' : '400px', display: 'flex', flexDirection: 'column', background: 'var(--surface)', height: '100%', borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
+    <div className="side-panel" style={{ width: '100%', display: 'flex', flexDirection: 'column', background: 'var(--surface)', height: '100%', borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
       <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
         <input
           type="search"
@@ -64,7 +64,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
           style={{ 
             display: 'flex', 
             overflowX: 'auto', 
-            gap: '0.35rem', 
+            gap: '0.3rem', 
             scrollbarWidth: 'none',
             msOverflowStyle: 'none'
           }}
@@ -79,7 +79,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  padding: '0.4rem 0.7rem',
+                  padding: '0.4rem 0.6rem',
                   borderRadius: '20px',
                   border: isSelected ? `1px solid ${cat.color}` : '1px solid rgba(255,255,255,0.06)',
                   background: isSelected ? `${cat.color}15` : 'rgba(255,255,255,0.02)',

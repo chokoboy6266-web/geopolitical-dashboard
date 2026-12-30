@@ -452,6 +452,12 @@ input:focus-visible {
   color: var(--text);
 }
 
+@media (max-width: 380px) {
+  .wordmark { font-size: 1.05rem; }
+  .wordmark img { width: 28px; height: 28px; }
+  .join-link { padding: 0.4rem 0.5rem; font-size: 0.68rem; }
+}
+
 /* Library list */
 .library-heading {
   margin-bottom: 0.8rem;
