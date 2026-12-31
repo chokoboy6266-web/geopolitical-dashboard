@@ -175,6 +175,12 @@ New Delhi must continue its pragmatism—combining tactical alignment on energy 
   }
 ];
 
+// Before 2027 a failed AI call saved a stock paragraph, and section pages such as "Middle East - BBC"
+// were saved as stories. Neither is worth reading.
+const isRealStory = (article: Article): boolean =>
+  !article.telegramAnalysis.includes('signals a significant shift in regional dynamics') &&
+  withoutSource(article.title).split(' ').length > 3;
+
 export const fetchArticles = async (): Promise<Article[]> => {
   try {
     const repo = 'chokoboy6266-web/geopolitical-dashboard';
@@ -188,7 +194,7 @@ export const fetchArticles = async (): Promise<Article[]> => {
       }
       return mockArticles;
     }
-    const list = await response.json();
+    const list = (await response.json()).filter(isRealStory);
     return list.length > 0 ? list : mockArticles;
   } catch (error) {
     console.error("Failed to fetch articles:", error);
