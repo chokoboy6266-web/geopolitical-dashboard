@@ -1,5 +1,60 @@
 [
   {
+    "id": "art_mybtnj8toxrfn",
+    "title": "Yemen’s Houthis claim attacks on Saudi ports, airport and power station - The Guardian",
+    "date": "2026-12-31T17:12:24.365Z",
+    "source": "The Guardian",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVkxUOW9SamNvSzB2X1dGX0RCLVJUN0RpWS1jZGl3dmRiVl9uU0tZTGVJd0czR2Qtc3FXYzEyRVo4ZWlmbVBfRTFjZ1NrNXFSVzVWcC1maGN2ZFZyczRTUWs3OW9ydEhBLWFVVW1ia21qcTN4Z3dmNkNLX094Sm9pTS03dXRYYTJaSUNHZktnR012OGw2U2gtMThuLUJwekxtNnY1WndNUWE?oc=5",
+    "telegramAnalysis": "Houthis claim fresh strikes on Saudi ports, airport and power station, prompting evacuation warnings. The attacks underscore a widening asymmetry: Saudi Arabia’s Red Sea logistics face disruption, while the Houthis leverage maritime vulnerability to press political aims. Global powers watch cautiously; the US hints at broader regional ripple effects, but direct escalation remains uncertain.",
+    "fullArticle": "# Executive Summary\nYemen’s Houthi movement announced attacks on key Saudi infrastructure – ports, an airport and a power station – and called for the evacuation of Red Sea facilities. The incident, reported by The Guardian and echoed in regional media, highlights a sharpening of low‑intensity warfare that could reverberate through global energy routes and trade flows.\n\n# Strategic Implications\nThe Houthis’ ability to strike deep inside Saudi territory signals a modest shift in the balance of power within the Arabian Peninsula. While the Saudi‑led coalition retains conventional superiority, the militants exploit missile and drone capabilities to threaten critical nodes. This pressure may force Riyadh to allocate more defensive assets to the Red Sea corridor, potentially diverting resources from its Yemen campaign. For external actors, especially the United States, the incident raises the specter of wider maritime security concerns without necessarily triggering a full‑scale response.\n\n# Economic & Resource Reality\nSaudi ports are vital arteries for global oil exports and container traffic. Even a brief interruption can ripple through oil benchmarks and increase freight costs, prompting shippers to seek alternative routes or insurance premiums. The reported tanker hit further illustrates the vulnerability of commercial shipping to localized strikes. For regional economies reliant on timely energy deliveries—Europe, East Asia, and the Gulf Cooperation Council—any sustained disruption could translate into modest price volatility, though the scale remains limited.\n\n# The Path Ahead\nDiplomatically, the incident is likely to intensify calls for a mediated ceasefire in Yemen, though entrenched positions on both sides make swift progress doubtful. The United States may deepen its advisory role, citing the need to protect international shipping lanes. Meanwhile, Saudi Arabia is expected to bolster coastal air defenses and may consider limited retaliatory strikes, calibrated to avoid escalation with Iran, a backer of the Houthis. In the medium term, the episode underscores the growing relevance of proxy‑enabled maritime threats in shaping regional security calculations.\n\nOverall, the Houthis’ claim reflects a tactical leveraging of asymmetrical tools to extract political attention, while the broader strategic picture remains one of cautious containment rather than imminent large‑scale conflict.",
+    "keyTakeaway": "Houthi strikes threaten Red Sea logistics, prompting heightened security focus but not yet a broader war.",
+    "country": "Saudi Arabia",
+    "connections": [
+      "Yemen",
+      "United States",
+      "Qatar",
+      "France"
+    ],
+    "category": "security",
+    "risk": 5,
+    "riskReason": "Escalation risk moderate as attacks target critical infrastructure without full‑scale war declaration.",
+    "topic": "Houthis Saudi ports",
+    "coverage": [
+      {
+        "country": "Germany",
+        "outlet": "DW",
+        "ownership": "Publicly funded",
+        "title": "Yemen: Saudi coalition launches operation against Houthis - DW.com",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUUhvUy1HRk9ac3duWm12aVk2NzIxYzBRdVZqXzk4WERVR0JhOGlvbVdCTExyd29QeV81V3kwaFJ1eDJTai1TTy03ZENUSVRDSjAxazljWjJoT2pmVmVzWUFwSTNDZG9GWlRKcHdYSnFTU2NfUXpoVEtHWlMzQW1scmlPRG9WN1ltN3pyeUIzNFdtRDQ4Zjhka0RxSUVGSDZvdlZjc2EzM2p3X2Q5bVBDYjFEdzF6X0FQ?oc=5",
+        "framing": "Frames incident as Saudi coalition launching operation against Houthis"
+      },
+      {
+        "country": "India",
+        "outlet": "Press Trust of India",
+        "title": "Medical condition of three Indians injured in Saudi missile attack improves: Embassy",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQazdvZkFyWmZvMjgtclBkV2c0eTdyeVNMUW9iSkV1UER0T1lCZVJWVnJDVGtSTUpVZk4wbHZld1dlRl9CRElyWEtVbFJaNURLeWZrZGNZVXAyQ0J4NTdoNWx2VE1takxDaHdSSGVydl8zazVOQTMyR29kWnluZEhtMVBvc3pEOE5mNlJodDFONjhkNjRDbnRtS1NpdFM3c0NpVFJyYUYyX0ZfZWlYSlhxRGlQRnBCLTdQQTJCd0NYbkU0a1M3Vm80?oc=5",
+        "framing": "Highlights Indian casualties from a Saudi missile strike linked to Houthi attack"
+      },
+      {
+        "country": "Israel",
+        "outlet": "The Times of Israel",
+        "title": "Houthis call for evacuation of all Saudi Red Sea ports after strike said to kill 37",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOS25raE5BemlJcTY3RkllZU9JX1p2OVpUUnJnM1ZON1ZWa2dxdC0yZ2xWNXhSaTZaWHIxcTBwdm5XS2lld3ZWWmtqczhvRW1fYTVETkRGa042dUo2ZUdvT0VweVpFOWNPY2RzSWZoZjQ1eFBCdTRLZkRQejVDaWJJSEg2MzBWRENGSDdldlZYaHJ5cUFHYmNFQUkyTUc3UkZtNHVKVmI2c19NZnNueEdPclU4VVI1T09UaGhRY1VpZi1SSEZ1c2hvTg?oc=5",
+        "framing": "Reports Houthis urging evacuation of all Saudi Red Sea ports after deadly strike"
+      },
+      {
+        "country": "France",
+        "outlet": "France 24",
+        "ownership": "Publicly funded",
+        "title": "Tanker hit at Saudi Arabian port",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zSFJkcDRXZVZQT05uZUFZZl80bVk1WXdFMzBwM1FCMXBlYU1nZnNZdGFtQlZCMDl1UlpjQmZfRWpUN1pLd2VTSTctTWZOeW4tUTZadkpwX0RDWlFWNDlWV3RLSHM1VXdNYmlCOA?oc=5",
+        "framing": "Notes a tanker hit at a Saudi Arabian port, underscoring commercial impact"
+      }
+    ],
+    "agree": "All selected headlines acknowledge that the Houthis have carried out or claimed attacks affecting Saudi ports and related infrastructure.",
+    "differ": "Germany frames the event as a Saudi‑led coalition response, India centers on its nationals’ injuries, Israel stresses evacuation orders, while France focuses on the commercial damage to a tanker."
+  },
+  {
     "id": "art_mybo86wxwjx4t",
     "title": "Massive prisoner swap begins as Russia batters Ukraine ahead of holiday truce - NBC News",
     "date": "2026-12-31T14:40:30.465Z",
@@ -699,14 +754,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZjJDODBjeFVYRENLMm9RSjJLOTdUUjBHcDMtWXRCM1VtRDFBbVRsdjRpMEtrU3p6Ym1udmhHODU4NHlCdVVfQ0dCcXpteXduRE9ULXFzVWFDRXBhS3gwQ21GdkJlc3hqRzBPV0tjSmQwZ0RCQWVJX1AzblVvVGkwNzY1RWpnMVFZYnAwc3JQT0hHSmx2d2d4Z2otMzdFYnV3bkVfQWRldk1rWW5NZWU2Y1dWRkp1LUtyQ1ZEZw?oc=5",
     "telegramAnalysis": "Flock Safety’s layoffs reveal US AI surveillance firms are feeling heat from civil liberties backlash, a warning for India’s own push into biometric monitoring. While the tech promises border security and urban policing, reliance on foreign AI chips and data pipelines threatens strategic autonomy. The cut‑backs also underscore the fragile economics of surveillance startups—profitability hinges on municipal contracts that can evaporate under public pressure. For New Delhi, the lesson is clear: develop home‑grown AI hardware, diversify revenue beyond policing, and embed privacy safeguards to avoid the same backlash that forced Flock’s downsizing.",
     "fullArticle": "# Executive Summary\nFlock Safety, a US‑based AI surveillance startup, announced significant job cuts after a wave of public opposition to its facial‑recognition‑free, license‑plate‑reading cameras. The move signals a broader reckoning for the surveillance industry, where ethical concerns and regulatory scrutiny clash with profit motives. For India, the episode offers a cautionary tale as the country accelerates its own AI‑driven security infrastructure.\n\n# Strategic Implications\nFrom an India‑first perspective, the Flock episode underscores the tension between strategic autonomy and dependence on foreign AI ecosystems. India’s ambition to deploy city‑wide monitoring networks—ranging from smart traffic control to border surveillance—relies heavily on imported chips, cloud services, and algorithmic models. A backlash similar to the US could cripple domestic projects if they are perceived as invasive or opaque. Moreover, the incident exposes hidden power dynamics: Western venture capital and Silicon Valley talent pipelines shape the direction of surveillance tech, subtly influencing policy agendas in partner nations.\n\n# Economic & Resource Reality\nEconomically, surveillance startups operate on thin margins, banking on municipal contracts that can be rescinded under public pressure. Flock’s layoffs illustrate the volatility of a business model that scales quickly but lacks diversified revenue streams. India must confront a parallel reality: large‑scale deployment of AI cameras will demand substantial capital, yet the fiscal health of vendors is uncertain. Energy considerations also matter; data centers powering continuous video analytics draw significant electricity, pressing India to align these projects with its renewable‑energy commitments to avoid adding to the grid’s stress.\n\n# The Path Ahead\nIndia’s strategic response should be threefold. First, invest in indigenous AI hardware and edge‑computing platforms to reduce reliance on external supply chains, thereby safeguarding autonomy. Second, create a regulatory sandbox that balances security imperatives with privacy safeguards, ensuring public buy‑in and preventing the kind of backlash that sank Flock. Third, encourage surveillance firms to diversify—offering analytics for traffic optimization, logistics, and environmental monitoring—to build resilient revenue models. By internalising technology, managing economic risk, and navigating the hidden geopolitics of AI surveillance, India can turn a foreign cautionary tale into a catalyst for a sovereign, sustainable security ecosystem."
-  },
-  {
-    "id": "art_mv2rf9c8uv9z7",
-    "title": "Major Saudi conferences to proceed, organisers say, despite deadly airport attack - Reuters",
-    "date": "2026-10-10T19:00:56.456Z",
-    "source": "Reuters",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNS3lBZTEwaWVLUXNScDVCZjV1eDRkb3RoWnM2M0ZkOE9DM0ZVMDNPaXA1ZDJXQ0xYZ2JqZm85dm9HbHBOSXNaQmVzUWJQN0xnMXpNR2dENDFoMXItWEQxYlB2WmZGUVVxYU1RX0E0RHNKSWd0RDNkbmk1Ty1MZnlJZFUxR3pjanFwSWZzS3hiZlktMEtTM2psOS12Y2xaMlk1MEc1Nm81NU50WjFKN0ZkY082T0pFVGU3dmd6T3JIckNPcFR0VlM0?oc=5",
-    "telegramAnalysis": "Saudi Arabia’s resolve to push ahead with its flagship Riyadh and Jeddah conferences, even after a deadly airport bombing, signals a calculated gamble to project stability and keep global energy dialogue alive. For India, this underscores the need to safeguard strategic autonomy by diversifying away from a single Middle‑East pivot, while still leveraging Saudi oil and burgeoning green‑hydrogen partnerships. The attack reveals hidden power plays: Saudi leadership is courting non‑Western investors to offset Western policy volatility, and India can exploit this by deepening bilateral trade, securing long‑term LNG contracts, and co‑investing in renewable projects. In short, India must stay engaged but not be hostage to Saudi geopolitical theatrics.",
-    "fullArticle": "# Executive Summary\nThe Saudi government has announced that its high‑profile economic and energy conferences in Riyadh and Jeddah will go ahead as scheduled, despite a violent attack at a regional airport that killed dozens. The decision is a clear signal of resilience, aiming to reassure investors and maintain the kingdom’s central role in shaping global energy markets. For India, the development warrants a sober, India‑first appraisal that balances strategic autonomy, economic pragmatism, and the undercurrents of power politics.\n\n# Strategic Implications\nFrom a geopolitical standpoint, Saudi Arabia’s insistence on continuity serves two purposes. First, it projects an image of internal stability, countering narratives that the kingdom is vulnerable to extremist disruptions. Second, it reinforces Riyadh’s leverage over the broader Middle‑East power matrix, especially vis‑à‑vis Iran and the Gulf Cooperation Council. India must read this as a reminder that reliance on any single energy corridor can become a strategic liability. While New Delhi values the longstanding Indo‑Saudi rapport, it should avoid over‑dependence by widening its diplomatic and logistical horizons – for instance, deepening ties with Oman, Qatar, and the emerging energy hubs of the United Arab Emirates.\n\n# Economic & Resource Reality\nEconomically, the conferences are crucial venues for oil price signaling, hydrogen road‑maps, and infrastructure financing. Saudi Arabia is actively courting non‑Western capital to accelerate its diversification agenda under Vision 2030. India stands to gain from long‑term LNG contracts, strategic equity stakes in Saudi petrochemical complexes, and joint ventures in green‑hydrogen production. However, the attack exposes a latent risk: supply chain disruptions and heightened insurance premiums. A realistic Indian approach will therefore blend continued procurement of Saudi crude with accelerated investment in domestic renewables and alternative import sources, such as the United States and African LNG projects.\n\n# The Path Ahead\nIndia’s policy response should be three‑pronged. 1) **Strategic Autonomy** – maintain a diversified energy basket, develop strategic fuel reserves, and negotiate clauses that protect Indian interests in the event of regional instability. 2) **Economic Realism** – lock in multi‑year LNG and hydrogen agreements that include price‑cap mechanisms, while leveraging Indian engineering expertise in Saudi renewable projects to secure technology transfer. 3) **Hidden Power Dynamics** – monitor how Saudi overtures to China, Russia, and Europe evolve; use diplomatic channels to ensure India retains a seat at the table in any emerging energy bloc. In essence, the Saudi resolve to press on with its conferences is a test of India’s ability to stay engaged without surrendering strategic independence, turning a crisis‑driven showcase into a platform for calibrated, long‑term partnership."
   }
 ]
