@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { isAuthorized } from './_lib/auth.js';
-import { ACCURACY, VOICE } from './_lib/voice.js';
+import { ACCURACY, VOICE, unsupportedAccusations } from './_lib/voice.js';
 import { addMissingOutlets, compareCoverage, isRepeat } from './_lib/coverage.js';
 import { fetchNewsItems } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
@@ -12,10 +12,36 @@ const ARTICLES_FILE = 'api/articles.json';
 
 const CATEGORIES = ['security', 'energy', 'technology', 'diplomacy'];
 
-// Throws if the AI fails: the next run tries again, which beats publishing filler text
-async function getAnalysis(title: string, matches: any[]) {
+async function askGroq(prompt: string) {
   if (!GROQ_API_KEY) throw new Error('Groq key is not set');
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
+    body: JSON.stringify({
+      model: 'openai/gpt-oss-120b',
+      messages: [{ role: 'user', content: prompt }],
+      response_format: { type: 'json_object' }
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Groq answered ${res.status}: ${data.error?.message}`);
+  return JSON.parse(data.choices[0].message.content);
+}
 
+// Local crimes, accidents and human-interest stories can be reported everywhere without being geopolitics
+async function keepWorldAffairs(ranked: any[]) {
+  const { worldAffairs } = await askGroq(`
+    Which of these headlines are about relations between countries, war or armed conflict, foreign policy, sanctions, trade, energy supply, or a political change that matters beyond one country?
+    Leave out local crimes, accidents, disasters, weather, sport, culture and human-interest stories, even when they are widely reported.
+${ranked.map((r, i) => `    ${i}. ${r.story.title}`).join('\n')}
+
+    Respond ONLY with a JSON object: { "worldAffairs": [numbers of the headlines that qualify] }
+  `.trim());
+  return ranked.filter((_, i) => worldAffairs.map(Number).includes(i));
+}
+
+// Throws if the AI fails: the next run tries again, which beats publishing filler text
+async function getAnalysis(title: string, matches: any[], attemptsLeft = 3) {
   const prompt = `
     ${VOICE}
     Focus on: Power Shifts, Economic Realism (Energy/Trade), and Hidden Interests.
@@ -39,7 +65,7 @@ ${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.t
       "country": "The country where the incident is happening, by its common English name, e.g. United States, Ukraine. For a call, summit or statement, use the country it is mainly about. Empty only if no country fits.",
       "connections": ["Up to 4 other countries directly involved, by common English name"],
       "category": "One of: ${CATEGORIES.join(', ')}",
-      "risk": "Whole number 1-10 for how likely this is to lead to armed conflict or serious disruption. 1 = routine, 5 = tense, 10 = major war under way.",
+      "risk": "Whole number 1-10 for how likely this is to lead to armed conflict or serious disruption. 1 = routine, 5 = tense, 10 = major war under way. Domestic matters are 1 or 2.",
       "riskReason": "One short sentence explaining the number.",
       "topic": "2 to 4 plain words to search for this incident",
       "coverage": [{ "headline": 0, "framing": "Max 15 words on how this headline presents the incident" }],
@@ -48,18 +74,7 @@ ${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.t
     }
   `.trim();
 
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
-    body: JSON.stringify({
-      model: 'openai/gpt-oss-120b',
-      messages: [{ role: 'user', content: prompt }],
-      response_format: { type: 'json_object' }
-    })
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(`Groq answered ${res.status}: ${data.error?.message}`);
-  const ai = JSON.parse(data.choices[0].message.content);
+  const ai = await askGroq(prompt);
   if (!ai.telegramAnalysis || !ai.fullArticle) throw new Error('Groq left out the analysis');
 
   // The links come from our own list, so the AI can't make up a source
@@ -71,6 +86,15 @@ ${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.t
     coverage.push({ country, outlet: name, ownership, title: match.title, link: match.link, framing });
   }
   const risk = Math.round(Number(ai.risk));
+
+  const unsupported = [
+    ...unsupportedAccusations(JSON.stringify(ai), [title, ...coverage.map(c => c.title)]),
+    ...coverage.flatMap(c => unsupportedAccusations(c.framing, [c.title]))
+  ];
+  if (unsupported.length) {
+    if (attemptsLeft > 1) return getAnalysis(title, matches, attemptsLeft - 1);
+    throw new Error(`AI kept adding accusations no headline makes: ${unsupported.join(', ')}`);
+  }
 
   return {
     telegramAnalysis: ai.telegramAnalysis.trim(),
@@ -108,10 +132,10 @@ export default async function handler(req: any, res: any) {
 
     // The story reported in the most countries is both the biggest and the best one to compare
     const ranked = (await compareCoverage(unposted)).sort((a, b) => b.countries - a.countries);
-    const selected = ranked[0];
+    const selected = (await keepWorldAffairs(ranked.slice(0, 15)))[0];
 
     if (!selected) {
-      return res.status(200).json({ status: 'skipped', reason: 'Already posted latest news' });
+      return res.status(200).json({ status: 'skipped', reason: 'No new world affairs story' });
     }
 
     const selectedNews = selected.story;

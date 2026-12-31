@@ -5,19 +5,14 @@
     "date": "2026-12-31T08:56:03.293Z",
     "source": "Euronews.com",
     "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNakpYX0VzZnNYcWpPZTNLVDQtbUVkUm1GQWZBVUxfaHY4RGtBWk54aFJoVEt2bzh3NzFGRHZFWkR3S3BtVnlCUklhZkU1RHM1TzhNYWh3LWt2OEhrQlhOSVJDR1JkQVBDcmJ5QTlpT2txR0VEdFFkcVBwMjJZOE5BTGZzd21mYlJXUjRmSnBRNU9iYTlBanVIU2FwWjNaRmVfMTlYc0VBRm04T0pVY3hzRw?oc=5",
-    "telegramAnalysis": "Eight dead in a German apartment collapse has ignited cross‑border suspicion of sabotage, prompting police in Germany to interrogate a hospitalized suspect and consider deliberate blast motives. Western media stress criminal investigation, while Middle Eastern outlets highlight the potential terror angle. The episode sharpens scrutiny on Germany’s internal security, raises questions about extremist infiltration, and could strain EU‑US cooperation on counter‑terrorism as allies balance evidence‑based policing with political narratives.",
-    "fullArticle": "# Executive Summary\nA building collapse in Leverkusen, Germany, that now claims eight lives has quickly become a security flashpoint. German authorities have moved from treating it as a tragic accident to probing a possible deliberate explosion, questioning a hospitalized individual and charging a suspect in connection with a fire that preceded the collapse. International coverage ranges from straightforward crime reporting in France and the UK to explicit suggestions of terrorism in Middle Eastern outlets.\n\n# Strategic Implications\nThe shift from accident to suspected sabotage introduces a diplomatic dimension. Western partners—particularly the United States and the United Kingdom—watch closely for any indication that extremist networks are operating on German soil, potentially prompting intelligence sharing or joint investigative teams. Simultaneously, the narrative adopted by Qatar and Saudi Arabia, emphasizing a deliberate blast, may be leveraged to underline broader concerns about European security vulnerabilities, influencing their own domestic counter‑radicalisation policies.\n\n# Economic & Resource Reality\nWhile the incident does not directly affect energy or trade flows, the perception of a security breach could impact foreign investment sentiment in Germany’s construction and real‑estate sectors. A heightened security posture may also divert police resources from routine policing, subtly raising operational costs. If the incident is framed as terrorism, insurance premiums for German commercial properties could rise, affecting broader European risk assessments.\n\n# The Path Ahead\nGerman prosecutors are likely to pursue the detained suspect while keeping the investigation under tight media control. Internationally, we may see coordinated intelligence briefings among NATO allies, especially if forensic evidence points to a known extremist group. Media narratives will continue to diverge: Western outlets will stress procedural justice, whereas outlets in the Gulf may amplify the terror framing, using the case to justify stricter security collaborations. The ultimate impact will depend on the evidentiary outcome rather than the initial speculation.",
-    "keyTakeaway": "The incident could tighten European security cooperation and reshape foreign investment risk calculations.",
+    "telegramAnalysis": "Eight people have died in a building collapse in Leverkusen, Germany. Police suspect the explosion behind it was deliberate, and one man has been charged with murder. The motive has not been reported in the headlines we compared. This is a domestic criminal case, and nothing in them points to a link with another country.",
+    "fullArticle": "# Executive Summary\nA building collapse in Leverkusen, Germany, has killed eight people. According to the headlines compared here, police suspect a deliberate blast, and a man has been charged with murder. The case is still under investigation.\n\n# Strategic Implications\nThis is a domestic criminal case. None of the headlines compared here links it to another country, a political group or a motive. Its reach beyond Germany is limited to the wide attention it has received abroad.\n\n# Economic & Resource Reality\nNothing in the headlines points to an effect on energy, trade or supply chains.\n\n# The Path Ahead\nThe next developments will come from the police investigation and the courts. Until then, the cause and the motive should be treated as unproven.",
+    "keyTakeaway": "A domestic criminal case that has drawn worldwide attention, with no reported link to another country.",
     "country": "Germany",
-    "connections": [
-      "France",
-      "Pakistan",
-      "United States",
-      "United Kingdom"
-    ],
+    "connections": [],
     "category": "security",
-    "risk": 5,
-    "riskReason": "Suspicion of a deliberate blast raises tension but does not yet indicate imminent armed conflict.",
+    "risk": 1,
+    "riskReason": "A domestic criminal case with no reported international link.",
     "topic": "German building collapse",
     "coverage": [
       {
@@ -66,8 +61,8 @@
         "framing": "German police suspect deliberate blast after deadly building collapse"
       }
     ],
-    "agree": "All selected headlines acknowledge a German police investigation into a fatal building collapse.",
-    "differ": "Western outlets (France, UK, US) stress criminal investigation and suspect questioning, while Gulf media (Qatar, Saudi Arabia) foreground the notion of a deliberate, possibly terror‑linked blast."
+    "agree": "The headlines agree that German police are investigating a deadly building collapse.",
+    "differ": "Dawn (Pakistan), Al Jazeera (Qatar) and Arab News (Saudi Arabia) lead with police suspecting a deliberate blast. France 24, AP and the BBC lead with the man charged or investigated."
   },
   {
     "id": "art_myb5823vugkzf",
