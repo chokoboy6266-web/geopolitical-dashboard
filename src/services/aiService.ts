@@ -175,6 +175,23 @@ New Delhi must continue its pragmatism—combining tactical alignment on energy 
   }
 ];
 
+export interface Headline {
+  title: string;
+  link: string;
+  source: string;
+  date: string;
+}
+
+// Empty when the news is busy: the library then shows the saved articles alone
+export const fetchHeadlines = async (): Promise<Headline[]> => {
+  try {
+    const response = await fetch('/api/latest');
+    return response.ok ? (await response.json()).headlines : [];
+  } catch {
+    return [];
+  }
+};
+
 // Before 2027 a failed AI call saved a stock paragraph, and section pages such as "Middle East - BBC"
 // were saved as stories. Neither is worth reading.
 const isRealStory = (article: Article): boolean =>

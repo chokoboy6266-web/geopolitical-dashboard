@@ -248,7 +248,10 @@ const Dashboard: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '0.8rem' : '1.5rem' }}>
           <h1 className="wordmark">
             <img src="/brand/logo-mark.svg" alt="" width={34} height={34} />
-            Geopolitical Dashboard
+            <span>
+              Geopolitical Dashboard
+              <small>Created by Shivam</small>
+            </span>
           </h1>
           
           {/* Navigation Tabs - phones use the bottom bar instead */}

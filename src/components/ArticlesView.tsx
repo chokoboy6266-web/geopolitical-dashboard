@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import CountryViews from './CountryViews';
-import { fetchArticles, withoutSource } from '../services/aiService';
-import type { Article } from '../services/aiService';
+import { fetchArticles, fetchHeadlines, withoutSource } from '../services/aiService';
+import type { Article, Headline } from '../services/aiService';
+
+const REFRESH_MS = 10 * 60 * 1000;
 
 interface ArticlesViewProps {
   isMobile: boolean;
@@ -11,23 +13,36 @@ interface ArticlesViewProps {
 
 const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId, onSelectArticle }) => {
   const [articles, setArticles] = useState<Article[]>([]);
+  const [headlines, setHeadlines] = useState<Headline[]>([]);
+  const [onlyAnalysed, setOnlyAnalysed] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchTerm, setSearchTerm] = useState<string>('');
 
   useEffect(() => {
-    const loadArticles = async () => {
-      setLoading(true);
-      const data = await fetchArticles();
-      setArticles(data);
-      setLoading(false);
+    const loadNews = () => {
+      fetchArticles().then(data => {
+        setArticles(data);
+        setLoading(false);
+      });
+      // Keep the last headlines if a refresh fails
+      fetchHeadlines().then(data => { if (data.length > 0) setHeadlines(data); });
     };
-    loadArticles();
+    loadNews();
+    const timer = setInterval(loadNews, REFRESH_MS);
+    return () => clearInterval(timer);
   }, []);
 
   const filteredArticles = articles.filter(art => 
     art.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     art.telegramAnalysis.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Live headlines and saved articles in one list, newest first. A headline we wrote about shows once.
+  const analysedTitles = new Set(articles.map(art => art.title));
+  const listed: (Article | Headline)[] = onlyAnalysed ? filteredArticles : [
+    ...filteredArticles,
+    ...headlines.filter(item => !analysedTitles.has(item.title) && item.title.toLowerCase().includes(searchTerm.toLowerCase()))
+  ].sort((a, b) => b.date.localeCompare(a.date));
 
   const currentArticle = articles.find(art => art.id === selectedArticleId) || articles[0];
 
@@ -88,19 +103,32 @@ const ArticlesView: React.FC<ArticlesViewProps> = ({ isMobile, selectedArticleId
               fontSize: '16px' // Smaller text makes iPhones zoom in when the box is tapped
             }}
           />
+          <div className="chips library-chips">
+            <button className={onlyAnalysed ? '' : 'active'} aria-pressed={!onlyAnalysed} onClick={() => setOnlyAnalysed(false)}>All news</button>
+            <button className={onlyAnalysed ? 'active' : ''} aria-pressed={onlyAnalysed} onClick={() => setOnlyAnalysed(true)}>Full analysis</button>
+          </div>
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto' }}>
           {loading ? (
             <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>Loading articles...</div>
-          ) : filteredArticles.length === 0 ? (
+          ) : listed.length === 0 ? (
             <div style={{ textAlign: 'center', color: 'var(--text-quiet)', marginTop: '2rem' }}>No articles found.</div>
           ) : (
-            filteredArticles.map(art => {
+            listed.map(art => {
+              const time = new Date(art.date).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+              if (!('id' in art)) {
+                return (
+                  <a key={art.link} className="library-item" href={art.link} target="_blank" rel="noopener noreferrer">
+                    <span className="story-meta">{art.source} · {time}</span>
+                    <span className="story-title">{withoutSource(art.title)} ↗</span>
+                  </a>
+                );
+              }
               const isActive = currentArticle && art.id === currentArticle.id;
               return (
                 <button key={art.id} className={`library-item${isActive ? ' active' : ''}`} onClick={() => onSelectArticle(art.id)}>
-                  <span className="story-meta">{art.source} · {new Date(art.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>
+                  <span className="story-meta"><strong>Full analysis</strong> · {art.source} · {time}</span>
                   <span className="story-title">{withoutSource(art.title)}</span>
                 </button>
               );
