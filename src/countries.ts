@@ -209,7 +209,7 @@ const ALIASES: Record<string, string> = {
   'Gaza': 'Palestine', 'West Bank': 'Palestine', 'Hamas': 'Palestine',
   'Türkiye': 'Turkey', 'Czechia': 'Czech Republic', 'Congo': 'DR Congo', 'Saudi': 'Saudi Arabia', 'Riyadh': 'Saudi Arabia', 'Houthi': 'Yemen', 'Houthis': 'Yemen', 'Hezbollah': 'Lebanon',
   'Kyiv': 'Ukraine', 'Zelensky': 'Ukraine', 'Zelenskyy': 'Ukraine', 'Moscow': 'Russia', 'Kremlin': 'Russia', 'Putin': 'Russia', 'Beijing': 'China', 'Xi': 'China',
-  'Delhi': 'India', 'Modi': 'India', 'Tehran': 'Iran', 'Hormuz': 'Iran', 'Islamabad': 'Pakistan', 'Netanyahu': 'Israel', 'Kabul': 'Afghanistan', 'Taliban': 'Afghanistan', 'Pyongyang': 'North Korea'
+  'Delhi': 'India', 'Modi': 'India', 'Tehran': 'Iran', 'Hormuz': 'Iran', 'Islamabad': 'Pakistan', 'Netanyahu': 'Israel', 'Kabul': 'Afghanistan', 'Taliban': 'Afghanistan', 'Pyongyang': 'North Korea', 'Kim Jong Un': 'North Korea', 'Shin Bet': 'Israel'
 };
 
 const NAMES = new Map<string, string>([

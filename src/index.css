@@ -721,6 +721,23 @@ input:focus-visible {
   border-radius: 20px;
 }
 
+/* Main button of an open story */
+.read-button {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--ground);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 /* Risk score */
 .risk {
   margin-bottom: 1rem;

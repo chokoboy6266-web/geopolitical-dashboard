@@ -60,9 +60,9 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
 
       {isSelected && (
         <div style={{ padding: '0 1.25rem 1.25rem', animation: 'slideDown 0.25s ease' }}>
-          <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', lineHeight: '1.55', marginBottom: '1rem' }}>
+          {signal.takeaway && <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', lineHeight: '1.55', marginBottom: '1rem' }}>
             {signal.takeaway}
-          </p>
+          </p>}
 
           {risk && (
             <div className="risk">
@@ -79,17 +79,16 @@ const SignalCard: React.FC<SignalCardProps> = ({ signal, isMobile, isSelected, o
           )}
           {showViews && coverage && <CountryViews coverage={coverage} agree={agree} differ={differ} />}
 
-          <button
-            onClick={onReadAnalysis}
-            style={{ width: '100%', background: 'var(--accent)', color: 'var(--ground)', border: 'none', padding: '0.7rem', borderRadius: '8px', fontSize: '0.85rem', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer', marginBottom: '0.5rem' }}
-          >
-            Read full analysis
-          </button>
+          {signal.article.fullArticle ? (
+            <button className="read-button" onClick={onReadAnalysis}>Read full analysis</button>
+          ) : (
+            <a className="read-button" href={signal.sourceUrl} target="_blank" rel="noopener noreferrer">Read on {signal.source} ↗</a>
+          )}
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 1.1rem' }}>
             {isMobile && signal.coordinates && <button onClick={onShowOnGlobe} style={linkStyle}>Show on map</button>}
             {topic && <button onClick={() => onResearch(topic)} style={linkStyle}>Research this</button>}
-            <a href={signal.sourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>Source ↗</a>
+            {signal.article.fullArticle && <a href={signal.sourceUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>Source ↗</a>}
             <a href={`https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" style={linkStyle}>Share on X ↗</a>
           </div>
 

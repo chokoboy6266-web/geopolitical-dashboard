@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { fetchArticles, toSignals } from '../services/aiService';
+import { fetchSignals } from '../services/aiService';
 import type { Signal } from '../services/aiService';
 import SidePanel from './SidePanel';
 import Globe from 'react-globe.gl';
@@ -52,25 +52,19 @@ const Dashboard: React.FC = () => {
   }, []);
 
   const loadData = async () => {
-    setLoading(true);
-    const articles = await fetchArticles();
-    setSignals(toSignals(articles));
+    setSignals(await fetchSignals());
     setLoading(false);
   };
 
   useEffect(() => {
     loadData();
+    const timer = setInterval(loadData, 10 * 60 * 1000);
+    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    // Center the globe on the news itself once it loads, instead of the default Atlantic-facing view.
-    const newest = signals.find(s => s.coordinates);
-    if (!loading && newest && globeRef.current) {
-      globeRef.current.pointOfView({
-        ...newest.coordinates,
-        altitude: 1.8
-      }, 1000);
-    }
+    // Open between India, the Middle East, Africa and Europe, where most of the news is in view
+    if (!loading) globeRef.current?.pointOfView({ lat: 25, lng: 55, altitude: 1.8 }, 1000);
   }, [loading]);
 
   const handleSelectArticle = (id: string | null) => {

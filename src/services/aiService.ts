@@ -100,7 +100,7 @@ const mapArticleToSignal = (article: Article): Signal => {
     id: article.id,
     summary: article.title,
     date: article.date,
-    takeaway: article.keyTakeaway || article.telegramAnalysis.substring(0, 150) + "...",
+    takeaway: article.keyTakeaway || (article.telegramAnalysis && article.telegramAnalysis.substring(0, 150) + "..."),
     sourceUrl: article.sourceUrl,
     source: article.source,
     region: place || 'Global',
@@ -112,7 +112,7 @@ const mapArticleToSignal = (article: Article): Signal => {
 
 // Stories in the same country are arranged in a tight spiral around it, so they don't stack into
 // one dot and don't drift into the sea.
-export const toSignals = (articles: Article[]): Signal[] => {
+const toSignals = (articles: Article[]): Signal[] => {
   const countByRegion: Record<string, number> = {};
   return articles.map(article => {
     const signal = mapArticleToSignal(article);
@@ -185,11 +185,29 @@ export interface Headline {
 // Empty when the news is busy: the library then shows the saved articles alone
 export const fetchHeadlines = async (): Promise<Headline[]> => {
   try {
-    const response = await fetch('/api/latest');
+    const response = await fetch('/api/latest', { signal: AbortSignal.timeout(6000) });
     return response.ok ? (await response.json()).headlines : [];
   } catch {
     return [];
   }
+};
+
+const MAP_DAYS = 7;
+const MIN_ON_MAP = 10;
+
+// The past week's stories for the map: live headlines plus our own articles, newest first. When
+// there is too little fresh news to fill the map, older articles are shown as well.
+export const fetchSignals = async (): Promise<Signal[]> => {
+  const [articles, headlines] = await Promise.all([fetchArticles(), fetchHeadlines()]);
+  const analysed = new Set(articles.map(article => article.title));
+  const all = [
+    ...articles,
+    ...headlines.filter(item => !analysed.has(item.title)).map(({ title, link, source, date }) =>
+      ({ id: link, title, date, source, sourceUrl: link, telegramAnalysis: '', fullArticle: '' }))
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const oldest = new Date(Date.now() - MAP_DAYS * 86400000).toISOString();
+  const recent = all.filter(article => article.date > oldest);
+  return toSignals(recent.length >= MIN_ON_MAP ? recent : all);
 };
 
 // Before 2027 a failed AI call saved a stock paragraph, and section pages such as "Middle East - BBC"
