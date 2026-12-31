@@ -1,8 +1,7 @@
-name: Scheduled Social Poll
+name: Social Poll (manual)
 
+# Runs by hand only. The regular updates are started by the crons in vercel.json.
 on:
-  schedule:
-    - cron: '0 */4 * * *'
   workflow_dispatch: {}
 
 jobs:
