@@ -21,20 +21,25 @@ async function getAnalysis(title: string, matches: any[]) {
     Focus on: Strategic Autonomy, Economic Realism (Energy/Trade), and Hidden Power Dynamics.
     Style: Deep, insightful, narrative-driven, yet accessible. Avoid mainstream rhetoric.
     News Title: ${title}
+    Today's date: ${new Date().toDateString()}
+
+    Accuracy rules:
+    - Your training data is older than this news. Never call anyone "former", "ex-" or "current", or say who holds an office, unless a headline here says so. Donald Trump is the sitting US President.
+    - You have only the headlines on this page. Do not state figures, quotes, trade dependencies or past events as fact unless you are certain. Say "could" or "may" for consequences.
 
     Then compare how other countries' media reported the same incident, using ONLY these headlines:
 ${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.title}`).join('\n')}
 
     Rules for the comparison:
-    - Many headlines are about something else. Ignore those. Use at most one per country, the closest one.
-    - You have only seen headlines, not articles. Describe wording and emphasis, never motives or facts the headlines do not show.
+    - Many headlines are about something else. Ignore those. Include every country that has a headline on this incident, one headline each, the closest one.
+    - You have only seen headlines, not articles. Describe wording and emphasis, never motives, causes or links between events that the headline itself does not state.
 
     Respond ONLY with a JSON object:
     {
       "telegramAnalysis": "A concise, hard-hitting analysis (max 120 words) suitable for a Telegram post.",
       "fullArticle": "A detailed, long-form analytical article (300-450 words) with markdown titles: # Executive Summary, # Strategic Implications, # Economic & Resource Reality, # The Path Ahead.",
       "keyTakeaway": "One sentence: the most important implication for India.",
-      "country": "The country where the incident is happening, by its common English name, e.g. United States, Ukraine. Empty if there is no single place.",
+      "country": "The country where the incident is happening, by its common English name, e.g. United States, Ukraine. For a call, summit or statement, use the country it is mainly about. Empty only if no country fits.",
       "connections": ["Up to 4 other countries directly involved, by common English name"],
       "category": "One of: ${CATEGORIES.join(', ')}",
       "risk": "Whole number 1-10 for how likely this is to lead to armed conflict or serious disruption. 1 = routine, 5 = tense, 10 = major war under way.",

@@ -89,9 +89,9 @@ const coordinatesOf = (country: string): Coordinates => {
 };
 
 const mapArticleToSignal = (article: Article): Signal => {
-  // Older stories have no country saved, so it is read from the headline. The " - Source" suffix is
+  // Without a saved country, it is read from the headline. The " - Source" suffix is
   // dropped first, otherwise "The Times of India" would put every one of its stories in India.
-  const [place, ...others] = article.country !== undefined
+  const [place, ...others] = article.country
     ? [countriesIn(article.country)[0], ...(article.connections || []).flatMap(countriesIn)]
     : countriesIn(withoutSource(article.title));
 
