@@ -151,30 +151,6 @@ export interface Article {
   differ?: string;
 }
 
-const mockArticles: Article[] = [
-  {
-    id: "art_example_1",
-    title: "Navigating the New Axis: India's Strategic Balancing in Eurasia",
-    date: new Date().toISOString(),
-    source: "GeoStrat Research",
-    sourceUrl: "https://t.me/IndiaWorldIntel",
-    telegramAnalysis: "India's strategic autonomy remains key as Eurasian power dynamics shift. A realist assessment of India's posture amidst the China-Russia axis.",
-    fullArticle: `
-# Executive Summary
-The shifting axis in Eurasia presents a double-edged sword for New Delhi. As Moscow and Beijing forge closer ties, India must recalibrate its continental security posture while reinforcing its maritime partnerships.
-
-# Strategic Implications
-India's realist foreign policy is centered on multipolarity. By maintaining strategic relationships with both Russia and Western partners, India acts as a stabilizing pole. However, the depth of the China-Russia strategic partnership forces India to accelerate domestic defense modernization and diversify key supply chains.
-
-# Economic & Resource Reality
-Energy security remains the cornerstone of India's Eurasian outreach. Importing Russian crude at discounted rates has insulated the Indian economy from global inflation, but long-term transit corridors like the International North-South Transport Corridor (INSTC) must be fast-tracked to bypass volatile maritime checkpoints.
-
-# The Path Ahead
-New Delhi must continue its pragmatism—combining tactical alignment on energy with absolute deterrence on the Himalayan border. Strategic independence is not isolation; it is the freedom to choose partnerships that maximize national interest.
-    `.trim()
-  }
-];
-
 export interface Headline {
   title: string;
   link: string;
@@ -224,23 +200,20 @@ export const fetchArticles = async (): Promise<Article[]> => {
     if (!response.ok) {
       const localResponse = await fetch('/api/articles.json').catch(() => null);
       if (localResponse && localResponse.ok) {
-        const list = await localResponse.json();
-        return list.length > 0 ? list : mockArticles;
+        return await localResponse.json();
       }
-      return mockArticles;
+      return [];
     }
-    const list = (await response.json()).filter(isRealStory);
-    return list.length > 0 ? list : mockArticles;
+    return (await response.json()).filter(isRealStory);
   } catch (error) {
     console.error("Failed to fetch articles:", error);
     try {
       const localResponse = await fetch('/api/articles.json');
       if (localResponse.ok) {
-        const list = await localResponse.json();
-        return list.length > 0 ? list : mockArticles;
+        return await localResponse.json();
       }
     } catch {}
-    return mockArticles;
+    return [];
   }
 };
 

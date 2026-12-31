@@ -14,7 +14,7 @@ interface ResearchViewProps {
   onSearch: (topic: string) => void;
 }
 
-const IDEAS = ['Strait of Hormuz', 'Taiwan', 'Semiconductors', 'India China border'];
+const IDEAS = ['Strait of Hormuz', 'Taiwan', 'Semiconductors', 'Red Sea'];
 
 const TOOLS: { label: string; links: [string, string][] }[] = [
   { label: 'Background', links: [

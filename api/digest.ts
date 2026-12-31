@@ -2,6 +2,7 @@
 import { isAuthorized } from './_lib/auth.js';
 import { postToBluesky, postToThreads } from './_lib/social.js';
 import { fetchNewsItems } from './_lib/news.js';
+import { ACCURACY, VOICE } from './_lib/voice.js';
 import { getHashtags } from './_lib/hashtags.js';
 
 const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
@@ -29,9 +30,11 @@ ${newsItems.slice(0, 10).map((item, index) => `${index + 1}. <b>${escapeHTML(ite
   }
 
   const prompt = `
-    You are Shivam Punjabi, a realist geopolitical analyst.
-    Analyze the following top 10 news items and compile a "${type}" Geopolitical Intelligence Digest with an "India-First" strategic lens.
-    Keep the analysis realist, focusing on Strategic Autonomy, Economic/Resource realities, and Power shifts.
+    ${VOICE}
+    Analyze the following top 10 news items and compile a "${type}" Geopolitical Intelligence Digest for a worldwide audience.
+    Keep the analysis realist, focusing on Power shifts and Economic/Resource realities.
+
+    ${ACCURACY}
     
     Format the message beautifully for Telegram HTML mode.
     Structure:
@@ -41,7 +44,7 @@ ${newsItems.slice(0, 10).map((item, index) => `${index + 1}. <b>${escapeHTML(ite
     
     (For each news item, list it numbered 1 to 10):
     <b>[Number]. [News Title]</b> [Source Name]
-    • <i>Analysis:</i> [Concise 1-sentence realist analysis of why this matters for India/Global power]
+    • <i>Analysis:</i> [Concise 1-sentence realist analysis of why this matters beyond the countries involved]
     
     --------------------------------
     📡 <b>Official Feed:</b> @IndiaWorldIntel (v2.0 AI-Driven)
@@ -107,7 +110,7 @@ export default async function handler(req: any, res: any) {
       postToBluesky(socialPitch, {
         url: digestLink,
         title: `${type} Geopolitical Intelligence Digest`,
-        description: 'Top India & global strategic developments, live now.'
+        description: "The world's top strategic developments, live now."
       }),
       postToThreads(socialPitch)
     ]);

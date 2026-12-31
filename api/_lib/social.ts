@@ -35,6 +35,15 @@ export async function postToBluesky(text: string, opts?: { url?: string; title?:
     }
     const linkUrl = opts?.url || facets[0]?.features[0]?.uri;
 
+    // Hashtags need the same treatment, otherwise they are plain text and nobody finds the post by them
+    for (const tagMatch of truncated.matchAll(/#[\p{L}\p{N}_]+/gu)) {
+      const byteStart = Buffer.byteLength(truncated.slice(0, tagMatch.index), 'utf8');
+      facets.push({
+        index: { byteStart, byteEnd: byteStart + Buffer.byteLength(tagMatch[0], 'utf8') },
+        features: [{ $type: 'app.bsky.richtext.facet#tag', tag: tagMatch[0].slice(1) }]
+      });
+    }
+
     // Link card with image also needs an explicit embed - it doesn't unfurl automatically either.
     // Try the article's own image first, falling back to the brand banner if unavailable.
     let embed: any;
@@ -57,8 +66,8 @@ export async function postToBluesky(text: string, opts?: { url?: string; title?:
               $type: 'app.bsky.embed.external',
               external: {
                 uri: linkUrl,
-                title: opts?.title || 'India World Intel',
-                description: opts?.description || 'Geopolitical intelligence, India-first strategic analysis.',
+                title: opts?.title || 'Geopolitical Dashboard',
+                description: opts?.description || 'How the world reports the same story.',
                 thumb: uploadData.blob
               }
             };

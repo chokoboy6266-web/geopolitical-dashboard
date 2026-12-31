@@ -2,8 +2,8 @@
 import { OUTLETS } from './_lib/outlets.js';
 import { searchNews } from './_lib/news.js';
 
-// A few sites per search: with more, Google lets the biggest ones crowd out the rest. India comes
-// first in the list and gets a search of its own, because this site is about India.
+// A few sites per search: with more, Google lets the biggest ones crowd out the rest. India's
+// agency comes first in the list and gets a search of its own, as it was the one crowded out most.
 const GROUPS = [OUTLETS.slice(0, 1), OUTLETS.slice(1, 6), OUTLETS.slice(6, 11), OUTLETS.slice(11)];
 
 // Google also returns pages that only mention the topic somewhere in the text or in a sidebar, so a

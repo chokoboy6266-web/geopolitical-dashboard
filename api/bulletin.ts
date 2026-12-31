@@ -2,6 +2,7 @@
 import { isAuthorized } from './_lib/auth.js';
 import { postToBluesky, postToThreads } from './_lib/social.js';
 import { fetchNewsItems, selectDiverseNews } from './_lib/news.js';
+import { ACCURACY, VOICE } from './_lib/voice.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
 import { getHashtags } from './_lib/hashtags.js';
 
@@ -21,9 +22,10 @@ function getRepresentationalImage(title: string): string {
 async function getSocialHook(title: string, source: string): Promise<string> {
   if (!GROQ_API_KEY) return `📰 ${title}`;
   const prompt = `
-    You are Shivam Punjabi, a realist geopolitical analyst with an India-first strategic lens.
+    ${VOICE}
     Write ONE punchy, insightful sentence (max 30 words) reacting to this news for a social media post.
     It must read like sharp analysis, not a restated headline. Plain text only, no quotes, no hashtags, no emoji.
+    ${ACCURACY}
     News: ${title} (${source})
   `.trim();
   try {
@@ -88,7 +90,7 @@ export default async function handler(req: any, res: any) {
         postToBluesky(`${hook}\n\n${hashtags}`, {
           url: item.link,
           title: item.title,
-          description: `Latest via India World Intel — ${item.source}`,
+          description: `Latest via Geopolitical Dashboard — ${item.source}`,
           imageUrl
         }),
         postToThreads(`${hook}\n\n${item.link}\n\n${hashtags}`)

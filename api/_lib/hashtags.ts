@@ -1,5 +1,6 @@
 // @ts-nocheck
 const KEYWORD_TAGS: [RegExp, string][] = [
+  [/\bindia/i, '#India'],
   [/china/i, '#China'],
   [/pakistan/i, '#Pakistan'],
   [/russia/i, '#Russia'],
@@ -18,7 +19,7 @@ const KEYWORD_TAGS: [RegExp, string][] = [
 ];
 
 export function getHashtags(title: string, max = 4): string {
-  const tags = ['#Geopolitics', '#India'];
+  const tags = ['#Geopolitics'];
   for (const [pattern, tag] of KEYWORD_TAGS) {
     if (tags.length >= max) break;
     if (pattern.test(title) && !tags.includes(tag)) tags.push(tag);
