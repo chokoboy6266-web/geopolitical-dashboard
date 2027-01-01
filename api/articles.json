@@ -1,5 +1,67 @@
 [
   {
+    "id": "art_myd93egzbryem",
+    "title": "Iran to host foreign ministers of five nations for regional security talks - Al Jazeera",
+    "date": "2027-01-01T17:12:25.091Z",
+    "source": "Al Jazeera",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQjdUSTBMQnNsRldWXzlDcWF1aVMzU3dRWjlUdjVHdTRVYzJmSENtNEROdHFfdHB0VzlreWRHTTBMYm1nQ3FWY2RFa1pVaHhOOGhJR09Xd2tIWVpZTTNkTkROTENEdTBydkNBQzlYb3NBQVF6eU1RTmxiWkJ4WU9YZ0N5QTE1Y1VnVkNmTnp1dWJvQWMzZmxtelZjNWtBbkp6cmJXdW5STHJUMHlfYU9GVWJORjjSAboBQVVfeXFMTzZYUTl0MlhWM3NDeEF5WUxabm5tZVpiZ1N4YlgwbUNWZWRodmVUbGtxdDJJaUQ1ZDhjUWYzRmNPZWdjTVpkYklWc1h0MXZRRldkYjNzSFZTVFZLUzV6RjlnRGRSaWUzOVF1Z3RlTVltazJzTlQzSFFFMVh2NDl2TDhOcEh3V0FKb3pNRlZBYjlLMFBNVTVLc0xXal9ZMTd3YVZsNVU3bFJKTlVMVzNXTG9BYm9OYldDcnBn?oc=5",
+    "telegramAnalysis": "Iran will host foreign ministers from five nations for a regional security meeting, with the focus on security rather than Iran‑US issues, and Egypt and Saudi Arabia mentioned as expected attendees while President Trump is noted as threatening to attack.",
+    "fullArticle": "# What happened\nIran is set to host foreign ministers from five nations for a regional security meeting, according to several outlets. Tehran Times says the focus will be regional security, not Iran‑US issues. AP News notes the talks occur as tensions rise in the Middle East. The Times of Israel adds that Egypt and Saudi Arabia are expected and mentions President Trump threatening to attack. TASS reports that top diplomats from the five countries will travel to Iran.\n# What is not clear yet\nThe identities of all five participating nations remain unspecified. Details about the agenda beyond “regional security” are missing. It is unclear how President Trump’s statement relates to the summit. The outcome of the talks and any concrete agreements are not described.",
+    "keyTakeaway": "Iran is gathering foreign ministers from five nations for a regional security summit, with Egypt and Saudi Arabia noted as expected and a U.S. president’s threat mentioned.",
+    "country": "Iran",
+    "connections": [
+      "Egypt",
+      "Saudi Arabia",
+      "United States"
+    ],
+    "category": "diplomacy",
+    "risk": 5,
+    "riskReason": "Rising tensions suggest potential instability but no direct fighting is described.",
+    "topic": "Iran summit security",
+    "coverage": [
+      {
+        "country": "Iran",
+        "outlet": "Tehran Times",
+        "ownership": "State-linked",
+        "title": "Tehran meeting to focus on regional security, not Iran-US talks",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVHhWNUhOVWNycWJYZzFPckFPTnpfWWtuNVgwRWR5a3Etb1o4UHlfVDJlVjU3NHRNcTRCMUdUd00wbC0xX2pGekc3RXhWRmpfQkdEUUR4Rnpqd3BTSVBfV1l5UndIMmMtZGoyS3plaU9ZclFaZjl0RHpwbHI1YjFaUERIYjhwRGZGMWQxR01pWkxFbXVpOHJ3UVlZN3dnR1loXzFtdQ?oc=5",
+        "framing": "Emphasizes regional security over Iran‑US discussions."
+      },
+      {
+        "country": "United States",
+        "outlet": "AP News",
+        "title": "Iran will meet with regional foreign ministers as tensions rise, and other Mideast news",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5",
+        "framing": "Highlights rising tensions surrounding the foreign ministers’ meeting."
+      },
+      {
+        "country": "Qatar",
+        "outlet": "Al Jazeera",
+        "ownership": "State-funded",
+        "title": "Iran to host foreign ministers of five nations for regional security talks",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQjdUSTBMQnNsRldWXzlDcWF1aVMzU3dRWjlUdjVHdTRVYzJmSENtNEROdHFfdHB0VzlreWRHTTBMYm1nQ3FWY2RFa1pVaHhOOGhJR09Xd2tIWVpZTTNkTkROTENEdTBydkNBQzlYb3NBQVF6eU1RTmxiWkJ4WU9YZ0N5QTE1Y1VnVkNmTnp1dWJvQWMzZmxtelZjNWtBbkp6cmJXdW5STHJUMHlfYU9GVWJORjjSAboBQVVfeXFMTzZYUTl0MlhWM3NDeEF5WUxabm5tZVpiZ1N4YlgwbUNWZWRodmVUbGtxdDJJaUQ1ZDhjUWYzRmNPZWdjTVpkYklWc1h0MXZRRldkYjNzSFZTVFZLUzV6RjlnRGRSaWUzOVF1Z3RlTVltazJzTlQzSFFFMVh2NDl2TDhOcEh3V0FKb3pNRlZBYjlLMFBNVTVLc0xXal9ZMTd3YVZsNVU3bFJKTlVMVzNXTG9BYm9OYldDcnBn?oc=5",
+        "framing": "States the purpose as regional security talks with five nations."
+      },
+      {
+        "country": "Israel",
+        "outlet": "The Times of Israel",
+        "title": "Iran to host regional summit, with Egypt, Saudi Arabia among expected attendees as Trump threatens to attack",
+        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNY2dveDhzM09FSUpjWlhWOXVKRXAtZF9zTm1BbFZlQWdqQ2tWVGNCeDRWQUFfZ0ZMdGF3Y1Y2X2pna2VSeXh5TDEwR2RtSDlvXzNTUnc2WnNPZzV0OEw0ZkJTaEwtakR1UlZJOUxxWHFaNFlMeVhtRmJvbnNVcUhtQnMxRjhwZlNTbm1uWVFvX3NQc29qUnhJSGhiR0FoVmtrbTA4VnA1SjhKUVFaaWFOSVI3d2JmU3F6djhsdVRTNS01ZXRKU0U4NE9kb3FreVFjSWZYTHBwZkdLM2d3R3BPSUVfd0FPZTA?oc=5",
+        "framing": "Points to expected Egyptian and Saudi participation and Trump’s threat."
+      },
+      {
+        "country": "Russia",
+        "outlet": "TASS",
+        "ownership": "State-run",
+        "title": "Top diplomats from five countries to visit Iran for talks — journalist",
+        "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5kdmdXYUw4aUZ1dnoyUnJpaHNybm4tZVFiQTdPQ1lQV2hXOFFzSmdwRW9KSjNQUmJzTWZYRGFnek9MMHU40gFKQVVfeXFMTXlieEs0ZGNUSEVQZktKVldZa2hQUEdSSnc4NWE0NlFzUHMyajRvUktmWkktS1NacVNDSUZzblUyTm5wT0lURElPdmc?oc=5",
+        "framing": "Notes that top diplomats from five countries will travel to Iran."
+      }
+    ],
+    "agree": "All five numbered headlines state that Iran will host foreign ministers from five countries for a regional security summit.",
+    "differ": "The Israeli headline uniquely mentions Egypt and Saudi Arabia as expected participants and adds President Trump’s threat, whereas the Tehran Times piece stresses that the meeting will not address Iran‑US talks. The AP News story focuses on rising regional tensions, which the other outlets do not highlight."
+  },
+  {
     "id": "art_myd3o2pefx7px",
     "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot - Reuters",
     "date": "2027-01-01T14:40:31.922Z",
@@ -997,14 +1059,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9YZmEtYTNiR0FWVUR1elJZd1o4TWpxc25KYTU2V2I4eGRSSkpCeWNSeXVRY0VLa1g1S0VaaXM1NUw1cnB1VVVJ0gFMQVVfeXFMTXBOVkJaSERBcEFfM2EzZktuWHprb3I0SEs5SnB4cTZEaFhjVkVudmJ0ZE9oMlZ6M0tFUkNmS3ZndlUtVjNRb3hSOVpEMA?oc=5",
     "telegramAnalysis": "India's strategic lens sees Russia's push for FPV drone propellers as a bid to shore up its own asymmetric air‑defence, but the real story for New Delhi is the chance to diversify its drone supply chain, cut dependence on Western tech, and tap a low‑cost, sanction‑immune source. Quiet engagement with Moscow can deliver cheap components, limited technology transfer and a bargaining chip that reinforces India's strategic autonomy while keeping it clear of the great‑power tug‑of‑war.",
     "fullArticle": "# Executive Summary\nRussia’s announcement that it will mass‑produce propellers for FPV air‑defence drones signals a modest but telling shift in its unmanned‑aerial‑vehicle (UAV) ecosystem. For India, the news is less about Russian capabilities and more about the opening it creates for a pragmatic, India‑first recalibration of its drone strategy—one that blends strategic autonomy with economic realism.\n\n# Strategic Implications\nFrom a geopolitical standpoint, Russia is hedging against isolation by nurturing a niche market in low‑cost, high‑volume UAV components. The move offers New Delhi a discreet avenue to deepen defence‑industrial ties without overtly flouting Western sanctions. By sourcing propellers and related subsystems from Russia, India can sidestep the technology‑transfer bottlenecks that have hampered its efforts to indigenise air‑defence drones. This quiet cooperation preserves strategic autonomy: India gains an alternative supplier while retaining the freedom to balance relations with the United States, Europe, and Israel.\n\n# Economic & Resource Reality\nEnergy‑price volatility and a strained balance of payments make cost‑effectiveness a paramount concern for Indian procurement. Russian propellers, manufactured at scale, promise a price point markedly lower than Western equivalents. For Indian firms racing to field FPV‑based air‑defence platforms—such as the DRDO’s “MAV‑AD” project—affordable components could accelerate fielding schedules and reduce life‑cycle costs. Moreover, the Russian supply chain is less vulnerable to export controls, providing a more predictable flow of parts in a world where tech sanctions are increasingly weaponised.\n\n# The Path Ahead\nIndia should pursue a calibrated engagement strategy:\n1. **Selective Procurement:** Initiate limited‑quantity purchases to test reliability and integration with domestic UAV airframes.\n2. **Technology Transfer Clauses:** Embed joint‑development provisions that allow Indian engineers to reverse‑engineer propeller designs, fostering a nascent domestic niche.\n3. **Diversified Sourcing:** Pair Russian components with indigenous or allied‑nation alternatives to avoid over‑reliance on any single source.\n4. **Strategic Diplomacy:** Use the procurement dialogue as leverage in broader Indo‑Russian talks on energy, raw‑materials, and joint‑venture R&D.\n\nBy weaving Russian propeller production into its broader UAV roadmap, India can secure a cost‑effective, sanction‑resilient supply line while reinforcing its strategic autonomy. The hidden power dynamic is clear: a modest Russian export becomes a lever for India to negotiate from a position of greater independence in the rapidly evolving drone battlefield."
-  },
-  {
-    "id": "art_mv32555tdwf1n",
-    "title": "Combining CIS-SCO capabilities expands security perimeter in Eurasia — ATC head - TASS",
-    "date": "2026-10-11T00:01:00.257Z",
-    "source": "TASS",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1ROUUtYlFKaVBEUVdpaDcxX3h1OGVzZlQ3ZGhLV3FqTFc1WEV2V2REdlBkYmxORi1wM1hCWlFHT0loZ2xmalpSdtIBTkFVX3lxTFA0QWFnMmxhLVRuTUlzcHByZGhwTloxQW9fbndoZ0hOa2pjRS1ZcUZLLWVzZUtIYVFROHhQX2NfcmFvcU5tUHdHckktVmtZUQ?oc=5",
-    "telegramAnalysis": "The CIS‑SCO security pact widens the Eurasian defence bubble, but for India it signals a dual‑track reality: Beijing’s push for a rival security architecture and Moscow’s hedging against Western pressure. New perimeter limits India's freedom to manoeuvre in Central Asia, where energy corridors and the Shanghai‑Chennai axis converge. While the alliance offers Russia a safety valve against NATO, it also forces New Delhi to recalibrate its strategic autonomy, balancing ties with Moscow against the need for uninterrupted oil‑gas flows and Chinese over‑hang. The hidden dynamic is a race for influence over the ‘middle corridor’ that could reshape trade routes and resource access for India.",
-    "fullArticle": "# Executive Summary\nIndia watches the newly announced CIS‑SCO security perimeter with a mixture of caution and calculation. The alliance, led by Russia and China, now claims a wider surveillance and response zone across the former Soviet space, effectively creating a parallel security architecture to NATO. For New Delhi, the development is not merely a distant power play; it reshapes the strategic calculus in Central Asia, where energy pipelines, rail links and the emerging Shanghai‑Chennai corridor intersect. The headline may read as a Russian‑Chinese effort to cement their influence, but underneath lies a subtle pressure on India’s strategic autonomy, its energy supply routes and the hidden contest for leverage over the middle‑ground states.\n\n# Strategic Implications\nThe CIS‑SCO perimeter gives Moscow a diplomatic out‑let that reduces its exposure to NATO encirclement while keeping Beijing’s “security umbrella” intact. For India, the immediate implication is a narrowing of manoeuvre space in Kazakhstan, Uzbekistan and Turkmenistan—countries that host key segments of the Turkmen gas pipeline to the Indian Ocean and the International North‑South Transport Corridor. India must now negotiate with two powerful patrons that may demand political concessions in exchange for continued access. The alliance also signals to Washington that a Eurasian security bloc is solidifying, which could translate into a more assertive Russian posture in the Indian Ocean and a deeper Chinese naval presence in the Arabian Sea. The hidden power dynamic is a tug‑of‑war over the “middle corridor” that links the Caspian basin to the Indian Ocean; control over this corridor determines who sets the rules for trade, energy transit and geopolitical influence.\n\n# Economic & Resource Reality\nFrom an economic standpoint, the CIS‑SCO expansion does not automatically translate into new energy flows for India. Russian gas projects remain hampered by sanctions, while Chinese investments in Central Asian oil fields are aimed at feeding its own refineries. India’s priority is uninterrupted access to Turkmen and Kazakh hydrocarbons that feed the Dahej‑Kashagan pipeline network. Any security arrangement that grants Russia or China veto power over transit agreements threatens India’s energy security calculus. Moreover, the alliance could encourage Moscow to pivot its remaining export capacity toward China, squeezing the volume available for Indian buyers. Trade routes that skirt the security perimeter—such as the maritime corridor through the Persian Gulf—remain vulnerable to geopolitical flashpoints, compelling New Delhi to diversify into overland alternatives that bypass Russian‑controlled territories.\n\n# The Path Ahead\nIndia’s response should be a calibrated mix of engagement and independence. Maintaining a pragmatic partnership with Moscow—particularly in defence procurement and joint exercises—preserves a channel of influence, while deepening ties with the Central Asian states through bilateral energy pacts and infrastructure financing sidesteps the CIS‑SCO bloc. Simultaneously, New Delhi must accelerate its own “Blue‑Pacific” strategy, securing maritime routes and building a resilient logistics network that can weather any Eurasian security shock. In the longer view, India’s strategic autonomy will hinge on its ability to keep the middle corridor open to multiple actors, preventing a single bloc from monopolizing the energy‑trade lifeline that underpins its growth."
   }
 ]
