@@ -1,5 +1,64 @@
 [
   {
+    "id": "art_mycwgmtkhseh2",
+    "title": "Ukraine war briefing: Russia made almost no battlefield advances in 2026, analysis shows - The Guardian",
+    "date": "2027-01-01T11:18:47.432Z",
+    "source": "The Guardian",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONTFCbFhoX2tzeWxXRGJFODlGLVB5dzJMSlhFQnB4NHV3dmdMdHB4T1h2VkNLUmV4MWladVBXM0J5cTBkZkpNNGg4Qm1oN2tiMS05WkEzT0NpbDhJYVhoVHZrMG5VSnZ0eDBrQmNpSU84OHJGY3Z1NC1oS09UQjBQSUtXaGRSWDRzUUVNX28zSHliNVFoRnloeFh2NnZLSktCWENxQUFid2hOS2EzdWFoNGdvLU1rOVFGenlsbXVtOXVQWGRMWW9PR25n?oc=5",
+    "telegramAnalysis": "Ukraine war briefing says Russia made almost no advances in 2026; multiple outlets report a 350‑prisoner swap between Russia and Ukraine, some noting a brief New Year ceasefire.",
+    "fullArticle": "# What happened\nA series of reports note that Russia and Ukraine have each released 350 prisoners of war in a recent exchange. The swap is described as the latest round, with some outlets saying more prisoners were exchanged and that it occurs around a brief New Year ceasefire. The Guardian’s main briefing adds that Russia made almost no battlefield advances in 2026, according to its analysis.\n# What is not clear yet\nThe headlines do not explain how the prisoner numbers were verified, whether the exchange includes additional detainees beyond the 350, or the exact terms of the ceasefire. Details about the impact on the broader conflict and any conditions tied to the swap remain unspecified.",
+    "keyTakeaway": "The headlines show a coordinated 350‑prisoner exchange between Russia and Ukraine amid a brief New Year ceasefire.",
+    "country": "Ukraine; Russia and Ukraine; Russia and Ukraine",
+    "connections": [],
+    "category": "diplomacy",
+    "risk": 2,
+    "riskReason": "The exchange appears routine and does not indicate escalation.",
+    "topic": "Russia Ukraine POW swap",
+    "coverage": [
+      {
+        "country": "Germany",
+        "outlet": "DW",
+        "ownership": "Publicly funded",
+        "title": "Russia, Ukraine exchange 350 POWs each in latest swap",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaENfT1ZhcURHRG9laTl4ZWtGbFVGWEJYZ01BWE1kcUJfQUtHV1RKc0QzUUJ0QzBKYmdac21FWktFdHJyQmZuWjZMSEdvTWNDdEpVVldOaXRvV2FXbWJhRFJVdUVMdUlCd0FoVUNhbGhDVDhKaXQxcDJ6eWtmdnE5eERWTjQzTVZIdGVfYkZn0gGOAUFVX3lxTFBtRFRybWtXX19TSXh4Zm50VEdncUxiREJ0dFA4dHNSS0djVG1TMmExZHBQYng3SktfVElMZDJoclJrUk1sUjU3WDFOc1hOdjRXMVotNmxkcjFPVG90dHpPelY0RmZNcTZrQ1hxUjVTcnotTFBSSDVKakhRY1Z2aHZHczlKNVhfbXlaQUtkZUE?oc=5",
+        "framing": "Highlights the exchange of 350 prisoners each."
+      },
+      {
+        "country": "Russia",
+        "outlet": "TASS",
+        "ownership": "State-run",
+        "title": "Russia, Ukraine each exchange 350 prisoners of war",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnenh0RlRaLTZGbmx1bWVNbzI5VWZ4aktuY2ZuaDhMakVVRkI0R01FWHdGNzJyOHVHdTMzc3FwNEJ0M0Y0eE5jMtIBTkFVX3lxTE1kWHJPYWZqSmlPUEhJQjFzcWVWQmtPTUVDUENRZV9RdlZQWWxRaWpXNEVhc19ua3B5T1QxZVB3NnpLZWtWQ1NqUHcyTzRfdw?oc=5",
+        "framing": "Emphasizes equal exchange of 350 POWs."
+      },
+      {
+        "country": "France",
+        "outlet": "France 24",
+        "ownership": "Publicly funded",
+        "title": "Russia and Ukraine swap 350 POWs each ahead of brief New Year ceasefire",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS1F0YjVXdURwT1hZQllmOWFydUkzWlNLMV9QYnBJbU9iMWlOeV9RSlZWNHdLQWR6NlRweGtCN3ZrVGdOMV9HWEtEWnRtNmplM1BaQk9pSEVROFg5OFZKRzdIMmYxMHBoTXpjZTZYUUFSRVlYd1BCaGl6Y08zSnRBNk1Uc1VmdEQtTlFxNHZFYWRFN0x3WVdsdDRZdGZ0YkV5cXVjZERQOTBUaFRpTlJzcjJ3?oc=5",
+        "framing": "Notes 350‑POW swap ahead of a brief New Year ceasefire."
+      },
+      {
+        "country": "United Kingdom",
+        "outlet": "BBC",
+        "ownership": "Publicly funded",
+        "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
+        "framing": "Mentions increased prisoner exchange while a ceasefire holds despite violation claims."
+      },
+      {
+        "country": "United States",
+        "outlet": "AP News",
+        "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5",
+        "framing": "Reports larger swap despite mutual attacks and a forthcoming brief ceasefire."
+      }
+    ],
+    "agree": "All five headlines state that Russia and Ukraine are swapping roughly 350 prisoners each.",
+    "differ": "German, Russian and French reports focus solely on the 350‑prisoner exchange, while British and American pieces add context about a New Year ceasefire and ongoing attacks."
+  },
+  {
     "id": "art_mycrd45sfclg0",
     "title": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce - Reuters",
     "date": "2027-01-01T08:56:05.200Z",
@@ -938,14 +997,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNN0NYcThZUTR3ejdHYkp1M1JJX0YzTmU5VkdCd1pqSlVlZUlRM1dwMm0wRHNta0RMR3FweVZzNExwU0FQZHZIQlhZcTg4SFFWVUc0QXdnZlA2WnhNTDI1TEdUdjBNeEt0VlpzNlJpUmZSclpjMEI3Q1N5MVRzemtSRHhHYldEWTJvb2hHQTJocVBtNUpuOVgwU2JLcFpzYW5VamFpTGM4Vm5EVVhwaEhrdkRnRVBVa0Q3YjBpMmV1cVNKaDdxWDl2YW1rcU9JM3N5YkRpYk5RYlBjZHh2engyQlFjbW9wdEMwSEg4bjZB0gHzAUFVX3lxTE85TlVkRDZsUWU4WVV1a09ib25JQmh0emFFeGVpcE8xNnA1c3NjVHdmaUpKSG92dmlUcU9Pal9fMlRnSVd1Q1k0TzJHOXJuM3lnal9yMF9lRFJGVkdqZ0RGZWUxODVrZDlwNFh5T0FDX0ItRGhDMWpidm1kbi1BaXVwYjBOYmREdFY5NFZxM1ZFYXotTUpHZng3TW9Zc1VldFNldEgyMnl6dnpfYzhWNGpVdkJkTGNrZjlQaVVlNFdJT0VkWGxEUVpkOGthTHlOTjBReU9INXBvUFNmNG5GMlZYV2JNNkZtOUV0S0M3VlJDZ01vUQ?oc=5",
     "telegramAnalysis": "Analysis: This development in News18 regarding \"Tehran 'Victorious' In New York: Russia And China Vetoes Kill US-Led UN Resolution On Iran Sanctions Oversi - News18\" signals a significant shift in regional dynamics. From a realist perspective, India must maintain strategic autonomy while navigating this competition for influence. Economic realism suggests we monitor energy and trade implications closely.",
     "fullArticle": "# Executive Summary\nThe recent development regarding \"Tehran 'Victorious' In New York: Russia And China Vetoes Kill US-Led UN Resolution On Iran Sanctions Oversi - News18\" at News18 represents a key geopolitical signal.\n\n# Strategic Implications\nIndia's strategic autonomy remains the cornerstone of its foreign policy. This event requires careful calibration of relations with key global partners.\n\n# Economic & Resource Reality\nTrade route stability and energy security must be prioritized.\n\n# The Path Ahead\nContinuous monitoring is necessary."
-  },
-  {
-    "id": "art_mv2zzvygixrkn",
-    "title": "Yemeni military says it has retaken Mokha and 'secured' Red Sea waterway - BBC",
-    "date": "2026-10-10T23:00:55.816Z",
-    "source": "BBC",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPSVpSb2x4aXJkbUtyZlVvVzVBNlFOYjdJcVozSlBRd1JrVG1mUzljU0VvYktuaDdjYXFPWTNlQnZZRFA4c2RRWmx2eEhfWng0MnJhLW1fM09Vazg?oc=5",
-    "telegramAnalysis": "Yemen’s Houthi‑backed forces recaptured Mokha, reopening the Red Sea corridor that funnels ~10% of India’s oil imports. For New Delhi, the win is a double‑edged sword: it reduces piracy risk but underscores the fragility of a route increasingly contested by US‑led patrols, Chinese commercial fleets and Iranian proxies. India must sharpen its strategic autonomy, bolstering maritime domain awareness and diversifying energy pathways via the Gulf‑to‑India pipeline and offshore storage. While the US seeks to weaponise the corridor against Tehran, India can leverage its non‑aligned stance to secure uninterrupted trade, while quietly courting Yemen’s transitional authorities for port access and joint security drills.",
-    "fullArticle": "# Executive Summary\nThe Yemeni military’s claim of retaking Mokha and ‘securing’ the Red Sea waterway marks a tactical shift in a theatre that underpins a sizable slice of India’s energy and trade lifelines. The port of Mokha sits on the western flank of the Bab al‑Mandeb choke‑point, a corridor through which roughly 10‑12 % of India’s crude oil and a larger share of container traffic flow. The development offers a momentary reduction in piracy and Houthi‑linked disruptions, yet it also spotlights the volatile overlay of great‑power manoeuvres that could impinge on India’s strategic autonomy.\n\n# Strategic Implications\nFrom an India‑first perspective, the reclamation of Mokha is less a triumph for the Yemeni state than a reminder that security in the Red Sea is a shared, yet contested, responsibility. The United States, eager to portray any Houthi setback as a win for its coalition, is likely to increase naval patrols, reinforcing its narrative of a ‘counter‑terrorism’ presence. China, meanwhile, continues to expand its commercial footprint through state‑linked shipping firms and the Belt‑and‑Road Initiative’s maritime nodes. India, lacking a formal alliance with either power, must deepen its own maritime domain awareness, invest in long‑range ISR assets, and negotiate limited‑scope security pacts with Yemen’s transitional authorities and Gulf neighbours. Such steps preserve autonomy without binding India to external strategic contingencies.\n\n# Economic & Resource Reality\nEnergy realism dictates that the Red Sea remains a cost‑effective conduit for Gulf‑origin crude to Indian refineries. Any interruption forces a costly pivot to longer routes via the Cape of Good Hope or to over‑reliance on pipeline alternatives that are already under strain. Moreover, Yemen’s ports—particularly Mokha—offer ancillary benefits: potential berthing for Indian-flagged vessels, ship‑repair facilities, and a foothold for ancillary logistics services. By cultivating commercial agreements, India can hedge against price volatility and secure ancillary revenues, while simultaneously reducing its exposure to US‑driven sanctions regimes that could affect ancillary Gulf trade.\n\n# The Path Ahead\nIndia should adopt a calibrated approach: (1) bolster intelligence sharing with Gulf Cooperation Council (GCC) navies to pre‑empt flashpoints; (2) pursue a modest naval presence—perhaps a forward‑deployed task group—for rapid response and deterrence; (3) negotiate port‑usage accords in Mokha and nearby hubs, embedding Indian civilian maritime operators alongside security cooperation; and (4) diversify energy import matrices by expanding LNG sourcing from the United States and Australia, thereby lowering the proportion of oil transiting the Red Sea. In doing so, New Delhi can transform a fleeting tactical gain into a strategic lever that reinforces its autonomy, safeguards economic imperatives, and subtly reshapes the hidden power dynamics of the Indian Ocean‑Red Sea nexus."
   }
 ]
