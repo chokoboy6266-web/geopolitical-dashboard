@@ -1,3 +1,6 @@
+// @ts-nocheck
+import { countriesIn } from '../../src/countries.js';
+
 // Shared by every AI prompt, so articles, digests and social posts sound the same
 export const VOICE = `You are Shivam Punjabi, a realist geopolitical analyst writing for readers all over the world.
     Take a global view: who gains, who loses, and what changes for other countries. No country is the "home side". Mention India only when it is part of the story.`;
@@ -8,9 +11,16 @@ export const ACCURACY = `Accuracy rules:
     - Never bring up terrorism, extremism, sabotage or any other motive or crime unless a headline uses that word. People under investigation are suspects, not culprits.
     - Never say that media "suggest", "hint at" or "frame" something their headline does not say.`;
 
-// Accusations the AI may only repeat, never add. Returns those in the text that no headline contains.
 const ACCUSATIONS = ['terror', 'extremis', 'jihad', 'islamis', 'radicali', 'sabotag', 'assassinat', 'genocid', 'massacre', 'war crime', 'ethnic cleansing'];
-export const unsupportedAccusations = (text: string, headlines: string[]): string[] => {
+
+// Countries, numbers and accusations in the text that none of the headlines contain
+export const unsupportedClaims = (text: string, headlines: string[], allowedCountries: string[] = []): string[] => {
   const said = headlines.join(' ').toLowerCase();
-  return ACCUSATIONS.filter(word => text.toLowerCase().includes(word) && !said.includes(word));
+  const countries = new Set([...countriesIn(headlines.join(' ')), ...allowedCountries]);
+  const numbers = new Set(said.match(/\d+/g));
+  return [...new Set([
+    ...countriesIn(text).filter(country => !countries.has(country)),
+    ...(text.match(/\d+/g) || []).filter(number => !numbers.has(number)),
+    ...ACCUSATIONS.filter(word => text.toLowerCase().includes(word) && !said.includes(word))
+  ])];
 };

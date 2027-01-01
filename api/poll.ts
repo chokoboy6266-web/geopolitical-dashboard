@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { isAuthorized } from './_lib/auth.js';
-import { ACCURACY, VOICE, unsupportedAccusations } from './_lib/voice.js';
+import { ACCURACY, unsupportedClaims } from './_lib/voice.js';
 import { addMissingOutlets, compareCoverage, isRepeat } from './_lib/coverage.js';
 import { fetchNewsItems } from './_lib/news.js';
 import { getJsonFile, updateJsonFile } from './_lib/github-store.js';
@@ -40,74 +40,87 @@ ${ranked.map((r, i) => `    ${i}. ${r.story.title}`).join('\n')}
   return ranked.filter((_, i) => worldAffairs.map(Number).includes(i));
 }
 
+// One headline per country about exactly this incident. The writer sees only these, so a story that
+// merely shares a few words can't leak into the article.
+async function chooseCoverage(title: string, matches: any[]) {
+  if (!matches.length) return [];
+  const { sameIncident } = await askGroq(`
+    The story: ${title}
+
+    Which of these headlines report exactly the same incident? Leave out headlines about a related but different event, even when they name the same people or countries.
+    Choose at most one per country, the closest one.
+${matches.map((m, i) => `    ${i}. [${m.outlet.country}] ${m.title}`).join('\n')}
+
+    Respond ONLY with a JSON object: { "sameIncident": [numbers of the chosen headlines] }
+  `.trim());
+  // The links come from our own list, so the AI can't make up a source
+  const coverage: any[] = [];
+  for (const match of sameIncident.map((i: any) => matches[i]).filter(Boolean)) {
+    const { country, name, ownership } = match.outlet;
+    if (coverage.some(c => c.country === country)) continue;
+    coverage.push({ country, outlet: name, ownership, title: match.title, link: match.link });
+  }
+  return coverage;
+}
+
 // Throws if the AI fails: the next run tries again, which beats publishing filler text
-async function getAnalysis(title: string, matches: any[], attemptsLeft = 3) {
+async function writeArticle(title: string, coverage: any[], rejected: string[] = [], attemptsLeft = 3) {
   const prompt = `
-    ${VOICE}
-    Focus on: Power Shifts, Economic Realism (Energy/Trade), and Hidden Interests.
-    Style: Deep, insightful, narrative-driven, yet accessible. Avoid mainstream rhetoric.
-    News Title: ${title}
+    You write short, plain news briefs for readers all over the world. You have ONLY these headlines, not the articles behind them:
+    Main story: ${title}
+${coverage.map((c, i) => `    ${i}. [${c.country}, ${c.outlet}] ${c.title}`).join('\n')}
 
     ${ACCURACY}
-
-    Then compare how other countries' media reported the same incident, using ONLY these headlines:
-${matches.map((m, i) => `    ${i}. [${m.outlet.country}, ${m.outlet.name}] ${m.title}`).join('\n')}
-
-    Rules for the comparison:
-    - Many headlines are about something else. Ignore those. Include every country that has a headline on this incident, one headline each, the closest one.
-    - You have only seen headlines, not articles. Describe wording and emphasis, never motives, causes or links between events that the headline itself does not state.
+    - Use only what these headlines say. Name no other country, number, quote, treaty, reason or background, not even to speculate. A short brief is better than a guess.
+    - Say who made each claim. A claim by a governor is the governor's, not "Moscow's". Never say how a government sees or justifies something unless a headline says it.
+    - Describe each headline's wording, never the outlet's motives, and never group outlets as "Western" or "Gulf".
+    ${rejected.length ? `- Your last draft was rejected because no headline contains: ${rejected.join(', ')}. Leave these out.` : ''}
 
     Respond ONLY with a JSON object:
     {
-      "telegramAnalysis": "A concise, hard-hitting analysis (max 120 words) suitable for a Telegram post.",
-      "fullArticle": "A detailed, long-form analytical article (300-450 words) with markdown titles: # Executive Summary, # Strategic Implications, # Economic & Resource Reality, # The Path Ahead.",
-      "keyTakeaway": "One sentence: the most important consequence for the wider world.",
-      "country": "The country where the incident is happening, by its common English name, e.g. United States, Ukraine. For a call, summit or statement, use the country it is mainly about. Empty only if no country fits.",
-      "connections": ["Up to 4 other countries directly involved, by common English name"],
+      "telegramAnalysis": "The story in plain words, max 60 words.",
+      "fullArticle": "100 to 150 words in exactly two parts with these markdown titles: # What happened, # What is not clear yet. The second part says what these headlines leave open.",
+      "keyTakeaway": "One sentence: what this story shows, using only the headlines.",
+      "country": "Where it belongs on a map, by common English name. An attack or event: the country where it happens. A statement: the country of the person or government speaking.",
+      "connections": ["Up to 4 other countries the headlines name as involved. Not the outlets' own countries."],
       "category": "One of: ${CATEGORIES.join(', ')}",
       "risk": "Whole number 1-10 for how likely this is to lead to armed conflict or serious disruption. 1 = routine, 5 = tense, 10 = major war under way. Domestic matters are 1 or 2.",
-      "riskReason": "One short sentence explaining the number.",
+      "riskReason": "One short sentence explaining the number, without digits.",
       "topic": "2 to 4 plain words to search for this incident",
-      "coverage": [{ "headline": 0, "framing": "Max 15 words on how this headline presents the incident" }],
-      "agree": "One sentence: what the chosen headlines agree on.",
-      "differ": "One or two sentences: the clearest difference in how they frame it, naming countries."
+      "framings": ["For each numbered headline, in the same order: max 15 words on what it puts first"],
+      "agree": "One sentence: what the numbered headlines agree on.",
+      "differ": "One or two sentences: the clearest difference in what they put first, naming countries. Check it against each headline."
     }
   `.trim();
 
   const ai = await askGroq(prompt);
   if (!ai.telegramAnalysis || !ai.fullArticle) throw new Error('Groq left out the analysis');
 
-  // The links come from our own list, so the AI can't make up a source
-  const coverage = [];
-  for (const { headline, framing } of ai.coverage || []) {
-    const match = matches[headline];
-    if (!match || !framing || coverage.some(c => c.country === match.outlet.country)) continue;
-    const { country, name, ownership } = match.outlet;
-    coverage.push({ country, outlet: name, ownership, title: match.title, link: match.link, framing });
-  }
-  const risk = Math.round(Number(ai.risk));
-
+  const { risk: _, framings = [], ...text } = ai;
   const unsupported = [
-    ...unsupportedAccusations(JSON.stringify(ai), [title, ...coverage.map(c => c.title)]),
-    ...coverage.flatMap(c => unsupportedAccusations(c.framing, [c.title]))
+    ...unsupportedClaims(Object.values(text).flat().join('\n'), [title, ...coverage.flatMap(c => [c.title, c.outlet])], coverage.map(c => c.country)),
+    ...coverage.flatMap((c, i) => unsupportedClaims(framings[i] || '', [c.title, c.outlet], [c.country]))
   ];
   if (unsupported.length) {
-    if (attemptsLeft > 1) return getAnalysis(title, matches, attemptsLeft - 1);
-    throw new Error(`AI kept adding accusations no headline makes: ${unsupported.join(', ')}`);
+    if (attemptsLeft > 1) return writeArticle(title, coverage, unsupported, attemptsLeft - 1);
+    throw new Error(`AI kept adding things no headline says: ${unsupported.join(', ')}`);
   }
 
+  const risk = Math.round(Number(ai.risk));
   return {
     telegramAnalysis: ai.telegramAnalysis.trim(),
     fullArticle: ai.fullArticle.trim(),
     keyTakeaway: ai.keyTakeaway,
     country: ai.country,
-    connections: (ai.connections || []).slice(0, 4),
+    connections: (ai.connections || []).filter((c: string) => c !== ai.country).slice(0, 4),
     category: CATEGORIES.includes(ai.category) ? ai.category : 'security',
     risk: risk >= 1 && risk <= 10 ? risk : undefined,
     riskReason: ai.riskReason,
     topic: ai.topic,
     // One country on its own is not a comparison
-    ...(coverage.length > 1 && { coverage, agree: ai.agree, differ: ai.differ })
+    ...(coverage.length > 1 && framings.length === coverage.length && {
+      coverage: coverage.map((c, i) => ({ ...c, framing: framings[i] })), agree: ai.agree, differ: ai.differ
+    })
   };
 }
 
@@ -139,7 +152,7 @@ export default async function handler(req: any, res: any) {
     }
 
     const selectedNews = selected.story;
-    const analysis = await getAnalysis(selectedNews.title, await addMissingOutlets(selected));
+    const analysis = await writeArticle(selectedNews.title, await chooseCoverage(selectedNews.title, await addMissingOutlets(selected)));
 
     // Unique ID for the article
     const articleId = 'art_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
