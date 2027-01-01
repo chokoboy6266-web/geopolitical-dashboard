@@ -1,5 +1,68 @@
 [
   {
+    "id": "art_mycknx4t43o3n",
+    "title": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan - Al Jazeera",
+    "date": "2027-01-01T05:48:31.997Z",
+    "source": "Al Jazeera",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOemVIUE8xUWJmUmNXQkJlcHlJalJFV3ptbkIyN1VQVzktT1NndF92VTZJNmhpekFPTWpFbFRmMlNOLUtKZC1kamE5QmU2OFNPQVJCSlc3bjdHTmhDMXFUWnhuNVdoa0ppanZ6aXZoZFFxcXlndkk2VWxVN2xEOEhaanNvSEt5YjI1STFzTjluVklyWEhmWGNsNGhqQXg4VXZEOTBsaXBJT2U1aWJnVGNFTA?oc=5",
+    "telegramAnalysis": "A drone strike on a Sudan hotel killed Al Jazeera cameraman Eltayib Hassan, underscoring the volatility of Sudan’s internal power tussle. The incident drags regional media powers—Qatar, Saudi Arabia, Turkey—into a narrative contest, while distant observers (UK, Pakistan) signal broader geopolitical attention. The episode may prompt tighter security postures for foreign journalists, modest shifts in regional influence calculations, and a reminder that Sudan’s chaos can ripple into energy‑linked trade routes across the Red Sea.",
+    "fullArticle": "# Executive Summary\nA drone hit a hotel in Sudan, killing Al Jazeera cameraman Eltayib Hassan and two others. While the strike appears tied to Sudan’s internal conflict, the international media response highlights how regional powers and distant observers frame the event to serve their strategic narratives.\n\n# Strategic Implications\nSudan’s protracted war between the army and the Rapid Support Forces (RSF) has created a permissive environment for unmanned attacks. The death of a high‑profile journalist amplifies scrutiny on the RSF’s tactics, potentially pressuring foreign governments to reassess diplomatic engagement. Qatar, the home of Al Jazeera, and Saudi Arabia, a regional heavyweight, both issued statements, subtly positioning themselves as concerned stakeholders. Turkey’s mention of the RSF directly ties the militia to the violence, suggesting Ankara’s interest in monitoring the conflict’s trajectory, likely tied to its broader Red Sea ambitions.\n\n# Economic & Resource Reality\nSudan sits on a corridor linking the Arabian Gulf to East Africa. Instability threatens the safety of maritime routes that funnel oil and container traffic through the Bab el‑Mandeb. A perceived escalation could prompt shipping insurers to raise premiums, affecting global energy costs modestly. Moreover, the incident may deter foreign investment in Sudan’s nascent mining sector, as investors weigh security risks against resource potential.\n\n# The Path Ahead\nGiven the limited direct international involvement, the incident is unlikely to spark a wider war. However, regional actors may use it to justify increased intelligence or proxy activities. Media houses will likely tighten on‑the‑ground protocols, limiting real‑time reporting from conflict zones. Diplomatic channels could see a low‑key push for a cease‑fire, framed as protecting journalists and humanitarian workers, without overtly challenging either Sudanese faction.\n\nIn sum, the drone strike is a micro‑event that reveals larger power calculations: Qatar’s media influence, Saudi Arabia’s regional watchfulness, Turkey’s security interests, and the West’s cautious engagement. The episode serves as a reminder that Sudan’s internal volatility can ripple through global trade and diplomatic calculus, even when the immediate fallout remains localized.",
+    "keyTakeaway": "The killing spotlights Sudan’s internal volatility and invites regional powers to leverage media narratives for strategic positioning.",
+    "country": "Sudan",
+    "connections": [
+      "Qatar",
+      "Saudi Arabia",
+      "Turkey",
+      "United Kingdom"
+    ],
+    "category": "security",
+    "risk": 3,
+    "riskReason": "Domestic conflict with limited external escalation risk.",
+    "topic": "Sudan drone attack Al Jazeera",
+    "coverage": [
+      {
+        "country": "Pakistan",
+        "outlet": "Dawn",
+        "title": "Drone attack kills Al Jazeera staffer, two others in Sudan",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1Wa1RGRG5sNkJyZkdDWG1KcFNOSWZ2TXFsNzVpallNT1FST0Q2YUNwTldmZU9Vak9CVHlkeVBtVW9xY3hQMmh2ZA?oc=5",
+        "framing": "Drone attack kills Al Jazeera staffer, two others in Sudan"
+      },
+      {
+        "country": "United Kingdom",
+        "outlet": "BBC",
+        "ownership": "Publicly funded",
+        "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02MlBNZjNodExWT1pyRXN3bzI3dXJlMlNvME5USVdHTDRqNTNSUHZDcjB5U2pJYWZ5WVBSRzU1VkhJQm5ObEpNOW9hSWZlWUp5NjZNVEpobzJhT0k?oc=5",
+        "framing": "Al Jazeera cameraman killed in drone strike on hotel in Sudan"
+      },
+      {
+        "country": "Qatar",
+        "outlet": "Al Jazeera",
+        "ownership": "State-funded",
+        "title": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOemVIUE8xUWJmUmNXQkJlcHlJalJFV3ptbkIyN1VQVzktT1NndF92VTZJNmhpekFPTWpFbFRmMlNOLUtKZC1kamE5QmU2OFNPQVJCSlc3bjdHTmhDMXFUWnhuNVdoa0ppanZ6aXZoZFFxcXlndkk2VWxVN2xEOEhaanNvSEt5YjI1STFzTjluVklyWEhmWGNsNGhqQXg4VXZEOTBsaXBJT2U1aWJnVGNFTA?oc=5",
+        "framing": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan"
+      },
+      {
+        "country": "Turkey",
+        "outlet": "TRT World",
+        "ownership": "State-run",
+        "title": "Al Jazeera cameraman among three killed in RSF drone attack on Sudan hotel",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8xOE9oRk5peGdGOC1NLXU0N0VOVlUxRFEyNFBPTGZYcGpFbUg5ZG1hXzd3X3JDaHlZaXNtOGQyc3BkcFZlUlVfZzMtd2w5YjlQOUwwYW1MY0g?oc=5",
+        "framing": "Al Jazeera cameraman among three killed in RSF drone attack on Sudan hotel"
+      },
+      {
+        "country": "Saudi Arabia",
+        "outlet": "Arab News",
+        "title": "Al Jazeera says cameraman Al-Tayeb Hassan killed in Sudan hotel strike",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNHRXWjBSY3BVNlY2alBXSGNVR1FxaThGYlFsOEFFNGFSU1lZZndQTTBRMTJtZk4wUVRhNnB2NzdsYlFoektLdVJUNlhraUxLZk5KZ1FJVEx3dmt1V1AzSVJ6eTZ0eDBkZURkQ25oaUlrYy1YSGx1dHZIZnVUNUhoTkFVOTg1V0FFQjBOM3lrVXloU0JTMUNsLUtkUUI1cE9UbEY3VV9vY3g3c2VQcEE?oc=5",
+        "framing": "Al Jazeera says cameraman Al‑Tayeb Hassan killed in Sudan hotel strike"
+      }
+    ],
+    "agree": "All headlines confirm a drone strike in Sudan resulted in the death of an Al Jazeera cameraman.",
+    "differ": "Pakistan’s headline stresses the total staff casualties, UK focuses on the hotel location, Turkey explicitly links the RSF, while Qatar adds the victim’s full name and Saudi Arabia repeats the Al Jazeera statement."
+  },
+  {
     "id": "art_mycadgq67fphb",
     "title": "Ukrainian drone attack kills 18 in Russia's border Kursk region, governor says - Reuters",
     "date": "2027-01-01T01:00:28.014Z",
@@ -780,14 +843,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tVjdnVE5MOXdRUHhPWlJzYXFZOHdfaHdmMFJ0RGgtdDB5WFU1QVpJd1ZLeEZsM3VKZWo3SFpyM3ZpQ3dFSU5tYmZhaWVWa0VfVGhsVkhOQVFaN1ZKSEtoWHlR?oc=5",
     "telegramAnalysis": "AUKU​S has turned Australia’s defence posture into a conduit for US‑British strategic aims, eroding Canberra’s independent decision‑making. The pact forces costly platforms—submarines, nuclear tech, and joint logistics—that lock Australia into a supply chain vulnerable to Washington’s geopolitical whims and Western export controls. For India, this reshapes the Indo‑Pacific balance: a US‑anchored bloc now circles the southern approaches, limiting New Delhi’s freedom to negotiate with both powers on equal terms. Economically, the multi‑billion‑dollar outlay strains Australia’s budget, diverting funds from domestic energy transition and trade diversification, while deepening dependence on US‑led tech. Hidden dynamics include a tacit US push to contain China via allied naval presence, and a British bid to revive its defence industry through export‑driven submarine sales. India must watch these shifts, calibrate its own strategic autonomy, and leverage emerging supply‑chain gaps to bolster indigenous capabilities and deepen non‑aligned partnerships.",
     "fullArticle": "# Executive Summary\nThe five‑year review of AUKUS reveals a paradox: while touted as a security boost, the alliance has subtly tethered Australia’s strategic autonomy to US‑British imperatives. The heavy investment in nuclear‑powered submarines, joint logistics and intelligence sharing has entrenched a dependency that narrows Canberra’s diplomatic latitude, especially in dealings with China and India.\n\n# Strategic Implications\nAUKUS embeds Australia within a US‑centric defence architecture, compelling it to align with Washington’s Indo‑Pacific containment agenda. This curtails independent policy choices, as any divergence risks jeopardising access to critical technology and maintenance support. The pact also amplifies the “hard power” footprint of the US and the UK in the southern maritime corridor, reshaping power equations that India has long navigated through a balance‑of‑power strategy. The hidden agenda is clear: a coordinated front to encircle China, which indirectly pressures India to choose between tacit acquiescence to the US bloc or reinforcing a more autonomous, multi‑aligned stance.\n\n# Economic & Resource Reality\nThe submarine programme alone commands an estimated US$30‑35 billion, a sizable chunk of Australia’s defence budget. Financing comes from a mix of direct funding, US‑Australia cost‑share arrangements, and British industrial offsets. This financial strain limits Canberra’s ability to invest in domestic energy transition, renewable infrastructure, and broader trade diversification. Moreover, reliance on US‑supplied components subjects Australia to export‑control regimes that could be tightened amid geopolitical tensions, threatening supply‑chain resilience. For India, these fiscal pressures open opportunities to offer alternative maritime technology and energy partnerships, positioning Delhi as a pragmatic counter‑weight to Western dependency.\n\n# The Path Ahead\nIndia should view AUKUS not merely as a bilateral security pact but as a signal of shifting alliance structures in the Indo‑Pacific. By deepening defence dialogue with Australia—focusing on indigenous submarine design, cyber‑security cooperation, and joint energy projects—New Delhi can carve out strategic space while respecting Australia’s security concerns. Simultaneously, India must advocate for a more inclusive regional architecture that reduces over‑reliance on any single power bloc, preserving its own strategic autonomy. Leveraging emerging gaps in AUKUS’s supply chain, India can export indigenous technology, bolster its own defence industrial base, and reinforce a multi‑polar world order where strategic choices remain truly sovereign."
-  },
-  {
-    "id": "art_mv2vpkpfkyfg4",
-    "title": "Panama rattled by fresh 5.5 magnitude quake after powerful twin earthquakes - The Times of India",
-    "date": "2026-10-10T21:00:56.211Z",
-    "source": "The Times of India",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQRVRhcnJOVFpDdV9TanFkVHRQcVlGNWJ6MFpyZWVlakJPZjVPWlNTZlRkR3Bxa3VGcHhLcjFjZndFbmM5UlB0Sk9JTl95cmNaNTJncHFQWUlZX3hhR0dUdU9VM1lSbzl5elhfSzFQNUJfM2VlZnZYa3liTlVlME1kb003ZGphZG1qWjBsa09HOXQ0bjFYZ0ptanZFZ21SS3JVMDZHeTVSSmY0YURjNDlJX0JCa0xsTnRTNjdaejFucXY0Y2xOTDJwN1NHczROc295Q2RhTjcyelg3NzNSNHQ0NjhGN014dFNPYUl3dXRn0gHzAUFVX3lxTE5vVWpMeWczN1NIcnhZaVljeVZ6cGhBaEZwZC1MY19yaXBJUkJnOC1oaGdvOEFaLTh0LUhSTXZPZ3A0dEJTVGNacHhRUE1GNEpjclNqNzhUYThsRmFxS3JjMmprZ3JsYnIyY0Y3UEFOVjRKWDRUc0xJd0Z2OUxBQm52X2dHbVk5Mzc2MXdiOXFhRUFmOEV1WWxKTnptQWV1dU90WjhDRi1ONlEwYWRSZ1h1MG42NXA4Y1hOWjBwcjUwRGR2MzRUTV8ybXRweVR0MnVQZVFqTTdhNFhuM2R4ODJQSXNUV1lRNTdFcEg0MTM2Wmt3aw?oc=5",
-    "telegramAnalysis": "Panama’s 5.5‑magnitude tremor may seem isolated, but it underscores a deeper lesson for India: strategic autonomy demands diversified infrastructure corridors beyond the vulnerable Pacific‑Central American choke‑points. While the quake rattles Panama’s logistics hub, India can accelerate its own Atlantic‑Pacific gateway via a Caribbean‑Pacific corridor, leveraging the Panama Canal’s resilience through joint‑venture port upgrades. Economically, the quake highlights the fragility of energy‑transit routes that ferry Latin American hydrocarbons to Asian markets; India’s pivot to renewable‑linked LNG and strategic oil reserves mitigates exposure. Hidden power dynamics surface as China deepens its Belt‑and‑Road footprint in the region—a subtle reminder for New Delhi to balance influence with sovereign infrastructure partnerships.",
-    "fullArticle": "# Executive Summary\nThe recent 5.5‑magnitude quake that shook Panama may appear as a purely geological event, yet it reverberates through the strategic calculus of India’s global posture. The tremor disrupts a critical node in the trans‑Pacific‑Atlantic logistics chain, prompting New Delhi to reassess reliance on single‑point infrastructure and to chart an “India‑First” route that safeguards strategic autonomy, economic resilience, and geopolitical leverage.\n\n# Strategic Implications\nIndia’s quest for strategic autonomy has long hinged on diversifying maritime corridors. The Panama Canal, while a linchpin for global trade, is a chokepoint susceptible to natural shocks, political shifts, and competing great‑power ambitions. A quake‑induced slowdown could ripple into container schedules, affecting Indian exporters and importers alike. New Delhi can convert this risk into opportunity by fast‑tracking bilateral port projects in the Caribbean (e.g., a joint venture at Colon) and by deepening ties with Central American nations that share an interest in infrastructure resilience. Such moves blunt the leverage of China, which has been quietly expanding its Belt‑and‑Road footprint across the Isthmus through rail‑to‑sea initiatives and sovereign‑debt deals.\n\n# Economic & Resource Reality\nThe quake also spotlights the fragility of energy transit routes that shuttle Latin American crude and LNG toward Asian markets via the Canal. India’s growing appetite for diversified energy supplies—particularly low‑carbon LNG—means any disruption can translate into price volatility. By bolstering domestic renewable capacity, expanding strategic oil reserves, and negotiating long‑term LNG contracts that bypass the Canal (e.g., via West‑African or Gulf ports), India insulates itself from such shocks. Moreover, investing in digital supply‑chain platforms that provide real‑time rerouting capabilities will reduce reliance on any single maritime artery.\n\n# The Path Ahead\n1. **Infrastructure Diplomacy** – Initiate a trilateral framework with Panama and Caribbean partners for joint port upgrades, disaster‑response protocols, and shared intelligence on seismic risks.\n2. **Energy Hedging** – Secure multi‑source LNG contracts from the Americas, West Africa, and the Middle East, while accelerating offshore wind and solar projects to lower import dependence.\n3. **Strategic Balancing** – Counter China’s Belt‑and‑Road in the region through transparent financing, capacity‑building assistance, and adherence to international standards, thereby preserving India’s sovereign decision‑making.\n4. **Resilience Blueprint** – Develop a “Seismic‑Ready Trade Corridor” doctrine that integrates alternative routes (e.g., the Suez‑East African corridor) into India’s logistics playbook.\n\nBy converting a natural disruption into a strategic catalyst, India can reinforce its autonomy, safeguard economic interests, and subtly recalibrate power dynamics in the Western Hemisphere."
   }
 ]
