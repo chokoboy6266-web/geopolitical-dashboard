@@ -1,5 +1,119 @@
 [
   {
+    "id": "art_mycrd45sfclg0",
+    "title": "Russia, Ukraine mark the New Year after trading accusations of breaking their truce - Reuters",
+    "date": "2027-01-01T08:56:05.200Z",
+    "source": "Reuters",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
+    "telegramAnalysis": "Prisoner swaps under a two‑day New Year ceasefire signal a fragile diplomatic rhythm between Russia and Ukraine. Accusations of truce breaches surface, but the exchange proceeds, hinting at a calibrated pause rather than a lasting peace. Regional powers watch closely; the US monitors compliance, while Qatar and India note logistical strains. The episode underscores a shifting balance where war fatigue prompts limited cooperation, yet the risk of sudden escalation remains.",
+    "fullArticle": "# Executive Summary\nThe New Year ushered in a brief, contested ceasefire between Russia and Ukraine, punctuated by a large‑scale prisoner exchange. While both sides traded accusations of truce violations, the swap proceeded, reflecting a tentative diplomatic choreography that could reshape conflict dynamics.\n\n# Strategic Implications\nThe exchange demonstrates a limited but meaningful channel of communication, suggesting that both Moscow and Kyiv recognize the utility of calibrated pauses. Such moves can serve domestic propaganda, relieve battlefield pressures, and create leverage for future negotiations. However, the mutual blame game—highlighted across media—reveals deep mistrust that could quickly unravel any temporary calm.\n\n# Economic & Resource Reality\nThe timing coincides with reports of power and water disruptions in Ukraine, underscoring how infrastructural stress remains a lever in the conflict. For neighboring states, especially those reliant on Ukrainian grain and Russian energy, the ceasefire offers a narrow window to stabilize trade routes, but the underlying volatility keeps risk premiums high. Qatar’s coverage of the prisoner numbers and India’s focus on utility outages illustrate how resource considerations permeate the narrative.\n\n# The Path Ahead\nFuture ceasefires will likely hinge on external monitoring (notably by the United States) and on the ability of mediators like Qatar to sustain dialogue. A breakdown could trigger renewed strikes, while a sustained pause might enable limited humanitarian corridors and modest confidence‑building steps. The episode signals a broader shift: war fatigue is prompting selective cooperation, yet the structural antagonism between Russia and Ukraine ensures that any progress remains precarious.",
+    "keyTakeaway": "The New Year ceasefire shows limited cooperation can emerge even in entrenched wars, but mutual accusations keep the peace fragile.",
+    "country": "Ukraine",
+    "connections": [
+      "Russia",
+      "United States",
+      "Qatar",
+      "India"
+    ],
+    "category": "diplomacy",
+    "risk": 4,
+    "riskReason": "Ceasefire is fragile; accusations hint at possible rapid escalation.",
+    "topic": "Russia Ukraine truce",
+    "coverage": [
+      {
+        "country": "India",
+        "outlet": "Press Trust of India",
+        "title": "Russia and Ukraine enter 2-day New Year ceasefire, swap hundreds more prisoners",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWmNXUkdLOFd6dHk3enRteC1TcnFnM3pXT2lVd29zVmVxWkY5RVVmZVo3NjJHNVNRZ1ZMbnRZMklMNHhZb2Q5ejR2djFseU1zWjhvVmtIZ0pwU05tMC1jdjFfalVEV1BaZkFKSjVlM0Mya3ZiN1hlLTdwMmJfUlMzemdQWHBTV1ptUkxnYzlvdkk2SjVfY3BhR2dXZjdwTkY0WkRKOGxndEpnNF9NSjZTTmtWc2tFV0daclZLeWNFNWtJRExwRmxxcW5R?oc=5",
+        "framing": "Emphasizes start of two‑day ceasefire and large prisoner swap"
+      },
+      {
+        "country": "Pakistan",
+        "outlet": "Dawn",
+        "title": "Russia, Ukraine trade accusations of New Year truce violations",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZlRUeDNKS2hCV1dKRjBSQUNXdU5VMUdoMllGampUSTBwMVVQd3NPZ1o3MmhqWlp0RzRuU2JzcWRwdWZhNnVRSnZjc0MwVWozT2dJMlZZbHBXZ3RKanlpc2dtclgxd0VmYlBBMDYxeXhVYmNSX2VjZFkxaGF6WThSYjlKMUE3dDNaUnl4Ti1INEtLVjNFM2gwb0Q3UQ?oc=5",
+        "framing": "Highlights mutual accusations of truce violations"
+      },
+      {
+        "country": "Japan",
+        "outlet": "The Japan Times",
+        "title": "Russia and Ukraine mark the New Year after trading accusations of breaking truce",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSXVtYzB6NXBmT1RXZC1PekpvaldURGp4NHJiNjlSVGh3UWF5Vk94M2xPT2cydzJIOHl5ZTBYU2c4akFxNnB0NGxoU255d3BHNGlPYTdRaTR4cGJtLUhXTjZJbXdFcTh4RVBrNWNGcXhQNDRmV2YxUGZscHpGdUNsU3ZybmVjVW9X?oc=5",
+        "framing": "Focuses on New Year marking and accusation trade"
+      },
+      {
+        "country": "United States",
+        "outlet": "AP News",
+        "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
+        "framing": "Notes ceasefire and prisoner exchange together"
+      },
+      {
+        "country": "United Kingdom",
+        "outlet": "BBC",
+        "ownership": "Publicly funded",
+        "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
+        "framing": "Ceasefire holds despite claims of violations, more prisoners exchanged"
+      },
+      {
+        "country": "Qatar",
+        "outlet": "Al Jazeera",
+        "ownership": "State-funded",
+        "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPV0JTUU9hbTdLeG5uaTF3TjNMUFV6YWdLeWdkWWtTTDV0R0NlUS1IZ3BnZDJ1aUZyMHJodmxHemt4SFF6RlU2ZFhRWlY5RktPWkx4VEN3RkxDSnNoNUNvdW41Z1N4QUExaG5VamdxT0I5ejZRUG1kLUVLd21iR3ROdTRyejh3M3d5R2JDVlZrcnAwQVhydl9CRGJFZm1LeWFOSEY5T0Yyd29CM01rdGxKV9IBtgFBVV95cUxNRFVuc3hqR2xBbWRHSnhUZm1Ock82UGRldlYyczdqRzJDUU4yMnl6dDluQ0k4SVczY1hhWUxaUDc5UEw5UDhtaTUxVUpjNXhMekNjTDdUU0xhQWJiLXZVNFZzUUJGU1pZcmVXOFZ1S0NnSEhKMVkzYUMzVlY0WkNDQU5iOUM3ajBnN2UzZTFsSXA3cEloZ0dfcEpZMVR6cW10V2ZMRkNkZERKUVFnZUNncU04Y0p5Zw?oc=5",
+        "framing": "Accusations of breach paired with 700 prisoners swapped"
+      },
+      {
+        "country": "Israel",
+        "outlet": "The Times of Israel",
+        "title": "New Year’s ceasefire between Russia and Ukraine comes into effect",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdi1jc2I3N3M3cktJVW9tM214ZW5XYjBObjNzdlA4UlR5UFBaUVFFRGdyb1pmc3RmbXZiT2xyYnZDejR0MVhqWGYzb3BnWUdKWFIxSlg3ZEFDTktHclBUNkdDd1IweEZlUmZvM1dkSUxFVE1DenJpb1NwRTF3bHA3VnlicWxQVWF1ODlGaGotSkswRUJCSW9semFPbXk3RDNhNEIxNGx1ZmswWFkxS2U4?oc=5",
+        "framing": "Straightforward announcement of ceasefire taking effect"
+      },
+      {
+        "country": "Russia",
+        "outlet": "TASS",
+        "ownership": "State-run",
+        "title": "Russia, Ukraine each exchange 350 prisoners of war",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnenh0RlRaLTZGbmx1bWVNbzI5VWZ4aktuY2ZuaDhMakVVRkI0R01FWHdGNzJyOHVHdTMzc3FwNEJ0M0Y0eE5jMtIBTkFVX3lxTE1kWHJPYWZqSmlPUEhJQjFzcWVWQmtPTUVDUENRZV9RdlZQWWxRaWpXNEVhc19ua3B5T1QxZVB3NnpLZWtWQ1NqUHcyTzRfdw?oc=5",
+        "framing": "Reports equal exchange of 350 prisoners each side"
+      },
+      {
+        "country": "Turkey",
+        "outlet": "TRT World",
+        "ownership": "State-run",
+        "title": "New Year truce between Russia, Ukraine goes into effect",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5QOG84cEgwWXhuTFg3SlBRazNQTE9RVE5XRF9BR19icDNUdzNkUUl6WEw5b0k2MlVvendRQ2Y4MGdSbGRSR2xTQndjSks5UkpXS0ZXbzFVaFM?oc=5",
+        "framing": "Announces new year truce going into effect"
+      },
+      {
+        "country": "France",
+        "outlet": "France 24",
+        "ownership": "Publicly funded",
+        "title": "Russia-Ukraine New Year's truce appears to hold",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSmV0ZnlydS1LbngzaHRnS0NQbTl5QWVBeW9xbnU4YWl4MURCM3JnR0ZVS3NtaVc5cVJNZXB4Uzc3Q192RzQzZFE5eVo5ZG5odWw1V2R6dmRzZTAwSWtGTTJ6QTNUUmFhbldBYUJyYWdGQzJJejFMX2JXX0NnRWgybVRFYkRvZXlFYWd5X2FfVk82cGdm?oc=5",
+        "framing": "States truce appears to hold"
+      },
+      {
+        "country": "Saudi Arabia",
+        "outlet": "Arab News",
+        "title": "Russia-Ukraine New Year truce appears to hold",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSjlRZmJlOEpENnFUQkk0bDJaTVhuU19Ramc5MDh1QjN6SnpXbWo2QXpITXRzNlJBNDZFWkxYYlNPbXdraHJKUUhwTWMxNW1hZlBMR3ZLNXZSOWRiaFV2c1VOY0h5WXQ4Rkl3MERIVGI5cmF6cGhTYU1DbFdBQzJsM3dFcDAyYnhzV1hrUA?oc=5",
+        "framing": "Echoes that truce appears to hold"
+      },
+      {
+        "country": "Ukraine",
+        "outlet": "The Kyiv Independent",
+        "title": "US monitors New Year ceasefire as 2nd Russia-Ukraine holiday truce underway",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeUpzM0d3UnR6RUZ5eThqWGVFU04wSHlSdlVrNDd1VHU4ejFRd0ZfZlJ6WmgtSmRIOEY5aWNMRmgyVG01VUdQMDVOSFB4MFV4NVh6WGJFWGdwM0VqLW8xRFhMdGQ4NkdxdzNXQjVqeTFWRG01bzZ2d3dGdmNPMTN3QWQ2b0xfVzhUQXlBWExpUlZsVVJOdDk4cS0ybF8xSEpOc1NHMkFkSQ?oc=5",
+        "framing": "US monitors ceasefire as second holiday truce proceeds"
+      }
+    ],
+    "agree": "All selected headlines agree that a prisoner exchange occurred during a New Year ceasefire, despite accusations of violations.",
+    "differ": "Indian outlets stress the impact on power and water supplies, while Western media focus on the ceasefire’s stability and mutual blame."
+  },
+  {
     "id": "art_mycknx4t43o3n",
     "title": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan - Al Jazeera",
     "date": "2027-01-01T05:48:31.997Z",
@@ -834,14 +948,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPSVpSb2x4aXJkbUtyZlVvVzVBNlFOYjdJcVozSlBRd1JrVG1mUzljU0VvYktuaDdjYXFPWTNlQnZZRFA4c2RRWmx2eEhfWng0MnJhLW1fM09Vazg?oc=5",
     "telegramAnalysis": "Yemen’s Houthi‑backed forces recaptured Mokha, reopening the Red Sea corridor that funnels ~10% of India’s oil imports. For New Delhi, the win is a double‑edged sword: it reduces piracy risk but underscores the fragility of a route increasingly contested by US‑led patrols, Chinese commercial fleets and Iranian proxies. India must sharpen its strategic autonomy, bolstering maritime domain awareness and diversifying energy pathways via the Gulf‑to‑India pipeline and offshore storage. While the US seeks to weaponise the corridor against Tehran, India can leverage its non‑aligned stance to secure uninterrupted trade, while quietly courting Yemen’s transitional authorities for port access and joint security drills.",
     "fullArticle": "# Executive Summary\nThe Yemeni military’s claim of retaking Mokha and ‘securing’ the Red Sea waterway marks a tactical shift in a theatre that underpins a sizable slice of India’s energy and trade lifelines. The port of Mokha sits on the western flank of the Bab al‑Mandeb choke‑point, a corridor through which roughly 10‑12 % of India’s crude oil and a larger share of container traffic flow. The development offers a momentary reduction in piracy and Houthi‑linked disruptions, yet it also spotlights the volatile overlay of great‑power manoeuvres that could impinge on India’s strategic autonomy.\n\n# Strategic Implications\nFrom an India‑first perspective, the reclamation of Mokha is less a triumph for the Yemeni state than a reminder that security in the Red Sea is a shared, yet contested, responsibility. The United States, eager to portray any Houthi setback as a win for its coalition, is likely to increase naval patrols, reinforcing its narrative of a ‘counter‑terrorism’ presence. China, meanwhile, continues to expand its commercial footprint through state‑linked shipping firms and the Belt‑and‑Road Initiative’s maritime nodes. India, lacking a formal alliance with either power, must deepen its own maritime domain awareness, invest in long‑range ISR assets, and negotiate limited‑scope security pacts with Yemen’s transitional authorities and Gulf neighbours. Such steps preserve autonomy without binding India to external strategic contingencies.\n\n# Economic & Resource Reality\nEnergy realism dictates that the Red Sea remains a cost‑effective conduit for Gulf‑origin crude to Indian refineries. Any interruption forces a costly pivot to longer routes via the Cape of Good Hope or to over‑reliance on pipeline alternatives that are already under strain. Moreover, Yemen’s ports—particularly Mokha—offer ancillary benefits: potential berthing for Indian-flagged vessels, ship‑repair facilities, and a foothold for ancillary logistics services. By cultivating commercial agreements, India can hedge against price volatility and secure ancillary revenues, while simultaneously reducing its exposure to US‑driven sanctions regimes that could affect ancillary Gulf trade.\n\n# The Path Ahead\nIndia should adopt a calibrated approach: (1) bolster intelligence sharing with Gulf Cooperation Council (GCC) navies to pre‑empt flashpoints; (2) pursue a modest naval presence—perhaps a forward‑deployed task group—for rapid response and deterrence; (3) negotiate port‑usage accords in Mokha and nearby hubs, embedding Indian civilian maritime operators alongside security cooperation; and (4) diversify energy import matrices by expanding LNG sourcing from the United States and Australia, thereby lowering the proportion of oil transiting the Red Sea. In doing so, New Delhi can transform a fleeting tactical gain into a strategic lever that reinforces its autonomy, safeguards economic imperatives, and subtly reshapes the hidden power dynamics of the Indian Ocean‑Red Sea nexus."
-  },
-  {
-    "id": "art_mv2xurd92o8ai",
-    "title": "Five years on, what has AUKUS cost Australia’s strategic independence? - Global Times",
-    "date": "2026-10-10T22:00:57.357Z",
-    "source": "Global Times",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tVjdnVE5MOXdRUHhPWlJzYXFZOHdfaHdmMFJ0RGgtdDB5WFU1QVpJd1ZLeEZsM3VKZWo3SFpyM3ZpQ3dFSU5tYmZhaWVWa0VfVGhsVkhOQVFaN1ZKSEtoWHlR?oc=5",
-    "telegramAnalysis": "AUKU​S has turned Australia’s defence posture into a conduit for US‑British strategic aims, eroding Canberra’s independent decision‑making. The pact forces costly platforms—submarines, nuclear tech, and joint logistics—that lock Australia into a supply chain vulnerable to Washington’s geopolitical whims and Western export controls. For India, this reshapes the Indo‑Pacific balance: a US‑anchored bloc now circles the southern approaches, limiting New Delhi’s freedom to negotiate with both powers on equal terms. Economically, the multi‑billion‑dollar outlay strains Australia’s budget, diverting funds from domestic energy transition and trade diversification, while deepening dependence on US‑led tech. Hidden dynamics include a tacit US push to contain China via allied naval presence, and a British bid to revive its defence industry through export‑driven submarine sales. India must watch these shifts, calibrate its own strategic autonomy, and leverage emerging supply‑chain gaps to bolster indigenous capabilities and deepen non‑aligned partnerships.",
-    "fullArticle": "# Executive Summary\nThe five‑year review of AUKUS reveals a paradox: while touted as a security boost, the alliance has subtly tethered Australia’s strategic autonomy to US‑British imperatives. The heavy investment in nuclear‑powered submarines, joint logistics and intelligence sharing has entrenched a dependency that narrows Canberra’s diplomatic latitude, especially in dealings with China and India.\n\n# Strategic Implications\nAUKUS embeds Australia within a US‑centric defence architecture, compelling it to align with Washington’s Indo‑Pacific containment agenda. This curtails independent policy choices, as any divergence risks jeopardising access to critical technology and maintenance support. The pact also amplifies the “hard power” footprint of the US and the UK in the southern maritime corridor, reshaping power equations that India has long navigated through a balance‑of‑power strategy. The hidden agenda is clear: a coordinated front to encircle China, which indirectly pressures India to choose between tacit acquiescence to the US bloc or reinforcing a more autonomous, multi‑aligned stance.\n\n# Economic & Resource Reality\nThe submarine programme alone commands an estimated US$30‑35 billion, a sizable chunk of Australia’s defence budget. Financing comes from a mix of direct funding, US‑Australia cost‑share arrangements, and British industrial offsets. This financial strain limits Canberra’s ability to invest in domestic energy transition, renewable infrastructure, and broader trade diversification. Moreover, reliance on US‑supplied components subjects Australia to export‑control regimes that could be tightened amid geopolitical tensions, threatening supply‑chain resilience. For India, these fiscal pressures open opportunities to offer alternative maritime technology and energy partnerships, positioning Delhi as a pragmatic counter‑weight to Western dependency.\n\n# The Path Ahead\nIndia should view AUKUS not merely as a bilateral security pact but as a signal of shifting alliance structures in the Indo‑Pacific. By deepening defence dialogue with Australia—focusing on indigenous submarine design, cyber‑security cooperation, and joint energy projects—New Delhi can carve out strategic space while respecting Australia’s security concerns. Simultaneously, India must advocate for a more inclusive regional architecture that reduces over‑reliance on any single power bloc, preserving its own strategic autonomy. Leveraging emerging gaps in AUKUS’s supply chain, India can export indigenous technology, bolster its own defence industrial base, and reinforce a multi‑polar world order where strategic choices remain truly sovereign."
   }
 ]
