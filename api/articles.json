@@ -226,20 +226,19 @@
     "date": "2026-12-31T11:18:46.839Z",
     "source": "The Washington Post",
     "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOHVFMkZlMFEtb2Zod3AwamdBUms0THZUM0h4MHBtUWdJcEpzdXY1VnZmNUJpa2NMMldmYUQ3X1BUM2o1TEp3aUlaWXBlaGFXY2oyOTAyWnl2Q05kdVJEZGxoYWh0THFFdHJsNmpBNVZaYjQxdThCcnlUQlFRZkxNYVg1QVJRN3ROS0EwUTdLODU4V0lvQVdxMThhRWs5MFloNHlCS05jNFpmNm03cVd0emhhaG8wUVM3TE54ZUhR?oc=5",
-    "telegramAnalysis": "Kim Jong Un’s claim that U.S. strikes on Cuba legitimize North Korea’s weapons buildup reshapes three fault lines: Washington’s willingness to project force in the Caribbean, Pyongyang’s push for strategic parity, and the reaction of great‑power rivals. Moscow can use the episode to portray the U.S. as a global aggressor, while Beijing watches for a possible shift of U.S. attention away from the Indo‑Pacific. Regional actors – Japan, South Korea and the Gulf – may tweak threat assessments, but the immediate impact stays in diplomatic posturing rather than material change, highlighting how isolated flashpoints become bargaining chips in broader security games.",
-    "fullArticle": "# Executive Summary\nThe Washington Post reports that Kim Jong Un has linked the United States’ airstrike on Cuba to North Korea’s decision to expand its nuclear and conventional forces. The statement turns a Caribbean skirmish into a justification for Pyongyang’s long‑standing security agenda. While the strike itself is a limited tactical move, its political resonance ripples across the Atlantic, the Pacific, and the Middle East, inviting reactions from Moscow, Beijing, Tokyo and Riyadh.\n\n# Strategic Implications\nThe United States, under President Donald Trump, frames the Cuban operation as a response to perceived threats, invoking the Monroe Doctrine and drone concerns. North Korea’s reaction casts the U.S. as a belligerent power that violates sovereign territory, thereby portraying its own military buildup as defensive. Russia’s TASS labels the act a “red line” breach, offering Moscow a rhetorical opening to criticize U.S. unilateralism and to court partners wary of American overreach. Japan’s media highlights Kim’s description of Tokyo as a “most serious regional threat,” subtly shifting Japanese security calculations toward a stronger coast‑guard and alliance posture.\n\n# Economic & Resource Reality\nThe incident does not immediately alter trade flows, but it underscores the fragility of energy and supply chains that hinge on stable maritime routes. A prolonged U.S. focus on the Caribbean could divert naval assets from the Indo‑Pacific, indirectly affecting Chinese shipping lanes and Japanese energy imports. Conversely, heightened tensions may spur Gulf states, such as Saudi Arabia, to reaffirm their strategic alignment with Washington while cautiously monitoring North Korea’s rhetoric.\n\n# The Path Ahead\nDiplomatically, expect a flurry of statements condemning the Cuban strike from France and Saudi outlets, each emphasizing sovereignty violations. Beijing is likely to stay silent publicly while assessing whether U.S. attention is being diluted. Moscow may increase its propaganda output, positioning itself as a counter‑balance to American aggression. For Tokyo, the incident could accelerate discussions on expanding coast‑guard capabilities and deepening the U.S.–Japan security umbrella. North Korea will probably continue to leverage the narrative to justify further weapons development, testing the limits of international restraint.\n\nIn sum, the Cuban episode illustrates how a localized use of force can be amplified into a global security narrative, prompting recalibrations among major powers without yet translating into direct material confrontation.",
-    "keyTakeaway": "Kim’s framing turns a limited U.S. strike into a global justification for North Korean armament, nudging great powers toward heightened diplomatic posturing.",
-    "country": "United States",
+    "telegramAnalysis": "North Korean leader Kim Jong Un has condemned the US strike on Cuba and says it justifies expanding his country's military. He also called Japan the \"most serious\" regional threat, but spoke of \"good feelings\" toward Donald Trump.",
+    "fullArticle": "# What happened\nNorth Korean leader Kim Jong Un has condemned the US strike on Cuba. According to the headlines compared here, he called it \"barbaric\", said the US had crossed a red line, and said it justifies expanding North Korea's military, including its nuclear weapons. North Korea also called the strike a \"violation\" of Cuba's sovereignty.\n\nHis message was not only hostile. Two of the five headlines say he also signalled openness to Donald Trump: The Japan Times calls it an \"olive branch\", and Arab News reports \"good feelings\" toward him. Kim also named Japan as the \"most serious\" regional threat.\n\n# What is not clear yet\nThe headlines do not say what the military expansion will include or when it will happen. They also do not say whether the friendlier words toward Trump could lead to talks.",
+    "keyTakeaway": "Kim Jong Un is using the US strike on Cuba to justify his military build-up, while keeping a door open to Donald Trump.",
+    "country": "North Korea",
     "connections": [
-      "North Korea",
-      "Russia",
-      "France",
-      "Saudi Arabia"
+      "United States",
+      "Cuba",
+      "Japan"
     ],
     "category": "security",
-    "risk": 6,
-    "riskReason": "Escalatory rhetoric raises regional tension without immediate armed clash.",
-    "topic": "US Cuba strike",
+    "risk": 5,
+    "riskReason": "A nuclear-armed state says it will expand its forces, but no new clash is reported.",
+    "topic": "Kim Jong Un Cuba",
     "coverage": [
       {
         "country": "Japan",
@@ -279,8 +278,8 @@
         "framing": "Kim calls US strike on Cuba ‘barbaric’ but says he has ‘good feelings’ toward Trump"
       }
     ],
-    "agree": "All relevant headlines present the incident as a US attack on Cuba that provoked North Korean condemnation.",
-    "differ": "China’s headline focuses on Japan‑Philippines tension, while France and Saudi outlets stress sovereignty violation; Russia frames it as a red‑line breach, highlighting divergent geopolitical lenses."
+    "agree": "The headlines all report a hostile message from Kim Jong Un or North Korea, and four of the five are about the US strike on Cuba.",
+    "differ": "Japan and Saudi Arabia's outlets include Kim's friendlier words toward Trump. The US, Russian and French headlines mention only his criticism."
   },
   {
     "id": "art_mybbx80t9svp9",
