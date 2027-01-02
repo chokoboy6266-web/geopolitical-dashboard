@@ -1,5 +1,60 @@
 [
   {
+    "id": "art_myej4d7h4m7xg",
+    "title": "Live updates: Iran retaliates after U.S., Israel launch fresh round of strikes - The Washington Post",
+    "date": "2027-01-02T14:40:52.445Z",
+    "source": "The Washington Post",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPRjVIOXJuTDVhM0dkeEp6M1ZzbmVjZEcxOGlHU2F1aWo2UVc5NEZPV0RYeUlield3YWRtazE5YURMYTYzUUlyRVJNbnVQWXFzSXpMOUd3bHpxRTJLY0RoUU1WOEticnlzZGpnTHhyYU1VTzdNVFJrU0NqbGhoY044djFHelFIajVnVzRidV85ZjJqd0RVeUprVGZ0TjM4SXR2aHpDanh4cC1HOEJXWWlfRzkyQUtSYWNHbTZCRFNlOGNmZ1k1RGZmVDBYT3Q?oc=5",
+    "telegramAnalysis": "Iran says it will retaliate after fresh US and Israel strikes, while the US and Israel claim they have struck Iran; Tehran also reports missile responses.",
+    "fullArticle": "# What happened\nThe Washington Post notes live updates that Iran retaliates after US and Israel launch fresh strikes. Al Jazeera reports Iran pledges a military response after new US‑Israel attacks on key officials. Global Times says US and Israel launch fresh strikes on Iran and Tehran retaliates. DW says Tehran retaliates with strikes across the Middle East after US and Israel launch new strikes. France 24 says US and Israel launch strikes on Iran and Tehran responds with missiles.\n# What is not clear yet\nExact locations, scale, casualties, which officials were targeted, and any further diplomatic steps remain unspecified.",
+    "keyTakeaway": "The headlines show a cycle of strikes and retaliation between Iran, the United States and Israel.",
+    "country": "Iran",
+    "connections": [
+      "United States",
+      "Israel"
+    ],
+    "category": "security",
+    "risk": 6,
+    "riskReason": "Escalation could spread beyond the initial exchanges",
+    "topic": "Iran US Israel strikes",
+    "coverage": [
+      {
+        "country": "Qatar",
+        "outlet": "Al Jazeera",
+        "ownership": "State-funded",
+        "title": "Iran pledges military response after new US-Israel attacks on key officials",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZ21JRnBLNmpRZWdMOEg4M016RHh3dlM3ZlJobE9iUTE4dDI4WURDSklkWjNVTm9WZFp3aVJVb1oxWWpBc1pOeGNZZkZzRU01NGdIU0pLZGppdV85ejFSbmZkdGJnb0JnbG92aFhpNGlrcExyLUp5MVFTNTZvMzRHc1FmSFFkblpJQktxVXFBSU5NZVNXVzFMZ2taMXVSQ2NEUFdvMDQ2aEM5MFdTOU14R2xDVEVSQdIBuwFBVV95cUxOV3Q4eXJ0TDB4QTRIZ1F5eDJQUVBKUGhFZVZ2QVRSVC1RMC1BMGhGYmxENnhocHAxVzhPMmhGQURUQXZSZ3FCaXlYclJ6Ry01WHFGM01BVFZhb0NHTU84RmdWQlZTTWVHaEtDTFA2dC1XdXdYWXZiT2dXM3c2N3BDS21PNFBISDdHeEliemRoZURQWEFfMDh0V3B4XzNzZElZN1dmeHhtLWt5cndXXzBNVXlVUFJSTXVtdW1N?oc=5",
+        "framing": "Iran pledges a military response after US‑Israel attacks."
+      },
+      {
+        "country": "China",
+        "outlet": "Global Times",
+        "ownership": "State-run",
+        "title": "US, Israel launch fresh strikes on Iran, Tehran retaliates",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE90Z09wdno0OWVlS1hrWUloeldadE02d0pXNGFpOWI3RHk2b3lUTEpTeFIxRUVqcXZrX0ZUT3VzLTlBTW1iM3ViTTBXajk0akk5OWkyNTFsRFNkZU9zMWtRTVNB?oc=5",
+        "framing": "US and Israel launch fresh strikes on Iran, prompting Tehran retaliation."
+      },
+      {
+        "country": "Germany",
+        "outlet": "DW",
+        "ownership": "Publicly funded",
+        "title": "Tehran retaliates with strikes across Middle East after US, Israel launch new strikes",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPT0FueTBZSHJkRmkzOTNXQ1BYRDVhck1PNzJWRU93OGFEWFhNWnlheF9jS3RIVmIwYy1pYnJJR0ZVeDFyUnNEQl9LTGo4RnpHRW1wWEliVDVZR2xnMzk3OW1PYVJ3WnlWQXA3Y0hnTko0WFVrMnVwbm5VbmQ4MTlCMUNNWkdyUnhpcXAtQXBNMA?oc=5",
+        "framing": "Tehran retaliates with strikes across the Middle East after US‑Israel attacks."
+      },
+      {
+        "country": "France",
+        "outlet": "France 24",
+        "ownership": "Publicly funded",
+        "title": "US and Israel launch strikes on Iran, Tehran responds with missiles",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNU2V1eklCbzYxOHl5RWVKRUphMVd6ZWVXeXNMb1hTa1hOS295Q2k4UnMzUFpjUlZBZkhjbzBPcTNfUVZ0RkxuNXp2M1JraGU5OVh5eWN1R0RMa0gydVo5aUFTX1A1VE4ydFZlTHd4Ylh3d0Y5ZjVXZnIweGE0ajVSWDlMUTUzNWV4RHpXZHJBRHB1eVhCcXBRYnlscXdBR01uU0tISDlUWmVUdG4wVkJVT1NoZ2pkZw?oc=5",
+        "framing": "US and Israel launch strikes on Iran, and Tehran responds with missiles."
+      }
+    ],
+    "agree": "All headlines mention the United States and Israel as parties to the strikes.",
+    "differ": "Some headlines put Iran’s promised response first, while others put the US and Israel attacks first."
+  },
+  {
     "id": "art_myebwkfot2rpc",
     "title": "With strikes on Cuba and Iran Trump looks past risks to his legacy - Reuters",
     "date": "2027-01-02T11:18:51.253Z",
@@ -1042,14 +1097,5 @@
     "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUG9sdzc2TWNZelFoeUdsSjU2RU5fOWRUNDBXcnF6TTZ0WXV3N0VZNl82aWxFb3JxX2pqZS05YTQyUzBfNkJrcWN2ZHlRa3FQajFCSkN3b2k0UWY3OVRiQ1pKOVhkSUFUN2hCNmgzWGFKMEpjQ3BUdERodHRvckk3N2V3VmNYZ3dWYzFTLVk0Z29ReEMwQnNCejE0d2pTcmhNMXRRZGNlamJleEt2M0FWeQ?oc=5",
     "telegramAnalysis": "The EU’s paralysis over Israel reflects a deeper erosion of its strategic autonomy, as member states bend to U.S. pressure and domestic activism, sidelining pragmatic geopolitics. For India, this signals a vacuum in European diplomatic clout that can be leveraged: New Delhi can deepen ties with Israel on defence and tech, while courting EU partners on climate and trade without the baggage of moral grandstanding. Energy‑security calculations are shifting; Europe’s scramble for gas‑free alternatives will push it toward Indian LNG and renewable modules, while India gains bargaining chips. The hidden dynamic is a tug‑of‑war between American hegemony and a Europe eager to reclaim relevance – a contest where India can position itself as a reliable, non‑aligned partner, extracting economic and strategic dividends while the EU flails in its self‑imposed irrelevance.",
     "fullArticle": "# Executive Summary\nThe Guardian’s piece on EU‑Israel friction exposes a crisis of strategic autonomy: Brussels is shackled by transatlantic expectations and a burgeoning domestic anti‑Israel chorus. This self‑imposed irrelevance is not merely a moral quandary; it reshapes power equations that India can exploit. By calibrating its own Israel relationship and offering Europe essential energy and technology partnerships, New Delhi can turn the EU’s indecision into a source of leverage.\n\n# Strategic Implications\nIndia’s geopolitical calculus hinges on preserving strategic autonomy—being able to act without external vetoes. The EU’s hesitation signals a weakening of a potential counterweight to U.S. dominance. As Europe vacillates, China and the United States will vie to fill the diplomatic gap, especially in the Indo‑Pacific. India can assert itself as a pragmatic bridge: deepening defence cooperation with Israel (including UAVs, cyber‑security, and missile tech) while presenting itself as a stable, rule‑based partner to European capitals that crave reliable allies beyond Washington.\n\n# Economic & Resource Reality\nEnergy security is the fulcrum of the EU’s Israel dilemma. With the continent racing to decarbonise, Russian gas loss has forced a pivot to diversified sources. Indian LNG, backed by robust maritime logistics, is a natural candidate. Simultaneously, India’s renewable manufacturing capacity—solar panels, battery storage, green hydrogen—offers Europe a credible supply chain free from political entanglements. Trade‑wise, the EU’s internal friction can be turned into a bargaining chip: preferential tariffs for Indian commodities in exchange for technology transfer and joint green‑energy projects, reinforcing India’s economic resilience and reducing dependence on any single market.\n\n# The Path Ahead\nNew Delhi must pursue a two‑track strategy. First, deepen bilateral ties with Israel, securing defence and tech gains while publicly framing the relationship in terms of shared democratic values and counter‑terrorism—an angle palatable to moderate European audiences. Second, launch a proactive diplomatic outreach to EU capitals, emphasizing India’s role as a reliable energy partner and a collaborator on climate objectives. By offering concrete projects—e.g., an LNG corridor to Italy, joint solar farms in Spain, and hydrogen pilots in Germany—India can extract concessions without being drawn into the EU’s moral litmus tests. In essence, the EU’s paralysis creates a strategic opening; India’s India‑First lens should convert that vacuum into measurable autonomy, economic upside, and a rebalanced power dynamic in which New Delhi stands as a decisive, independent actor."
-  },
-  {
-    "id": "art_mv38kmhvsrdgl",
-    "title": "'Nothing can stop India's youth': Chirag Paswan on metro, train curbs ahead of Oct 10 CJP protest - The Times of India",
-    "date": "2026-10-11T03:01:00.259Z",
-    "source": "The Times of India",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNNVp5SkZOWjRmbUh3RjZNLU5hOU9ZWjlLMlo5SHBIMnc5UHlGTzAwRk9wajBHWnhURTNRd01ZaWpZeV9PWGRYMHU2YmpwSmdIbTdUSHpscVFjSTRPM2w4VWw2SzVoU3lTVHlJWDJpV1F6VU9xZ0cxSzJkb2t4ZThLaHFWYVlVVUVubTJjYXk5R1lfQmZUSmFzbHVXWUFDd0RyLXRsUHRWNDJwNE1QQmM1ZDJXLU1CYV96b2xGbzF4RFVuektSM1V2MGUxOUtfcURoQzU0ZFBER0xDRDg0aWZUR2hkTks3VXVtckx6QVJQeDk4QdIB9wFBVV95cUxNRXJvMldGQkxLUzNRWUg0dUdwQ1ZFZS1Db2xsZ1ZLTExWY05zUldET0lVN1JXdTYxbGxSaDJQc3Z1MWw5eUVWaXoyR3pBemxNeEZKdDBPTWwyWXFrTGJaZFdhdFFxYkxIcXVOWFVfOTlBTmJUbmRsemNUdWYyS1MyTTdtYjVremJHa3JRY0UyQ0M5QUJGcmdvc2NndWUxdWktWjF3b2ZpMDg4bVp3WmVWTTRwMHdGbFZpQV9yUUlNcFFSM01ZenhMRlBXMWV2dU1vUzRHeVFKbjIyUmxlVmUwWjA2ZTdablU2QkRQSVNYVWtZV19Vd1cw?oc=5",
-    "telegramAnalysis": "Chirag Paswan’s rallying cry masks a deeper strategic play: India’s youth are being mobilized to reinforce domestic legitimacy ahead of the October 10 CJP protest, while simultaneously pressuring infrastructure reforms. By highlighting metro and train curbs, the government seeks to showcase swift governance, signaling to rivals that internal dissent won’t derail its development agenda. This leverages strategic autonomy, signaling resilience to external pressures, while nudging economic stakeholders to align with national priorities in transport, energy and trade.",
-    "fullArticle": "# Executive Summary\n\nChirag Paswan’s upbeat declaration that “nothing can stop India’s youth” comes at a volatile moment: the upcoming October 10 protest against the Chief Justice of India’s (CJP) appointment has already polarized the political landscape. The statement is more than a morale booster; it is a calculated signal that the government intends to harness youthful energy to reinforce its strategic autonomy, while simultaneously pressing for accelerated reforms in metros and railways—sectors that are both symbolic and critical to India’s long‑term resilience.\n\n# Strategic Implications\n\nThe youth narrative serves three strategic purposes. First, it projects domestic stability to external observers, reassuring allies and adversaries that internal dissent will not cripple policy continuity. Second, it creates a political buffer for the ruling coalition, diverting attention from the CJP controversy toward developmental milestones. Third, it underscores India’s desire to chart its own path, resisting pressure from multilateral institutions that often tie infrastructure funding to governance conditions.\n\n# Economic & Resource Reality\n\nMetro and railway upgrades are energy‑intensive and capital‑heavy. By foregrounding “curbs” on these projects, the government is subtly nudging private capital to align with national priorities, ensuring that financing flows through channels that do not compromise strategic autonomy. The push also dovetails with India’s broader energy transition: modern rail networks can shift freight from road to electric traction, lowering oil imports and freeing up foreign exchange for critical sectors such as defense and high‑tech manufacturing. Moreover, the emphasis on youth participation hints at a labor‑market strategy—skilled young workers can be absorbed into large‑scale infrastructure, reducing unemployment and curbing the brain‑drain that fuels external dependencies.\n\n# The Path Ahead\n\nFor the strategy to succeed, Delhi must balance speed with transparency. Rapid project execution should be paired with robust anti‑corruption safeguards to avoid the “big‑project” backlash that has historically plagued Indian megaprojects. Simultaneously, the government should embed energy‑efficiency standards into new metro lines and rail corridors, leveraging domestic renewable manufacturing to cut reliance on imported equipment. Finally, a narrative that genuinely empowers youth—through vocational training, digital upskilling, and participatory planning—will convert the rhetorical rallying cry into a durable pillar of India’s strategic autonomy."
   }
 ]
