@@ -103,16 +103,16 @@
     "date": "2027-01-01T14:40:31.922Z",
     "source": "Reuters",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5",
-    "telegramAnalysis": "Israeli air strikes in Gaza killed at least 18 people, marking the highest daily death toll reported under defense minister Eisenkot.",
-    "fullArticle": "# What happened\nIsraeli strikes in the Gaza Strip have resulted in at least 18 deaths, according to the headlines. The reports note that this casualty count is the highest daily toll recorded during the period overseen by defense minister Yoav Eisenkot. Both Reuters and Arab News published identical headlines stating the strike count and linking it to Eisenkot’s tenure.\n# What is not clear yet\nThe headlines do not explain how the death toll was calculated, what specific targets were hit, or the circumstances leading to the casualties. They also omit any response from Gaza authorities, details about injuries, and the broader context of the conflict. It is unclear whether the reported figure includes only civilian casualties or also combatants, and whether any diplomatic statements have been issued.",
-    "keyTakeaway": "The headlines show that Israeli strikes in Gaza caused at least 18 deaths, the highest daily toll under Eisenkot.",
+    "telegramAnalysis": "Israeli strikes killed at least 18 people in Gaza, the highest daily toll under Eisenkot, Reuters reports.",
+    "fullArticle": "# What happened\nIsraeli strikes have killed at least 18 people in Gaza, according to a Reuters headline. It says this is the highest daily toll under Eisenkot.\n\n# What is not clear yet\nThe headline does not say where in Gaza the strikes hit, what the targets were, or who the victims were. It also does not include a response from Israel or from Gaza. Open the original report for those details.",
+    "keyTakeaway": "At least 18 people were killed in Gaza in the deadliest day there under Eisenkot.",
     "country": "Palestine",
     "connections": [
       "Israel"
     ],
     "category": "security",
     "risk": 6,
-    "riskReason": "Escalation risk is moderate given the high casualty strike",
+    "riskReason": "Deadly strikes are continuing in Gaza.",
     "topic": "Israeli Gaza strike"
   },
   {
@@ -121,58 +121,17 @@
     "date": "2027-01-01T11:18:47.432Z",
     "source": "The Guardian",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONTFCbFhoX2tzeWxXRGJFODlGLVB5dzJMSlhFQnB4NHV3dmdMdHB4T1h2VkNLUmV4MWladVBXM0J5cTBkZkpNNGg4Qm1oN2tiMS05WkEzT0NpbDhJYVhoVHZrMG5VSnZ0eDBrQmNpSU84OHJGY3Z1NC1oS09UQjBQSUtXaGRSWDRzUUVNX28zSHliNVFoRnloeFh2NnZLSktCWENxQUFid2hOS2EzdWFoNGdvLU1rOVFGenlsbXVtOXVQWGRMWW9PR25n?oc=5",
-    "telegramAnalysis": "Ukraine war briefing says Russia made almost no advances in 2026; multiple outlets report a 350‑prisoner swap between Russia and Ukraine, some noting a brief New Year ceasefire.",
-    "fullArticle": "# What happened\nA series of reports note that Russia and Ukraine have each released 350 prisoners of war in a recent exchange. The swap is described as the latest round, with some outlets saying more prisoners were exchanged and that it occurs around a brief New Year ceasefire. The Guardian’s main briefing adds that Russia made almost no battlefield advances in 2026, according to its analysis.\n# What is not clear yet\nThe headlines do not explain how the prisoner numbers were verified, whether the exchange includes additional detainees beyond the 350, or the exact terms of the ceasefire. Details about the impact on the broader conflict and any conditions tied to the swap remain unspecified.",
-    "keyTakeaway": "The headlines show a coordinated 350‑prisoner exchange between Russia and Ukraine amid a brief New Year ceasefire.",
-    "country": "Ukraine; Russia and Ukraine; Russia and Ukraine",
-    "connections": [],
-    "category": "diplomacy",
-    "risk": 2,
-    "riskReason": "The exchange appears routine and does not indicate escalation.",
-    "topic": "Russia Ukraine POW swap",
-    "coverage": [
-      {
-        "country": "Germany",
-        "outlet": "DW",
-        "ownership": "Publicly funded",
-        "title": "Russia, Ukraine exchange 350 POWs each in latest swap",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaENfT1ZhcURHRG9laTl4ZWtGbFVGWEJYZ01BWE1kcUJfQUtHV1RKc0QzUUJ0QzBKYmdac21FWktFdHJyQmZuWjZMSEdvTWNDdEpVVldOaXRvV2FXbWJhRFJVdUVMdUlCd0FoVUNhbGhDVDhKaXQxcDJ6eWtmdnE5eERWTjQzTVZIdGVfYkZn0gGOAUFVX3lxTFBtRFRybWtXX19TSXh4Zm50VEdncUxiREJ0dFA4dHNSS0djVG1TMmExZHBQYng3SktfVElMZDJoclJrUk1sUjU3WDFOc1hOdjRXMVotNmxkcjFPVG90dHpPelY0RmZNcTZrQ1hxUjVTcnotTFBSSDVKakhRY1Z2aHZHczlKNVhfbXlaQUtkZUE?oc=5",
-        "framing": "Highlights the exchange of 350 prisoners each."
-      },
-      {
-        "country": "Russia",
-        "outlet": "TASS",
-        "ownership": "State-run",
-        "title": "Russia, Ukraine each exchange 350 prisoners of war",
-        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBnenh0RlRaLTZGbmx1bWVNbzI5VWZ4aktuY2ZuaDhMakVVRkI0R01FWHdGNzJyOHVHdTMzc3FwNEJ0M0Y0eE5jMtIBTkFVX3lxTE1kWHJPYWZqSmlPUEhJQjFzcWVWQmtPTUVDUENRZV9RdlZQWWxRaWpXNEVhc19ua3B5T1QxZVB3NnpLZWtWQ1NqUHcyTzRfdw?oc=5",
-        "framing": "Emphasizes equal exchange of 350 POWs."
-      },
-      {
-        "country": "France",
-        "outlet": "France 24",
-        "ownership": "Publicly funded",
-        "title": "Russia and Ukraine swap 350 POWs each ahead of brief New Year ceasefire",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS1F0YjVXdURwT1hZQllmOWFydUkzWlNLMV9QYnBJbU9iMWlOeV9RSlZWNHdLQWR6NlRweGtCN3ZrVGdOMV9HWEtEWnRtNmplM1BaQk9pSEVROFg5OFZKRzdIMmYxMHBoTXpjZTZYUUFSRVlYd1BCaGl6Y08zSnRBNk1Uc1VmdEQtTlFxNHZFYWRFN0x3WVdsdDRZdGZ0YkV5cXVjZERQOTBUaFRpTlJzcjJ3?oc=5",
-        "framing": "Notes 350‑POW swap ahead of a brief New Year ceasefire."
-      },
-      {
-        "country": "United Kingdom",
-        "outlet": "BBC",
-        "ownership": "Publicly funded",
-        "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
-        "framing": "Mentions increased prisoner exchange while a ceasefire holds despite violation claims."
-      },
-      {
-        "country": "United States",
-        "outlet": "AP News",
-        "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5",
-        "framing": "Reports larger swap despite mutual attacks and a forthcoming brief ceasefire."
-      }
+    "telegramAnalysis": "Russia made almost no battlefield advances in Ukraine in 2026, according to an analysis reported by The Guardian.",
+    "fullArticle": "# What happened\nRussia made almost no battlefield advances in 2026, according to an analysis reported in The Guardian's Ukraine war briefing. The headline covers the whole year, not a single battle.\n\n# What is not clear yet\nThe headline does not say who carried out the analysis, how advances were measured, or which parts of the front it covers. It also does not say how much ground Ukraine gained or lost. Open the original report for those details.",
+    "keyTakeaway": "An analysis says Russia gained almost no ground in Ukraine in 2026.",
+    "country": "Ukraine",
+    "connections": [
+      "Russia"
     ],
-    "agree": "All five headlines state that Russia and Ukraine are swapping roughly 350 prisoners each.",
-    "differ": "German, Russian and French reports focus solely on the 350‑prisoner exchange, while British and American pieces add context about a New Year ceasefire and ongoing attacks."
+    "category": "security",
+    "risk": 8,
+    "riskReason": "The war is still under way, even though the front line has barely moved.",
+    "topic": "Russia battlefield advances"
   },
   {
     "id": "art_mycrd45sfclg0",
@@ -180,20 +139,17 @@
     "date": "2027-01-01T08:56:05.200Z",
     "source": "Reuters",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
-    "telegramAnalysis": "Prisoner swaps under a two‑day New Year ceasefire signal a fragile diplomatic rhythm between Russia and Ukraine. Accusations of truce breaches surface, but the exchange proceeds, hinting at a calibrated pause rather than a lasting peace. Regional powers watch closely; the US monitors compliance, while Qatar and India note logistical strains. The episode underscores a shifting balance where war fatigue prompts limited cooperation, yet the risk of sudden escalation remains.",
-    "fullArticle": "# Executive Summary\nThe New Year ushered in a brief, contested ceasefire between Russia and Ukraine, punctuated by a large‑scale prisoner exchange. While both sides traded accusations of truce violations, the swap proceeded, reflecting a tentative diplomatic choreography that could reshape conflict dynamics.\n\n# Strategic Implications\nThe exchange demonstrates a limited but meaningful channel of communication, suggesting that both Moscow and Kyiv recognize the utility of calibrated pauses. Such moves can serve domestic propaganda, relieve battlefield pressures, and create leverage for future negotiations. However, the mutual blame game—highlighted across media—reveals deep mistrust that could quickly unravel any temporary calm.\n\n# Economic & Resource Reality\nThe timing coincides with reports of power and water disruptions in Ukraine, underscoring how infrastructural stress remains a lever in the conflict. For neighboring states, especially those reliant on Ukrainian grain and Russian energy, the ceasefire offers a narrow window to stabilize trade routes, but the underlying volatility keeps risk premiums high. Qatar’s coverage of the prisoner numbers and India’s focus on utility outages illustrate how resource considerations permeate the narrative.\n\n# The Path Ahead\nFuture ceasefires will likely hinge on external monitoring (notably by the United States) and on the ability of mediators like Qatar to sustain dialogue. A breakdown could trigger renewed strikes, while a sustained pause might enable limited humanitarian corridors and modest confidence‑building steps. The episode signals a broader shift: war fatigue is prompting selective cooperation, yet the structural antagonism between Russia and Ukraine ensures that any progress remains precarious.",
-    "keyTakeaway": "The New Year ceasefire shows limited cooperation can emerge even in entrenched wars, but mutual accusations keep the peace fragile.",
+    "telegramAnalysis": "Russia and Ukraine marked the New Year under a two-day ceasefire, after accusing each other of breaking it. Several outlets say the truce appears to hold. Hundreds more prisoners were also swapped.",
+    "fullArticle": "# What happened\nRussia and Ukraine have entered a two-day New Year ceasefire, and each accuses the other of breaking it. Even so, the BBC, France 24 and Arab News report that the truce is holding or appears to hold. The two sides also swapped more prisoners: TASS reports 350 from each side, and Al Jazeera gives a total of 700. The Kyiv Independent says the US is monitoring the ceasefire.\n\n# What is not clear yet\nThe headlines do not say which violations took place or who was responsible. They also do not say whether the truce could be extended beyond the two days.",
+    "keyTakeaway": "The New Year truce appears to hold, even as Russia and Ukraine accuse each other of breaking it.",
     "country": "Ukraine",
     "connections": [
-      "Russia",
-      "United States",
-      "Qatar",
-      "India"
+      "Russia"
     ],
     "category": "diplomacy",
-    "risk": 4,
-    "riskReason": "Ceasefire is fragile; accusations hint at possible rapid escalation.",
-    "topic": "Russia Ukraine truce",
+    "risk": 6,
+    "riskReason": "The truce appears to hold, but both sides accuse each other of breaking it.",
+    "topic": "Russia Ukraine New Year truce",
     "coverage": [
       {
         "country": "India",
@@ -285,8 +241,8 @@
         "framing": "US monitors ceasefire as second holiday truce proceeds"
       }
     ],
-    "agree": "All selected headlines agree that a prisoner exchange occurred during a New Year ceasefire, despite accusations of violations.",
-    "differ": "Indian outlets stress the impact on power and water supplies, while Western media focus on the ceasefire’s stability and mutual blame."
+    "agree": "Every headline is about the New Year truce between Russia and Ukraine or the prisoner swap that came with it.",
+    "differ": "Pakistan, Japan and Qatar's outlets lead with or highlight the accusations of violations. France and Saudi Arabia's say the truce appears to hold, and Russia's TASS mentions only the prisoner swap."
   },
   {
     "id": "art_mycknx4t43o3n",
@@ -294,20 +250,15 @@
     "date": "2027-01-01T05:48:31.997Z",
     "source": "Al Jazeera",
     "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOemVIUE8xUWJmUmNXQkJlcHlJalJFV3ptbkIyN1VQVzktT1NndF92VTZJNmhpekFPTWpFbFRmMlNOLUtKZC1kamE5QmU2OFNPQVJCSlc3bjdHTmhDMXFUWnhuNVdoa0ppanZ6aXZoZFFxcXlndkk2VWxVN2xEOEhaanNvSEt5YjI1STFzTjluVklyWEhmWGNsNGhqQXg4VXZEOTBsaXBJT2U1aWJnVGNFTA?oc=5",
-    "telegramAnalysis": "A drone strike on a Sudan hotel killed Al Jazeera cameraman Eltayib Hassan, underscoring the volatility of Sudan’s internal power tussle. The incident drags regional media powers—Qatar, Saudi Arabia, Turkey—into a narrative contest, while distant observers (UK, Pakistan) signal broader geopolitical attention. The episode may prompt tighter security postures for foreign journalists, modest shifts in regional influence calculations, and a reminder that Sudan’s chaos can ripple into energy‑linked trade routes across the Red Sea.",
-    "fullArticle": "# Executive Summary\nA drone hit a hotel in Sudan, killing Al Jazeera cameraman Eltayib Hassan and two others. While the strike appears tied to Sudan’s internal conflict, the international media response highlights how regional powers and distant observers frame the event to serve their strategic narratives.\n\n# Strategic Implications\nSudan’s protracted war between the army and the Rapid Support Forces (RSF) has created a permissive environment for unmanned attacks. The death of a high‑profile journalist amplifies scrutiny on the RSF’s tactics, potentially pressuring foreign governments to reassess diplomatic engagement. Qatar, the home of Al Jazeera, and Saudi Arabia, a regional heavyweight, both issued statements, subtly positioning themselves as concerned stakeholders. Turkey’s mention of the RSF directly ties the militia to the violence, suggesting Ankara’s interest in monitoring the conflict’s trajectory, likely tied to its broader Red Sea ambitions.\n\n# Economic & Resource Reality\nSudan sits on a corridor linking the Arabian Gulf to East Africa. Instability threatens the safety of maritime routes that funnel oil and container traffic through the Bab el‑Mandeb. A perceived escalation could prompt shipping insurers to raise premiums, affecting global energy costs modestly. Moreover, the incident may deter foreign investment in Sudan’s nascent mining sector, as investors weigh security risks against resource potential.\n\n# The Path Ahead\nGiven the limited direct international involvement, the incident is unlikely to spark a wider war. However, regional actors may use it to justify increased intelligence or proxy activities. Media houses will likely tighten on‑the‑ground protocols, limiting real‑time reporting from conflict zones. Diplomatic channels could see a low‑key push for a cease‑fire, framed as protecting journalists and humanitarian workers, without overtly challenging either Sudanese faction.\n\nIn sum, the drone strike is a micro‑event that reveals larger power calculations: Qatar’s media influence, Saudi Arabia’s regional watchfulness, Turkey’s security interests, and the West’s cautious engagement. The episode serves as a reminder that Sudan’s internal volatility can ripple through global trade and diplomatic calculus, even when the immediate fallout remains localized.",
-    "keyTakeaway": "The killing spotlights Sudan’s internal volatility and invites regional powers to leverage media narratives for strategic positioning.",
+    "telegramAnalysis": "A drone strike on a hotel in Sudan has killed Al Jazeera cameraman Eltayib Hassan. Two other people were also killed, according to Dawn. TRT World says the RSF carried out the attack.",
+    "fullArticle": "# What happened\nAl Jazeera cameraman Eltayib Hassan was killed in a drone attack in Sudan. The BBC, TRT World and Arab News say the strike hit a hotel. Dawn reports that two other people also died, and TRT World gives a total of three. TRT World is the only one of the five headlines to name an attacker, the RSF.\n\n# What is not clear yet\nThe headlines do not say who the other two victims were, or whether the hotel or the journalist was the intended target. They also do not say whether the RSF has responded.",
+    "keyTakeaway": "A journalist was among three people reported killed in a drone strike on a hotel in Sudan.",
     "country": "Sudan",
-    "connections": [
-      "Qatar",
-      "Saudi Arabia",
-      "Turkey",
-      "United Kingdom"
-    ],
+    "connections": [],
     "category": "security",
-    "risk": 3,
-    "riskReason": "Domestic conflict with limited external escalation risk.",
-    "topic": "Sudan drone attack Al Jazeera",
+    "risk": 5,
+    "riskReason": "The strike shows that fighting in Sudan is still deadly for civilians and journalists.",
+    "topic": "Al Jazeera cameraman Sudan",
     "coverage": [
       {
         "country": "Pakistan",
@@ -348,8 +299,8 @@
         "framing": "Al Jazeera says cameraman Al‑Tayeb Hassan killed in Sudan hotel strike"
       }
     ],
-    "agree": "All headlines confirm a drone strike in Sudan resulted in the death of an Al Jazeera cameraman.",
-    "differ": "Pakistan’s headline stresses the total staff casualties, UK focuses on the hotel location, Turkey explicitly links the RSF, while Qatar adds the victim’s full name and Saudi Arabia repeats the Al Jazeera statement."
+    "agree": "Every headline reports that an Al Jazeera staff member was killed in Sudan.",
+    "differ": "Turkey's TRT World names the RSF as the attacker, while the other four do not say who was responsible. Pakistan and Turkey's outlets also mention the other victims."
   },
   {
     "id": "art_mycadgq67fphb",
@@ -357,16 +308,16 @@
     "date": "2027-01-01T01:00:28.014Z",
     "source": "Reuters",
     "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNalJaRGM2bTVBSTJDdTZxYWd6TTVBMWkwaDJnVkp3RXhZQ3dZR1FGbU5BRmw1Y19IdGM3c0NKOXhjZFFVNS0wV1JDX1I0NEhqaXVER29CR0JheWt3UVVWUm1KUUduZ1ZZZzRiTElMNEhpZE9Xeld1RDNlNXdxOE94WENpaXk1akhHRjhRX1d0ZUlieThSaThYV09LcF9IRXFRcXcyaGVhUzAwWjNsVkVBXw?oc=5",
-    "telegramAnalysis": "A Ukrainian drone strike hit Russia’s Kursk border, killing 18 and sparking accusations of \"targeted genocide\" from Moscow. The attack underscores Kyiv’s willingness to push the war beyond its borders, heightening security tensions and forcing regional powers to reassess border defenses. While Russia portrays the raid as a heinous crime, Western‑aligned outlets treat it as a tactical strike, and Kyiv frames it as a legitimate response. The incident may prompt Moscow to tighten air defenses and could trigger retaliatory moves, but a broader escalation remains uncertain.",
-    "fullArticle": "# Executive Summary\nA Ukrainian drone assault on Russia’s Kursk border region killed 18 civilians, according to multiple news feeds. Moscow’s state media framed the strike as a \"targeted genocide,\" while Saudi and Ukrainian outlets reported the same casualty figures without the charged language. The event illustrates a widening of the conflict’s geographic scope and raises questions about the security calculus of neighboring states.\n\n# Strategic Implications\nThe raid demonstrates Kyiv’s capacity to conduct cross‑border UAV operations, challenging the traditional notion that the front line is confined to eastern Ukraine. For Russia, the incident threatens domestic legitimacy; labeling it genocide amplifies the narrative of victimisation and could justify harsher counter‑measures. Regional actors—particularly NATO members bordering Russia—must now factor the possibility of similar incursions into their own air‑space, prompting a re‑evaluation of early‑warning systems and rules of engagement.\n\n# Economic & Resource Reality\nWhile the strike itself did not target energy or trade infrastructure, the TASS brief mentions power outages, hinting at secondary economic disruptions. Any escalation that forces Russia to divert resources to fortify its western border may strain its already stretched defense budget, potentially impacting its energy export operations. Conversely, Ukraine’s ability to field longer‑range drones suggests a modest but growing domestic UAV industry, which could attract foreign investment if the technology proves effective.\n\n# The Path Ahead\nIn the short term, Moscow is likely to bolster air‑defence nets around Kursk and other border oblasts, possibly deploying additional radar and interceptor units. Diplomatic channels may see renewed calls for a New Year cease‑fire, yet trust remains low. For the broader international community, the incident serves as a reminder that the Ukraine‑Russia war can spill over, compelling regional security dialogues to incorporate UAV threat assessments. Whether this leads to a calibrated Russian response or a broader escalation will hinge on subsequent actions on both sides and the willingness of external powers to intervene diplomatically.",
-    "keyTakeaway": "The Kursk drone strike shows Ukraine can extend its strike reach, forcing Russia to harden its western defenses and raising the risk of a broader regional security flare‑up.",
+    "telegramAnalysis": "A Ukrainian drone attack killed 18 people in Russia's border Kursk region, according to the regional governor. He called the strike a \"targeted genocide\", TASS reports.",
+    "fullArticle": "# What happened\nA Ukrainian drone attack killed 18 people in Russia's Kursk region, near the border with Ukraine, according to the regional governor. TASS reports that the strike hit Lgov and that the governor called it a \"targeted genocide\". The Kyiv Independent also gives 40 injured, and presents the figures as a claim by a Russian official.\n\n# What is not clear yet\nThe headlines do not say what was hit or who the victims were. The death toll comes from Russian officials, and none of the headlines says it has been confirmed independently. They also do not include a response from Ukraine.",
+    "keyTakeaway": "Russian officials say a Ukrainian drone attack killed 18 people in the border region of Kursk.",
     "country": "Russia",
     "connections": [
       "Ukraine"
     ],
     "category": "security",
-    "risk": 5,
-    "riskReason": "Tense escalation potential but not yet a full‑scale war trigger.",
+    "risk": 8,
+    "riskReason": "A deadly strike inside Russia during an ongoing war.",
     "topic": "Kursk drone attack",
     "coverage": [
       {
@@ -375,25 +326,25 @@
         "ownership": "State-run",
         "title": "Kursk Region governor describes Ukrainian strike on Lgov as targeted genocide",
         "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9ucGlJdG12ZXJaRy1kenRnalhxWmdnUlFsRnlWQVhUcUxuODNkeE9RR1hRaUhsSnltTC0wcVNxY0tidFJFblQ2YdIBTkFVX3lxTE5YN1BIX0hBZ0c4bENxR2c4UmtGelVveWxiMEUyR0tEYXE4TjFheVBnTUlOWkpUWkVMTUZhSzJpTjFlbUg0SDBzTmM2Y3F4Zw?oc=5",
-        "framing": "Moscow calls the strike a \"targeted genocide\" against civilians."
+        "framing": "Regional governor calls the strike a \"targeted genocide\""
       },
       {
         "country": "Saudi Arabia",
         "outlet": "Arab News",
         "title": "Ukrainian drone attack kills 18 in Russia’s border Kursk region, governor says",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOY19fbDc0WUNnQlhYNkFsNHVkSWUtUUdyZ3dNX0NqUHlIOEhQY21RYXl1UGxUNFFqQTAxbzIzWXhyNFB4ZU5qT3B6WlNUeGhJZDZpZlNqUWJ1dkxhdElmNkR3TkhMYWJoYTN4STNKV1QyWVptQzBZaUN1bExmOUUtNzFPTjVZX212QWNTWTlxM1ZQVHV6UVlRdVNVYi11WWI2ZTlWcURZV1JoX242NlBPcHUzT1JaQQ?oc=5",
-        "framing": "Saudi outlet reports 18 killed in Ukrainian drone attack, cites governor."
+        "framing": "Reports 18 killed, citing the governor"
       },
       {
         "country": "Ukraine",
         "outlet": "The Kyiv Independent",
         "title": "Ukrainian attack on Kursk Oblast kills 18, injures 40, Russian official claims",
         "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORXduamtXSUhWaG5iX3M4blh0dFRfd1UyTFRaaVdEbXhXWk8xcE5SckJpcncyUERJN0YtcDhpODczMXBVRTdYZTY2UFZwelNfMng3ckxQOHd1emVJcEp0Rk9iRjlhd0ZJbVEyTEpLelRXWHdsUUdJQkkwcDFMWndwRUFVUW9wc0FVSXg3LUxTaUVzYi0zT1ZUQXY5YWFFbl9rSFZpTkFCLTBYZw?oc=5",
-        "framing": "Kyiv Independent notes 18 dead, 40 injured, Russian official claims."
+        "framing": "Reports 18 killed and 40 injured, as a claim by a Russian official"
       }
     ],
-    "agree": "All three sources confirm a Ukrainian drone attack in Kursk that resulted in 18 deaths.",
-    "differ": "Russian media label the raid as genocidal, while Saudi and Ukrainian outlets simply present the casualty figures and, in Kyiv’s case, add injury numbers without moral judgment."
+    "agree": "Every headline reports a Ukrainian attack in Russia's Kursk region.",
+    "differ": "Russia's TASS leads with the governor's words \"targeted genocide\" and gives no death toll in its headline. The Saudi and Ukrainian outlets lead with the number killed and say it comes from a Russian official."
   },
   {
     "id": "art_mybtnj8toxrfn",
@@ -401,19 +352,16 @@
     "date": "2026-12-31T17:12:24.365Z",
     "source": "The Guardian",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVkxUOW9SamNvSzB2X1dGX0RCLVJUN0RpWS1jZGl3dmRiVl9uU0tZTGVJd0czR2Qtc3FXYzEyRVo4ZWlmbVBfRTFjZ1NrNXFSVzVWcC1maGN2ZFZyczRTUWs3OW9ydEhBLWFVVW1ia21qcTN4Z3dmNkNLX094Sm9pTS03dXRYYTJaSUNHZktnR012OGw2U2gtMThuLUJwekxtNnY1WndNUWE?oc=5",
-    "telegramAnalysis": "Houthis claim fresh strikes on Saudi ports, airport and power station, prompting evacuation warnings. The attacks underscore a widening asymmetry: Saudi Arabia’s Red Sea logistics face disruption, while the Houthis leverage maritime vulnerability to press political aims. Global powers watch cautiously; the US hints at broader regional ripple effects, but direct escalation remains uncertain.",
-    "fullArticle": "# Executive Summary\nYemen’s Houthi movement announced attacks on key Saudi infrastructure – ports, an airport and a power station – and called for the evacuation of Red Sea facilities. The incident, reported by The Guardian and echoed in regional media, highlights a sharpening of low‑intensity warfare that could reverberate through global energy routes and trade flows.\n\n# Strategic Implications\nThe Houthis’ ability to strike deep inside Saudi territory signals a modest shift in the balance of power within the Arabian Peninsula. While the Saudi‑led coalition retains conventional superiority, the militants exploit missile and drone capabilities to threaten critical nodes. This pressure may force Riyadh to allocate more defensive assets to the Red Sea corridor, potentially diverting resources from its Yemen campaign. For external actors, especially the United States, the incident raises the specter of wider maritime security concerns without necessarily triggering a full‑scale response.\n\n# Economic & Resource Reality\nSaudi ports are vital arteries for global oil exports and container traffic. Even a brief interruption can ripple through oil benchmarks and increase freight costs, prompting shippers to seek alternative routes or insurance premiums. The reported tanker hit further illustrates the vulnerability of commercial shipping to localized strikes. For regional economies reliant on timely energy deliveries—Europe, East Asia, and the Gulf Cooperation Council—any sustained disruption could translate into modest price volatility, though the scale remains limited.\n\n# The Path Ahead\nDiplomatically, the incident is likely to intensify calls for a mediated ceasefire in Yemen, though entrenched positions on both sides make swift progress doubtful. The United States may deepen its advisory role, citing the need to protect international shipping lanes. Meanwhile, Saudi Arabia is expected to bolster coastal air defenses and may consider limited retaliatory strikes, calibrated to avoid escalation with Iran, a backer of the Houthis. In the medium term, the episode underscores the growing relevance of proxy‑enabled maritime threats in shaping regional security calculations.\n\nOverall, the Houthis’ claim reflects a tactical leveraging of asymmetrical tools to extract political attention, while the broader strategic picture remains one of cautious containment rather than imminent large‑scale conflict.",
-    "keyTakeaway": "Houthi strikes threaten Red Sea logistics, prompting heightened security focus but not yet a broader war.",
+    "telegramAnalysis": "Yemen's Houthis say they attacked Saudi ports, an airport and a power station. They have also called for all Saudi Red Sea ports to be evacuated, The Times of Israel reports. DW says a Saudi coalition has launched an operation against them.",
+    "fullArticle": "# What happened\nYemen's Houthis have claimed attacks on Saudi ports, an airport and a power station. The Times of Israel reports that they called for the evacuation of all Saudi Red Sea ports after a strike said to have killed 37 people. France 24 reports a tanker hit at a Saudi port. DW says a Saudi coalition has launched an operation against the Houthis, and the Press Trust of India reports that three injured Indians are improving.\n\n# What is not clear yet\nThe headlines do not say how much damage was done, or whether Saudi Arabia has confirmed every attack the Houthis claim. They also do not say who attacked the tanker.",
+    "keyTakeaway": "The Houthis say they have hit Saudi ports, an airport and a power station, while a Saudi coalition has launched an operation against them.",
     "country": "Saudi Arabia",
     "connections": [
-      "Yemen",
-      "United States",
-      "Qatar",
-      "France"
+      "Yemen"
     ],
     "category": "security",
-    "risk": 5,
-    "riskReason": "Escalation risk moderate as attacks target critical infrastructure without full‑scale war declaration.",
+    "risk": 8,
+    "riskReason": "Both sides are reported to be carrying out military action.",
     "topic": "Houthis Saudi ports",
     "coverage": [
       {
@@ -422,21 +370,21 @@
         "ownership": "Publicly funded",
         "title": "Yemen: Saudi coalition launches operation against Houthis - DW.com",
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUUhvUy1HRk9ac3duWm12aVk2NzIxYzBRdVZqXzk4WERVR0JhOGlvbVdCTExyd29QeV81V3kwaFJ1eDJTai1TTy03ZENUSVRDSjAxazljWjJoT2pmVmVzWUFwSTNDZG9GWlRKcHdYSnFTU2NfUXpoVEtHWlMzQW1scmlPRG9WN1ltN3pyeUIzNFdtRDQ4Zjhka0RxSUVGSDZvdlZjc2EzM2p3X2Q5bVBDYjFEdzF6X0FQ?oc=5",
-        "framing": "Frames incident as Saudi coalition launching operation against Houthis"
+        "framing": "Leads with a Saudi coalition operation against the Houthis"
       },
       {
         "country": "India",
         "outlet": "Press Trust of India",
         "title": "Medical condition of three Indians injured in Saudi missile attack improves: Embassy",
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQazdvZkFyWmZvMjgtclBkV2c0eTdyeVNMUW9iSkV1UER0T1lCZVJWVnJDVGtSTUpVZk4wbHZld1dlRl9CRElyWEtVbFJaNURLeWZrZGNZVXAyQ0J4NTdoNWx2VE1takxDaHdSSGVydl8zazVOQTMyR29kWnluZEhtMVBvc3pEOE5mNlJodDFONjhkNjRDbnRtS1NpdFM3c0NpVFJyYUYyX0ZfZWlYSlhxRGlQRnBCLTdQQTJCd0NYbkU0a1M3Vm80?oc=5",
-        "framing": "Highlights Indian casualties from a Saudi missile strike linked to Houthi attack"
+        "framing": "Reports on three injured Indians, whose condition is improving"
       },
       {
         "country": "Israel",
         "outlet": "The Times of Israel",
         "title": "Houthis call for evacuation of all Saudi Red Sea ports after strike said to kill 37",
         "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOS25raE5BemlJcTY3RkllZU9JX1p2OVpUUnJnM1ZON1ZWa2dxdC0yZ2xWNXhSaTZaWHIxcTBwdm5XS2lld3ZWWmtqczhvRW1fYTVETkRGa042dUo2ZUdvT0VweVpFOWNPY2RzSWZoZjQ1eFBCdTRLZkRQejVDaWJJSEg2MzBWRENGSDdldlZYaHJ5cUFHYmNFQUkyTUc3UkZtNHVKVmI2c19NZnNueEdPclU4VVI1T09UaGhRY1VpZi1SSEZ1c2hvTg?oc=5",
-        "framing": "Reports Houthis urging evacuation of all Saudi Red Sea ports after deadly strike"
+        "framing": "Leads with the Houthi call to evacuate all Saudi Red Sea ports"
       },
       {
         "country": "France",
@@ -444,11 +392,11 @@
         "ownership": "Publicly funded",
         "title": "Tanker hit at Saudi Arabian port",
         "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zSFJkcDRXZVZQT05uZUFZZl80bVk1WXdFMzBwM1FCMXBlYU1nZnNZdGFtQlZCMDl1UlpjQmZfRWpUN1pLd2VTSTctTWZOeW4tUTZadkpwX0RDWlFWNDlWV3RLSHM1VXdNYmlCOA?oc=5",
-        "framing": "Notes a tanker hit at a Saudi Arabian port, underscoring commercial impact"
+        "framing": "Reports a tanker hit at a Saudi port"
       }
     ],
-    "agree": "All selected headlines acknowledge that the Houthis have carried out or claimed attacks affecting Saudi ports and related infrastructure.",
-    "differ": "Germany frames the event as a Saudi‑led coalition response, India centers on its nationals’ injuries, Israel stresses evacuation orders, while France focuses on the commercial damage to a tanker."
+    "agree": "Every headline is about the fighting between the Houthis and Saudi Arabia or its effects.",
+    "differ": "Germany's DW leads with the Saudi coalition's operation, and Israel's outlet with the Houthi evacuation call. France's leads with a damaged tanker, and India's with injured Indian citizens."
   },
   {
     "id": "art_mybo86wxwjx4t",
@@ -456,19 +404,18 @@
     "date": "2026-12-31T14:40:30.465Z",
     "source": "NBC News",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaklHcnhjWFp5aXZBZkMzOC1ac3k1SS00RzZfT09vcTRQVm05cmdNdkk2ci1TUDBiMjcwTW9uR01DX2VHUGV3Qk9uRzZSYnRzSkZXN3lvN0Q4c0tMNnBjVWhocGVsOENIQTVRQVp0ZGF1TGtNcUpYVnN6VllyWjdveFMtSXZIQWcyb2JkdDZRenhlR09kMUZkWV91RTRBMGQ3YVJzMDJxWE96WlBuTVZmWGxrZzdfMFJSNi13?oc=5",
-    "telegramAnalysis": "Russia launches strikes on Ukraine just before a massive 350‑for‑350 POW swap, underscoring its leverage while seeking a New Year truce. The exchange, brokered by the US and staged in Belarus, signals a tactical pause but also reveals Russia’s willingness to use force to shape negotiations, a move that could recalibrate Western mediation leverage and affect energy‑linked trade routes.",
-    "fullArticle": "# Executive Summary\nOn Dec 31 2026, Russia and Ukraine began the largest prisoner‑of‑war exchange of their war – 350 soldiers each – even as Russian missiles hit Kyiv hours before a two‑day New Year ceasefire. The swap, facilitated by the United States and taking place in Belarus, reflects a complex power play: Russia seeks to project strength, the West aims to preserve its mediation role, and regional actors watch for shifts in leverage.\n\n# Strategic Implications\nThe timing of the strikes demonstrates Russia’s intent to retain bargaining chips while offering a humanitarian gesture. By delivering attacks moments before the truce, Moscow signals that any ceasefire is conditional on its strategic objectives, potentially emboldening hard‑liners in Kyiv and complicating US diplomatic calculations. The US‑brokered swap, highlighted by Pakistani and Saudi outlets, reinforces Washington’s relevance in the conflict but also exposes the limits of its influence when Moscow can unilaterally dictate terms.\n\n# Economic & Resource Reality\nEnergy markets remain sensitive to any escalation. Russian strikes on Ukrainian infrastructure could disrupt grain exports, indirectly affecting global food prices and European energy imports that rely on transit routes through Ukraine. Meanwhile, China’s announcement of trade‑in subsidies (unrelated to the swap) hints at a broader push to stabilize demand ahead of the holiday season, a subtle reminder that regional stability underpins global supply chains.\n\n# The Path Ahead\nThe prisoner exchange may serve as a template for future limited truces, yet the precedent of pre‑truce attacks suggests that any lasting de‑escalation will require robust monitoring, likely by US and NATO actors. Belarus’ role as a neutral ground could become more prominent, offering a venue for further diplomatic gestures. However, if Russia continues to blend coercive strikes with humanitarian overtures, the risk of a breakout flare‑up remains elevated, potentially drawing in neighboring states that monitor the balance of power.\n\nOverall, the episode illustrates how humanitarian gestures can be weaponized, how external powers vie for relevance, and how the underlying economic stakes—energy flow, grain shipments, and trade stability—continue to shape strategic decisions.",
-    "keyTakeaway": "The swap shows Russia can mix force with diplomacy, challenging Western mediation while keeping the war’s humanitarian cost high.",
+    "telegramAnalysis": "Russia and Ukraine have begun a large prisoner swap, with 350 from each side so far, around a short New Year ceasefire. Deadly strikes came just before the truce.",
+    "fullArticle": "# What happened\nRussia and Ukraine have swapped 350 prisoners of war each, around a New Year ceasefire that AP says lasts two days. The Kyiv Independent calls it the first stage of the exchange, and Dawn reports Donald Trump saying 1,400 prisoners would be swapped. Arab News says the US brokered the deal, citing Moscow. The BBC, Al Jazeera and The Japan Times report deadly strikes just before the ceasefire.\n\n# What is not clear yet\nThe headlines do not say when the remaining prisoners will be exchanged. They also do not say whether the ceasefire could last longer than planned.",
+    "keyTakeaway": "Russia and Ukraine are swapping prisoners and pausing fighting for the New Year, despite deadly strikes just before.",
     "country": "Ukraine",
     "connections": [
       "Russia",
       "United States",
-      "Belarus",
-      "Poland"
+      "Belarus"
     ],
     "category": "diplomacy",
-    "risk": 5,
-    "riskReason": "Tensions high with strikes before a fragile ceasefire, but no full‑scale escalation yet.",
+    "risk": 7,
+    "riskReason": "A short truce and a prisoner swap, but deadly strikes came just before.",
     "topic": "Russia Ukraine prisoner swap",
     "coverage": [
       {
@@ -569,8 +516,8 @@
         "framing": "Ukraine describes the first stage of the New Year's exchange, 350 each."
       }
     ],
-    "agree": "All headlines acknowledge a large prisoner exchange occurring alongside or just before a New Year ceasefire.",
-    "differ": "US‑linked sources stress American mediation, while Russian and Belarusian outlets focus on the strikes and logistical details; regional media (Japan, Turkey, Israel) highlight the ceasefire itself."
+    "agree": "Every headline is about the prisoner swap or the New Year ceasefire between Russia and Ukraine.",
+    "differ": "The outlets from Russia, Germany and India lead with the prisoner swap alone. Japan, Qatar and the UK's also mention deadly strikes, and Saudi Arabia's highlights the US role."
   },
   {
     "id": "art_mybh0rp3qttly",
@@ -704,26 +651,25 @@
     "date": "2026-12-31T05:48:31.531Z",
     "source": "Politico",
     "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1zcHVTN2hHbFZzRXpjUGlsZXFnLTBrSm9SdnJNS1V4NXNLRFVtajB1SHlvM3NuUzI1NU1KdktNNmVoR2JjdHFSZE1xZkRnTEVmZ3dPdjcxclNEa0NmRnZjOW50bmxhMklWN05YS1VaR053bWdtcTUzQ3NMS3k?oc=5",
-    "telegramAnalysis": "Trump’s call with Putin is less about a cease‑fire than a signal that Washington will tolerate Moscow’s moves while India watches for any shift in the strategic balance. For New Delhi, the takeaway is clear: a U.S. pivot toward pragmatic engagement with Russia could tighten the diplomatic space around India’s own autonomy, especially in the Indo‑Pacific where both powers vie for influence. Economically, the cease‑fire eases energy market volatility, but the underlying war still threatens grain and fuel flows vital to India’s import bills. Hidden power dynamics surface as Russia seeks to break its isolation, the U.S. tests its resolve, and China watches for openings – a triangle that will shape India’s strategic calculus.",
-    "fullArticle": "# Executive Summary\nThe recent phone conversation between U.S. President Donald Trump and Russian President Vladimir Putin, timed just before a holiday cease‑fire in the Ukraine war, is being read by Indian strategists as a subtle re‑orientation of global power structures. While the call ostensibly discusses a humanitarian pause, it underscores a broader U.S. willingness to engage Russia on pragmatic terms, a move that could compress India’s strategic maneuvering space in Asia and beyond.\n\n# Strategic Implications\nFrom an India‑first perspective, the dialogue signals a potential softening of the United States’ hardline stance toward Moscow. This could embolden Russia to press its interests in Central Asia, the Middle East, and the Indian Ocean, where Delhi seeks to preserve strategic autonomy. A U.S. tilt toward negotiation rather than confrontation may also reduce the leverage Washington can exert on India regarding its own ties with Moscow, especially in defence procurement and energy cooperation.\n\n# Economic & Resource Reality\nThe cease‑fire, though temporary, eases immediate pressure on global energy markets. Russia’s oil and gas exports, which affect India’s import bill, face fewer sanctions‑related disruptions. Simultaneously, the war continues to threaten Ukrainian grain exports, a staple for Indian food security. A sustained pause could stabilize prices, but the underlying conflict still poses risks to supply chains that India cannot ignore.\n\n# The Path Ahead\nIndia must balance its non‑aligned ethos with the emerging reality of a three‑pole interaction: the United States, Russia, and China. Leveraging its strategic autonomy, New Delhi should deepen energy diversification, hedge against grain supply shocks, and maintain diplomatic channels with all three powers. Engaging in multilateral fora—such as the G20 and BRICS—will allow India to influence the discourse without being forced into a binary choice. In short, the Trump‑Putin call is a reminder that India’s security and prosperity hinge on pragmatic, India‑first realism rather than ideological posturing.",
-    "keyTakeaway": "A U.S. overture to Russia may tighten the strategic space for India, demanding sharper diplomatic balancing to protect its autonomy and economic interests.",
-    "country": "",
+    "telegramAnalysis": "Donald Trump and Vladimir Putin spoke by phone before the holiday ceasefire in Ukraine. Trump says Russia and Ukraine will swap 1,400 prisoners. TASS cites a Kremlin aide on the call and on negotiations about Ukraine and Cuba.",
+    "fullArticle": "# What happened\nDonald Trump and Vladimir Putin spoke by phone before the latest holiday ceasefire in Russia's war on Ukraine. TRT World reports that they discussed the war as a major prisoner swap began. Dawn reports Trump saying that Russia and Ukraine will swap 1,400 prisoners. TASS quotes a Kremlin aide on the call and on negotiations about Ukraine and Cuba.\n\n# What is not clear yet\nThe headlines do not say whether the two leaders agreed on anything beyond the swap and the short ceasefire. They also do not explain what was discussed about Cuba.",
+    "keyTakeaway": "Trump and Putin spoke just before a holiday ceasefire and a major prisoner swap in the war in Ukraine.",
+    "country": "Russia",
     "connections": [
       "United States",
-      "Russia",
       "Ukraine"
     ],
     "category": "diplomacy",
-    "risk": 4,
-    "riskReason": "The call heightens diplomatic tension but does not directly trigger conflict.",
-    "topic": "Trump Putin ceasefire",
+    "risk": 5,
+    "riskReason": "The leaders are talking, but the war in Ukraine continues.",
+    "topic": "Trump Putin call",
     "coverage": [
       {
         "country": "Pakistan",
         "outlet": "Dawn",
         "title": "Dec 30, 2026 | Trump says Russia, Ukraine to swap 1,400 prisoners",
         "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5mLVFDclR5eHVOYVlIeE91WFdGeHdLUkhKbmJMWXBTR3cxV3BDb3g2WHowaTJhSWFCME82emxoaFY0a2Y3RUxPcWZ3dFAwN042LXdFdzNkendwRkRqY3pVaWJjdUM3czNKanlINkZKV1EtVnZYS0E?oc=5",
-        "framing": "Trump says Russia and Ukraine will swap 1,400 prisoners, framing the call as a prisoner‑exchange catalyst"
+        "framing": "Leads with Trump saying 1,400 prisoners will be swapped"
       },
       {
         "country": "Russia",
@@ -731,7 +677,7 @@
         "ownership": "State-run",
         "title": "IN BRIEF: Kremlin aide on Putin-Trump phone call, negotiations on Ukraine and Cuba",
         "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92NUN1ekxnR3JHQ2JnVDhBaTZ2d0hBVGNodEhWd0JBQjBySW9XdlZpS05GclpoemQ4aWR2X1djRzJIZlY4NUhKc9IBTkFVX3lxTFBidWZuZ2ZKT3pkT3JvaHFwR2d5RFpLMTJlQUtpY2dZS3VXZHBILUtOeHNZQlg3TGJITVdEM0laN2RSdk00TEVuTVBKYmt5QQ?oc=5",
-        "framing": "Kremlin aide confirms Putin‑Trump phone call, highlighting negotiations on Ukraine and Cuba"
+        "framing": "Leads with a Kremlin aide on the call, covering Ukraine and Cuba"
       },
       {
         "country": "Turkey",
@@ -739,11 +685,11 @@
         "ownership": "State-run",
         "title": "Trump, Putin discuss Ukraine war as Moscow, Kiev launch major POW swap",
         "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBIRlZsWFJmX1c2Vm42T21CREtScjViZ1BJLWZ2aF9RRW9QbVR3QXU1Q19HUVhPcEN2aWVOWEVacXJjWkxLNGRGdHAwLXhXTU01cndrdmpzWXY?oc=5",
-        "framing": "Trump and Putin discuss Ukraine war as Moscow and Kyiv launch a major POW swap"
+        "framing": "Links the call to the start of a major prisoner swap"
       }
     ],
-    "agree": "All selected headlines present the incident as a high‑level political dialogue centred on a prisoner‑swap and cease‑fire.",
-    "differ": "Pakistan and Turkey emphasize the prisoner‑exchange aspect, while the Russian TASS piece foregrounds the diplomatic nature of the Putin‑Trump call, showing differing national narrative priorities."
+    "agree": "Every headline is about contacts involving Trump and the war in Ukraine.",
+    "differ": "Pakistan's Dawn leads with Trump's prisoner figure. Russia's TASS leads with the Kremlin's account and is the only one to mention Cuba, while Turkey's TRT World links the call to the swap."
   },
   {
     "id": "art_mv530mh66dgaq",

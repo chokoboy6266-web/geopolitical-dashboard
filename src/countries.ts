@@ -227,3 +227,6 @@ const PATTERN = new RegExp(
 // Every country a text names, in order. Case matters: "us" is not "US".
 export const countriesIn = (text: string): string[] =>
   [...new Set([...text.matchAll(PATTERN)].map(match => NAMES.get(match[1])!))];
+
+// The text without any country names, to look at the other names in it
+export const withoutCountries = (text: string): string => text.replace(PATTERN, '_');
